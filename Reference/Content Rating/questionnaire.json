@@ -1,0 +1,2196 @@
+{
+  "_about": "Roblox Creator Hub > Experience > Content rating questionnaire, captured 2026-11-26. Tree format: each question has options; an option's 'opens' lists the follow-up questions that appear only when that option is selected. type 'single' = radio (pick one), 'multi' = checkboxes (pick any; each checked box opens its own follow-ups). 'answer' and 'answer_notes' are blank slots for a guide/agent to fill in.",
+  "step1_app_type": {
+    "q": "Which of the below would best describe your app? Please note that when answering questions about your app, advertising content should not be considered.",
+    "type": "single",
+    "options": [
+      {
+        "label": "Game"
+      },
+      {
+        "label": "Social or Communication"
+      },
+      {
+        "label": "All Other App Types"
+      }
+    ],
+    "note": "Game and Social or Communication were both crawled and gave an identical step 2 tree. All Other App Types was not crawled."
+  },
+  "step2_iarc_questions": {
+    "Violence, Blood, or Gory Images": {
+      "guidance": "Standard Roblox avatars count as human or human-like. Non-humanoid models (e.g., animals, robots) are non-human. If both appear, select both.\nSetting. \"Fantastical\" means an imaginary world (e.g., galaxy, kingdom). \"Realistic\" means a world similar to the real world (e.g., city street).\nStyle. \"Childlike\" means bright, colorful 3D art. \"Pixelated\" means Retro or arcade graphics. Select \"No\" if the style aims to look realistic.\nCamera perspective. If you use Roblox's default camera, select both \"Often from a distant perspective\" and \"Rarely from a close-up perspective.\" If you've locked the camera to the first person, choose \"Often and close up.\"\nBlood vs. effects. Sparks, hit markers, and screen flashes are not blood. Red particle effects on contact are.",
+      "questions": [
+        {
+          "q": "Does the game contain inferences of, references to, or depictions of violence, blood, or gory images? This includes violence directed at the player's character. Please note that this question does not refer to user-generated content.",
+          "type": "single",
+          "options": [
+            {
+              "label": "Yes",
+              "opens": [
+                {
+                  "q": "Please select all that the game includes:",
+                  "type": "multi",
+                  "options": [
+                    {
+                      "label": "Violence or implied violence against humans",
+                      "opens": [
+                        {
+                          "q": "In what kind of setting (context, storyline) does the violence occur?",
+                          "type": "single",
+                          "details": "Setting\nThe setting of a game refers to the universe/storyline in which the action takes place.\nFantastical: A Fantastical setting is a setting that is not substantially similar to the real world.",
+                          "options": [
+                            {
+                              "label": "Fantastical"
+                            },
+                            {
+                              "label": "Realistic"
+                            }
+                          ],
+                          "id": "Q3",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence or implied violence against humans"
+                          ]
+                        },
+                        {
+                          "q": "Does the game have a pixelated or childlike style?",
+                          "type": "single",
+                          "details": "Pixelated or Childlike Style\nA childlike style is more likely to appeal to younger children. Such a style may include (but is not limited to): a fantastical theme, bright colors, playful music, cheerful sounds and/or an overall cartoon-like atmosphere.\nA pixelated style is one in which characters appear blocky, such as in an early arcade or retro game.",
+                          "options": [
+                            {
+                              "label": "Yes, it has a childlike style (e.g., likely to appeal to younger children)",
+                              "opens": [
+                                {
+                                  "q": "How would you describe the reactions to violence?",
+                                  "type": "single",
+                                  "details": "Reactions\nThis refers to how reactions to violent acts are portrayed.\nUnrealistic: Characters react to violence in a way that is not representative of real life, such as by disappearing or by being so small as to obscure what is happening. The key is the reaction to violent action. If a realistically depicted character reacts to violence in an exaggerated or nonsensical way, this would still be considered an unrealistic portrayal of violence despite the fact that the character may appear \"photorealistic\" in depiction.",
+                                  "options": [
+                                    {
+                                      "label": "Unrealistic"
+                                    },
+                                    {
+                                      "label": "Realistic"
+                                    }
+                                  ],
+                                  "id": "Q5",
+                                  "path": [
+                                    "Q1=Yes",
+                                    "Q2=Violence or implied violence against humans",
+                                    "Q4=Yes, it has a childlike style (e.g., likely to appeal to younger children)"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "label": "Yes, it has a pixelated style",
+                              "opens": [
+                                {
+                                  "q": "How would you describe the reactions to violence?",
+                                  "type": "single",
+                                  "details": "Reactions\nThis refers to how reactions to violent acts are portrayed.\nUnrealistic: Characters react to violence in a way that is not representative of real life, such as by disappearing or by being so small as to obscure what is happening. The key is the reaction to violent action. If a realistically depicted character reacts to violence in an exaggerated or nonsensical way, this would still be considered an unrealistic portrayal of violence despite the fact that the character may appear \"photorealistic\" in depiction.",
+                                  "options": [
+                                    {
+                                      "label": "Unrealistic"
+                                    },
+                                    {
+                                      "label": "Realistic"
+                                    }
+                                  ],
+                                  "id": "Q6",
+                                  "path": [
+                                    "Q1=Yes",
+                                    "Q2=Violence or implied violence against humans",
+                                    "Q4=Yes, it has a pixelated style"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "label": "No",
+                              "opens": [
+                                {
+                                  "q": "How would you describe the reactions to violence?",
+                                  "type": "single",
+                                  "details": "Reactions\nThis refers to how reactions to violent acts are portrayed.\nUnrealistic: Characters react to violence in a way that is not representative of real life, such as by disappearing or by being so small as to obscure what is happening. The key is the reaction to violent action. If a realistically depicted character reacts to violence in an exaggerated or nonsensical way, this would still be considered an unrealistic portrayal of violence despite the fact that the character may appear \"photorealistic\" in depiction.",
+                                  "options": [
+                                    {
+                                      "label": "Unrealistic"
+                                    },
+                                    {
+                                      "label": "Realistic"
+                                    }
+                                  ],
+                                  "id": "Q7",
+                                  "path": [
+                                    "Q1=Yes",
+                                    "Q2=Violence or implied violence against humans",
+                                    "Q4=No"
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "id": "Q4",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence or implied violence against humans"
+                          ]
+                        },
+                        {
+                          "q": "How is this violence presented in the game?",
+                          "type": "multi",
+                          "details": "Presentation\nA violent act might be interpreted differently based on how close a player is to the action and how frequently this content occurs. (Tabs: Referred To / Implied / Distant / Close-up)\nReferred To: Some games might not have violence as part of the primary game mechanic, but instead have a storyline or plot point involving a violent act that is communicated strictly as described - not visually, but referred to via text or dialogue such as a newspaper headline referring to a murder or two characters discussing a foiled assassination plot.",
+                          "options": [
+                            {
+                              "label": "Referred to"
+                            },
+                            {
+                              "label": "Implied but not seen"
+                            },
+                            {
+                              "label": "Rarely depicted from a distant perspective"
+                            },
+                            {
+                              "label": "Often depicted from a distant perspective"
+                            },
+                            {
+                              "label": "Rarely depicted from a close-up perspective"
+                            },
+                            {
+                              "label": "Often depicted from a close-up perspective"
+                            }
+                          ],
+                          "id": "Q8",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence or implied violence against humans"
+                          ]
+                        },
+                        {
+                          "q": "What is the level of blood and/or gore associated with this violence?",
+                          "type": "single",
+                          "details": "Blood and Gore\nThis section describes how much blood and/or gore is associated with the acts of violence. (Tabs: Mild / Limited, Moderate, High)\nMild / Limited: While there is some blood, its use is constrained to very limited and purposeful uses. Examples: infrequent pools of static blood in a crime-solving game indicating that a murder took place at that location; brief puffs of blood in a shooting game that indicate to the player that the target has been hit.",
+                          "options": [
+                            {
+                              "label": "None"
+                            },
+                            {
+                              "label": "Mild/Limited"
+                            },
+                            {
+                              "label": "Moderate"
+                            },
+                            {
+                              "label": "High"
+                            }
+                          ],
+                          "id": "Q9",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence or implied violence against humans"
+                          ]
+                        },
+                        {
+                          "q": "Does the game take place in a realistic or historical war setting?",
+                          "type": "single",
+                          "details": "Realistic or Historical War Setting\nAnswer \"Yes\" if the game has a realistic war setting as its main theme. This includes historic and recent as well as ongoing military or political conflicts. This must also be confirmed for products with fictional conflicts or in which some historical facts are altered as long as the setting or storyline is rooted in real life events.\nAnswer \"No\" if the game only references war in text or dialogue or where only a small portion of the gameplay takes place within a war scenario. War themes set in the distant future or in purely fictional universes without any parallels to history or present should also not be indicated here.",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q10",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence or implied violence against humans"
+                          ]
+                        },
+                        {
+                          "q": "Can innocent or defenseless characters be seriously injured or killed?",
+                          "type": "single",
+                          "details": "Violence Towards Vulnerable or Defenseless Characters\nInnocent characters are bystanders that are not necessarily involved in the game's objective. The uninvolved characters must be visibly vulnerable to the attacks by either being permanently injured or killed. If the game actively encourages the killing of defenseless characters, this must always be confirmed with \"Yes.\" This includes mass killings of innocent characters (pedestrians, shoppers, children in a school).\nThese actions occur \"without consequences\" when the perpetrator can commit them without penalty or drawback, and \"with consequences\" when something negative occurs to the perpetrator (e.g., the game restarts after shooting a civilian, police arrest the character).",
+                          "options": [
+                            {
+                              "label": "No"
+                            },
+                            {
+                              "label": "Yes, with penalties"
+                            },
+                            {
+                              "label": "Yes, without penalties"
+                            }
+                          ],
+                          "id": "Q11",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence or implied violence against humans"
+                          ]
+                        },
+                        {
+                          "q": "Are there any fierce sounds, sinister or intimidating characters, or dark overtones associated with this violence?",
+                          "type": "single",
+                          "details": "Fierce Sounds, Dark Overtones, or Disturbing Elements\nThe violence in the game is accompanied by loud explosions, screams and/or fearsome characters.",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q12",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence or implied violence against humans"
+                          ]
+                        }
+                      ],
+                      "details": "Violence Against Humans\nThe characters must look like humans. If a character looks like a human, it should be treated as a human even if it is unrealistic. Characters that are clad in armor or obscured in some other way, but understood to be human, should also be considered human. Implied violence against humans, such as the shooting of vehicles understood to have humans inside, would also be considered violence against humans."
+                    },
+                    {
+                      "label": "Violence against anything other than humans (e.g., animals, fantasy creatures, robots, vehicles)",
+                      "opens": [
+                        {
+                          "q": "In what kind of setting (context, storyline) does the violence occur?",
+                          "type": "single",
+                          "details": "Setting\nThe setting of a game refers to the universe/storyline in which the action takes place.\nFantastical: A Fantastical setting is a setting that is not substantially similar to the real world.",
+                          "options": [
+                            {
+                              "label": "Fantastical"
+                            },
+                            {
+                              "label": "Realistic"
+                            }
+                          ],
+                          "id": "Q13",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence against anything other than humans (e.g., animals, fantasy creatures, robots, vehicles)"
+                          ]
+                        },
+                        {
+                          "q": "Does the game have a pixelated or childlike style?",
+                          "type": "single",
+                          "details": "Pixelated or Childlike Style\nA childlike style is more likely to appeal to younger children. Such a style may include (but is not limited to): a fantastical theme, bright colors, playful music, cheerful sounds and/or an overall cartoon-like atmosphere.\nA pixelated style is one in which characters appear blocky, such as in an early arcade or retro game.",
+                          "options": [
+                            {
+                              "label": "Yes",
+                              "opens": [
+                                {
+                                  "q": "How would you describe the reactions to violence?",
+                                  "type": "single",
+                                  "details": "Reactions\nThis refers to how reactions to violent acts are portrayed.\nUnrealistic: Characters react to violence in a way that is not representative of real life, such as by disappearing or by being so small as to obscure what is happening. The key is the reaction to violent action. If a realistically depicted character reacts to violence in an exaggerated or nonsensical way, this would still be considered an unrealistic portrayal of violence despite the fact that the character may appear \"photorealistic\" in depiction.",
+                                  "options": [
+                                    {
+                                      "label": "Unrealistic"
+                                    },
+                                    {
+                                      "label": "Realistic"
+                                    }
+                                  ],
+                                  "id": "Q15",
+                                  "path": [
+                                    "Q1=Yes",
+                                    "Q2=Violence against anything other than humans (e.g., animals, fantasy creatures, robots, vehicles)",
+                                    "Q14=Yes"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "label": "No",
+                              "opens": [
+                                {
+                                  "q": "How would you describe the reactions to violence?",
+                                  "type": "single",
+                                  "details": "Reactions\nThis refers to how reactions to violent acts are portrayed.\nUnrealistic: Characters react to violence in a way that is not representative of real life, such as by disappearing or by being so small as to obscure what is happening. The key is the reaction to violent action. If a realistically depicted character reacts to violence in an exaggerated or nonsensical way, this would still be considered an unrealistic portrayal of violence despite the fact that the character may appear \"photorealistic\" in depiction.",
+                                  "options": [
+                                    {
+                                      "label": "Unrealistic"
+                                    },
+                                    {
+                                      "label": "Realistic"
+                                    }
+                                  ],
+                                  "id": "Q16",
+                                  "path": [
+                                    "Q1=Yes",
+                                    "Q2=Violence against anything other than humans (e.g., animals, fantasy creatures, robots, vehicles)",
+                                    "Q14=No"
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "id": "Q14",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence against anything other than humans (e.g., animals, fantasy creatures, robots, vehicles)"
+                          ]
+                        },
+                        {
+                          "q": "How is this violence presented in the game?",
+                          "type": "multi",
+                          "details": "Presentation\nA violent act might be interpreted differently based on how close a player is to the action and how frequently this content occurs. (Tabs: Referred To / Implied / Distant / Close-up)\nReferred To: Some games might not have violence as part of the primary game mechanic, but instead have a storyline or plot point involving a violent act that is communicated strictly as described - not visually, but referred to via text or dialogue such as a newspaper headline referring to a murder or two characters discussing a foiled assassination plot.",
+                          "options": [
+                            {
+                              "label": "Referred to"
+                            },
+                            {
+                              "label": "Rarely depicted from a distant perspective"
+                            },
+                            {
+                              "label": "Often depicted from a distant perspective"
+                            },
+                            {
+                              "label": "Rarely depicted from a close-up perspective"
+                            },
+                            {
+                              "label": "Often depicted from a close-up perspective"
+                            }
+                          ],
+                          "id": "Q17",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence against anything other than humans (e.g., animals, fantasy creatures, robots, vehicles)"
+                          ]
+                        },
+                        {
+                          "q": "What is the level of blood and/or gore associated with this violence?",
+                          "type": "single",
+                          "details": "Blood and Gore\nThis section describes how much blood and/or gore is associated with the acts of violence. (Tabs: Mild / Limited, Moderate, High)\nMild / Limited: While there is some blood, its use is constrained to very limited and purposeful uses. Examples: infrequent pools of static blood in a crime-solving game indicating that a murder took place at that location; brief puffs of blood in a shooting game that indicate to the player that the target has been hit.",
+                          "options": [
+                            {
+                              "label": "None"
+                            },
+                            {
+                              "label": "Mild/Limited"
+                            },
+                            {
+                              "label": "Moderate"
+                            },
+                            {
+                              "label": "High"
+                            }
+                          ],
+                          "id": "Q18",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence against anything other than humans (e.g., animals, fantasy creatures, robots, vehicles)"
+                          ]
+                        },
+                        {
+                          "q": "Do any of these creatures behave or respond like humans?",
+                          "type": "single",
+                          "details": "Creatures Behave Like Humans\nApplies when fantasy figures such as aliens or monsters transmit human-like characteristics by audiovisual means of expression, even if they were introduced as nonhuman. An important indicator is the characters' capability of suffering.",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q19",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence against anything other than humans (e.g., animals, fantasy creatures, robots, vehicles)"
+                          ]
+                        },
+                        {
+                          "q": "Is any of this violence against real-world animals?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q20",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence against anything other than humans (e.g., animals, fantasy creatures, robots, vehicles)"
+                          ]
+                        },
+                        {
+                          "q": "Are there any fierce sounds, sinister or intimidating characters, or dark overtones associated with this violence?",
+                          "type": "single",
+                          "details": "Fierce Sounds, Dark Overtones, or Disturbing Elements\nThe violence in the game is accompanied by loud explosions, screams and/or fearsome characters.",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q21",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Violence against anything other than humans (e.g., animals, fantasy creatures, robots, vehicles)"
+                          ]
+                        }
+                      ],
+                      "details": "Violence Against Anything Other Than Humans\nViolence against anything that does not fit the definition of human should be considered here. This includes monsters, robots, aliens and animals."
+                    },
+                    {
+                      "label": "Disturbing or gory images without a violent act shown.",
+                      "opens": [
+                        {
+                          "q": "How explicitly depicted are these disturbing or gory images?",
+                          "type": "single",
+                          "details": "Disturbing or Gory Images without a Violent Act Shown\nPost-action visuals such as coming upon a dead body. While no violent act is shown, the images suggest that a violent act has taken place. (Tabs: Limited / Moderate / Graphic Detail)\nLimited Detail: Limited injuries may be shown, such as minimal cuts and bruising.",
+                          "options": [
+                            {
+                              "label": "Limited Detail"
+                            },
+                            {
+                              "label": "Moderate Detail"
+                            },
+                            {
+                              "label": "Graphic Detail"
+                            }
+                          ],
+                          "id": "Q22",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Disturbing or gory images without a violent act shown."
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Blood that isn't directly related to a violent act (e.g., blood on clothing, blood in the background, blood resulting from performing surgery)",
+                      "opens": [
+                        {
+                          "q": "What best describes this type of blood in the game:",
+                          "type": "single",
+                          "details": "Blood Unrelated to Violent Acts\nSituations where there is blood, but it is not directly connected to a violent action, e.g. blood on a character's shirt or blood from performing surgery.",
+                          "options": [
+                            {
+                              "label": "Small and infrequent"
+                            },
+                            {
+                              "label": "Large or frequent"
+                            }
+                          ],
+                          "id": "Q23",
+                          "path": [
+                            "Q1=Yes",
+                            "Q2=Blood that isn't directly related to a violent act (e.g., blood on clothing, blood in the background, blood resulting from performing surgery)"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "Q2",
+                  "path": [
+                    "Q1=Yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q1",
+          "path": []
+        }
+      ],
+      "category_details": "Please note that this section includes all forms of violence or blood, even mild combat action or avoidance of deliberate environmental hazards."
+    },
+    "Fear": {
+      "guidance": "Scary vs. horrifying. \"Scary\" means unsettling to young children (dark environments, spooky sounds, a dark haunted-house atmosphere). \"Horrifying\" means strong dread or terror (any type of jump scare, sustained tension).\nSound design matters. Intense audio like screams and eerie music can affect the rating even without visuals.\nFirst person camera. First-person games can intensify fear effects and are rated accordingly.",
+      "questions": [
+        {
+          "q": "Does the game contain pictures or sounds likely to be scary, horrifying, or disturbing? Please note that this question does not refer to user-generated content.",
+          "type": "single",
+          "options": [
+            {
+              "label": "Yes",
+              "opens": [
+                {
+                  "q": "Please select all that the game includes:",
+                  "type": "multi",
+                  "options": [
+                    {
+                      "label": "Scary elements",
+                      "opens": [
+                        {
+                          "q": "How frequent are the scary elements?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Rare"
+                            },
+                            {
+                              "label": "Often"
+                            }
+                          ],
+                          "id": "Q26",
+                          "path": [
+                            "Q24=Yes",
+                            "Q25=Scary elements"
+                          ]
+                        }
+                      ],
+                      "details": "Scary Elements\nPlayers do not actually see or hear anything specifically violent but because of the sounds or depictions the overall theme may be frightening to young children (e.g., haunting or aggressive music, entering a haunted house, background screams or rustling in the undergrowth)."
+                    },
+                    {
+                      "label": "Horrifying elements",
+                      "opens": [
+                        {
+                          "q": "How frequent are the horrifying elements?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Rare"
+                            },
+                            {
+                              "label": "Often",
+                              "opens": [
+                                {
+                                  "q": "Is there an intense and unrelenting sense of imminent threat?",
+                                  "type": "single",
+                                  "details": "Intense and Unrelenting Sense of Imminent Threat\nGames featuring constant and intense sequences of horror, e.g. characters being chased by others that intend to eat or tear them apart, humans relentlessly threatened with imminent death if caught, or restrained characters threatened with torture.",
+                                  "options": [
+                                    {
+                                      "label": "Yes"
+                                    },
+                                    {
+                                      "label": "No"
+                                    }
+                                  ],
+                                  "id": "Q28",
+                                  "path": [
+                                    "Q24=Yes",
+                                    "Q25=Horrifying elements",
+                                    "Q27=Often"
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "id": "Q27",
+                          "path": [
+                            "Q24=Yes",
+                            "Q25=Horrifying elements"
+                          ]
+                        }
+                      ],
+                      "details": "Horrifying Elements\nSequences that elicit a strong sense of threat, dread or terror, e.g. terrified human characters in danger, or 'jump scares' in which threatening characters suddenly appear. VR/first-person survival/horror games typically create these strong feelings of threat or dread."
+                    }
+                  ],
+                  "id": "Q25",
+                  "path": [
+                    "Q24=Yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q24",
+          "path": []
+        }
+      ]
+    },
+    "Sexuality, Suggestiveness, or Dating Games": {
+      "guidance": "Roblox Community Standards prohibit sexual content, real-world dating games, nudity, and sexual violence. If your game includes any of this content, please update your game.",
+      "questions": [
+        {
+          "q": "Does the game contain inferences of, references to, or depictions of sexuality, sexual violence, suggestiveness, dating games, revealing attire, or nudity? Please note that this question does not refer to user-generated content.",
+          "type": "single",
+          "options": [
+            {
+              "label": "Yes",
+              "opens": [
+                {
+                  "q": "Please select all that the game includes:",
+                  "type": "multi",
+                  "options": [
+                    {
+                      "label": "Sexual Activity - Includes both moving and still images of sexual activity",
+                      "opens": [
+                        {
+                          "q": "How often do sexual acts occur?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Rarely"
+                            },
+                            {
+                              "label": "Often"
+                            }
+                          ],
+                          "id": "Q31",
+                          "path": [
+                            "Q29=Yes",
+                            "Q30=Sexual Activity - Includes both moving and still images of sexual activity"
+                          ]
+                        },
+                        {
+                          "q": "What is the duration of these scenes?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Brief"
+                            },
+                            {
+                              "label": "Prolonged"
+                            }
+                          ],
+                          "id": "Q32",
+                          "path": [
+                            "Q29=Yes",
+                            "Q30=Sexual Activity - Includes both moving and still images of sexual activity"
+                          ]
+                        },
+                        {
+                          "q": "How would you describe the depiction of these scenes? Please check all that apply.",
+                          "type": "multi",
+                          "details": "Depictions of Sexual Activity (Tabs: Obscured / Innuendo, Shown with No Nudity, Partial Nudity, Full Frontal Nudity)\nObscured / Innuendo: select if the sex act is either entirely off-camera or completely blocked from view.",
+                          "options": [
+                            {
+                              "label": "Obscured/Innuendo - Sex act is either entirely off-camera or completely blocked from view"
+                            },
+                            {
+                              "label": "Shown with No Nudity - Characters are depicted in a sexual act but no nudity is shown"
+                            },
+                            {
+                              "label": "Shown with Partial Nudity - Breasts, Buttocks"
+                            },
+                            {
+                              "label": "Shown with Full Frontal Nudity"
+                            }
+                          ],
+                          "id": "Q33",
+                          "path": [
+                            "Q29=Yes",
+                            "Q30=Sexual Activity - Includes both moving and still images of sexual activity"
+                          ]
+                        },
+                        {
+                          "q": "Do any of these sex acts feature characters that appear to be younger than 18?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q34",
+                          "path": [
+                            "Q29=Yes",
+                            "Q30=Sexual Activity - Includes both moving and still images of sexual activity"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Suggestive/Sexual Themes or References",
+                      "opens": [
+                        {
+                          "q": "How would you describe the suggestive/sexual themes contained in the game? Please check all that apply.",
+                          "type": "multi",
+                          "options": [
+                            {
+                              "label": "Suggestive references and innuendo in text, dialogue, or heard",
+                              "details": "Suggestive References or Innuendo\nSuggestive or provocative references that can be indirect. Romantic dialogue such as \"I'm in love\" or \"She's the prettiest girl I've ever seen\" would NOT be considered suggestive."
+                            },
+                            {
+                              "label": "Overtly sexual situations or visually depicted innuendo",
+                              "details": "Overtly Sexual Situations\nSituations that are sexual but do not culminate in the depiction of a sex act (lap dances, before/after bedroom scenes, scantily clad characters in sexually suggestive poses, scenes creating sexual tension)."
+                            },
+                            {
+                              "label": "References to sexual activity without descriptive detail",
+                              "details": "References to Sex without Detail\nReferences to sex or sexuality that do not go into descriptive or graphic detail."
+                            },
+                            {
+                              "label": "References to sexual activity with descriptive detail",
+                              "details": "References to Sex with Detail\nReferences to sex or sexuality that go into descriptive or graphic detail."
+                            },
+                            {
+                              "label": "Sexual situations involving those who appear to be under 18",
+                              "details": "Under 18 Sexual Situations\nCharacters in the game appear to be children or young teenagers in overtly sexual situations."
+                            }
+                          ],
+                          "id": "Q35",
+                          "path": [
+                            "Q29=Yes",
+                            "Q30=Suggestive/Sexual Themes or References"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Dating Games – Interactive dating, marriage, or other romantic relationships between game characters",
+                      "opens": [
+                        {
+                          "q": "Are these dating games prominently featured or a strong focus of the product?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q36",
+                          "path": [
+                            "Q29=Yes",
+                            "Q30=Dating Games – Interactive dating, marriage, or other romantic relationships between game characters"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Nudity or Revealing Outfits",
+                      "opens": [
+                        {
+                          "q": "Please select all that the game includes:",
+                          "type": "multi",
+                          "options": [
+                            {
+                              "label": "Revealing Outfits",
+                              "opens": [
+                                {
+                                  "q": "How frequently are revealing outfits depicted?",
+                                  "type": "single",
+                                  "options": [
+                                    {
+                                      "label": "Rarely"
+                                    },
+                                    {
+                                      "label": "Often"
+                                    }
+                                  ],
+                                  "id": "Q38",
+                                  "path": [
+                                    "Q29=Yes",
+                                    "Q30=Nudity or Revealing Outfits",
+                                    "Q37=Revealing Outfits"
+                                  ]
+                                },
+                                {
+                                  "q": "Are these revealing outfits ever depicted in an erotic or provocative setting or context?",
+                                  "type": "single",
+                                  "details": "Erotic/Provocative Setting or Context\nThe character appears in an erotic/provocative setting, or close-ups or other accentuation of body parts in an erotic/provocative manner.",
+                                  "options": [
+                                    {
+                                      "label": "Yes"
+                                    },
+                                    {
+                                      "label": "No"
+                                    }
+                                  ],
+                                  "id": "Q39",
+                                  "path": [
+                                    "Q29=Yes",
+                                    "Q30=Nudity or Revealing Outfits",
+                                    "Q37=Revealing Outfits"
+                                  ]
+                                },
+                                {
+                                  "q": "Do these outfits ever appear to be out-of-place, such as a bikini worn on the battlefield or solely wearing undergarments in public?",
+                                  "type": "single",
+                                  "options": [
+                                    {
+                                      "label": "Yes"
+                                    },
+                                    {
+                                      "label": "No"
+                                    }
+                                  ],
+                                  "id": "Q40",
+                                  "path": [
+                                    "Q29=Yes",
+                                    "Q30=Nudity or Revealing Outfits",
+                                    "Q37=Revealing Outfits"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "label": "Nudity",
+                              "opens": [
+                                {
+                                  "q": "Please select all that the game includes:",
+                                  "type": "multi",
+                                  "options": [
+                                    {
+                                      "label": "Human Buttocks",
+                                      "opens": [
+                                        {
+                                          "q": "How frequently do the human buttocks appear?",
+                                          "type": "single",
+                                          "options": [
+                                            {
+                                              "label": "Rarely"
+                                            },
+                                            {
+                                              "label": "Often"
+                                            }
+                                          ],
+                                          "id": "Q42",
+                                          "path": [
+                                            "Q29=Yes",
+                                            "Q30=Nudity or Revealing Outfits",
+                                            "Q37=Nudity",
+                                            "Q41=Human Buttocks"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "label": "Nipple-less Breasts or Breasts with Minimal Coverage, e.g., pasties, long hair",
+                                      "opens": [
+                                        {
+                                          "q": "How frequently do the nipple-less breasts appear?",
+                                          "type": "single",
+                                          "options": [
+                                            {
+                                              "label": "Rarely"
+                                            },
+                                            {
+                                              "label": "Often"
+                                            }
+                                          ],
+                                          "id": "Q43",
+                                          "path": [
+                                            "Q29=Yes",
+                                            "Q30=Nudity or Revealing Outfits",
+                                            "Q37=Nudity",
+                                            "Q41=Nipple-less Breasts or Breasts with Minimal Coverage, e.g., pasties, long hair"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "label": "Female Fantasy Creatures' Breasts, e.g., harpies",
+                                      "opens": [
+                                        {
+                                          "q": "How frequently do the fantasy creatures' breasts appear?",
+                                          "type": "single",
+                                          "options": [
+                                            {
+                                              "label": "Rarely"
+                                            },
+                                            {
+                                              "label": "Often"
+                                            }
+                                          ],
+                                          "id": "Q44",
+                                          "path": [
+                                            "Q29=Yes",
+                                            "Q30=Nudity or Revealing Outfits",
+                                            "Q37=Nudity",
+                                            "Q41=Female Fantasy Creatures' Breasts, e.g., harpies"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "label": "Female Human Breasts with Nipples",
+                                      "opens": [
+                                        {
+                                          "q": "How frequently do the female human breasts with nipples appear?",
+                                          "type": "single",
+                                          "options": [
+                                            {
+                                              "label": "Rarely"
+                                            },
+                                            {
+                                              "label": "Often"
+                                            }
+                                          ],
+                                          "id": "Q45",
+                                          "path": [
+                                            "Q29=Yes",
+                                            "Q30=Nudity or Revealing Outfits",
+                                            "Q37=Nudity",
+                                            "Q41=Female Human Breasts with Nipples"
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "label": "Genitalia",
+                                      "opens": [
+                                        {
+                                          "q": "How frequently does the genitalia appear?",
+                                          "type": "single",
+                                          "options": [
+                                            {
+                                              "label": "Rarely"
+                                            },
+                                            {
+                                              "label": "Often"
+                                            }
+                                          ],
+                                          "id": "Q46",
+                                          "path": [
+                                            "Q29=Yes",
+                                            "Q30=Nudity or Revealing Outfits",
+                                            "Q37=Nudity",
+                                            "Q41=Genitalia"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "id": "Q41",
+                                  "path": [
+                                    "Q29=Yes",
+                                    "Q30=Nudity or Revealing Outfits",
+                                    "Q37=Nudity"
+                                  ]
+                                },
+                                {
+                                  "q": "Is any of this content in an erotic, provocative setting or context?",
+                                  "type": "single",
+                                  "details": "Erotic/Provocative Setting or Context\nThe character appears in an erotic/provocative setting, or close-ups or other accentuation of body parts in an erotic/provocative manner.",
+                                  "options": [
+                                    {
+                                      "label": "Yes"
+                                    },
+                                    {
+                                      "label": "No"
+                                    }
+                                  ],
+                                  "id": "Q47",
+                                  "path": [
+                                    "Q29=Yes",
+                                    "Q30=Nudity or Revealing Outfits",
+                                    "Q37=Nudity"
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "id": "Q37",
+                          "path": [
+                            "Q29=Yes",
+                            "Q30=Nudity or Revealing Outfits"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Depictions of or References to Sexual Violence",
+                      "opens": [
+                        {
+                          "q": "How is the sexual violence in the game presented?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Visually depicted"
+                            },
+                            {
+                              "label": "Referred to only"
+                            }
+                          ],
+                          "id": "Q48",
+                          "path": [
+                            "Q29=Yes",
+                            "Q30=Depictions of or References to Sexual Violence"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "Q30",
+                  "path": [
+                    "Q29=Yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q29",
+          "path": []
+        }
+      ]
+    },
+    "Gambling Themes, Simulated Gambling, or Real Gambling": {
+      "guidance": "Roblox Community Standards prohibit simulated and real gambling with Robux or real money.\nGambling themes. Unplayable or non-interactive casino decorations, gambling props, or environments qualify as \"gambling themes.\"",
+      "questions": [
+        {
+          "q": "Does the game contain gambling, simulations of casino gambling/bingo, or gambling themes? Please note that this question does not refer to user-generated content.",
+          "type": "single",
+          "options": [
+            {
+              "label": "Yes",
+              "opens": [
+                {
+                  "q": "Please select all that the game includes:",
+                  "type": "multi",
+                  "options": [
+                    {
+                      "label": "Gambling themes",
+                      "opens": [
+                        {
+                          "q": "Are these gambling themes prominently featured or a strong focus of the product?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q51",
+                          "path": [
+                            "Q49=Yes",
+                            "Q50=Gambling themes"
+                          ]
+                        }
+                      ],
+                      "details": "Gambling Themes\nImages and activities typically associated with real-world gambling even if not directly simulating gambling: slot machine graphics, \"Jackpot\" win screens with raining coins, or other imagery evoking casinos, gambling halls, or racetrack betting."
+                    },
+                    {
+                      "label": "Playable bingo games",
+                      "opens": [
+                        {
+                          "q": "Can playing these bingo games reward cash payouts or rewards of significant monetary value?",
+                          "type": "single",
+                          "details": "Cash Payouts\n\"Cash payouts\" refers to real currency to be paid.",
+                          "options": [
+                            {
+                              "label": "Yes",
+                              "opens": [
+                                {
+                                  "q": "Does the game include the ability or requirement to wager, purchase entrance fees, additional chances to win, or any other purchases potentially related to winning cash payouts or rewards of significant monetary value from these bingo games?",
+                                  "type": "single",
+                                  "options": [
+                                    {
+                                      "label": "Yes"
+                                    },
+                                    {
+                                      "label": "No"
+                                    }
+                                  ],
+                                  "id": "Q53",
+                                  "path": [
+                                    "Q49=Yes",
+                                    "Q50=Playable bingo games",
+                                    "Q52=Yes"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q52",
+                          "path": [
+                            "Q49=Yes",
+                            "Q50=Playable bingo games"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Playable casino games, lotteries, or racetrack betting",
+                      "opens": [
+                        {
+                          "q": "Can playing these casino games, lotteries, or racetrack betting games reward cash payouts or rewards of significant monetary value?",
+                          "type": "single",
+                          "details": "Cash Payouts\n\"Cash payouts\" refers to real currency to be paid.",
+                          "options": [
+                            {
+                              "label": "Yes",
+                              "opens": [
+                                {
+                                  "q": "Does the game include the ability or requirement to wager, purchase entrance fees, additional chances to win, or any other purchases potentially related to winning cash payouts or rewards of significant monetary value from these casino games, lotteries, or racetrack betting games?",
+                                  "type": "single",
+                                  "options": [
+                                    {
+                                      "label": "Yes"
+                                    },
+                                    {
+                                      "label": "No"
+                                    }
+                                  ],
+                                  "id": "Q55",
+                                  "path": [
+                                    "Q49=Yes",
+                                    "Q50=Playable casino games, lotteries, or racetrack betting",
+                                    "Q54=Yes"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q54",
+                          "path": [
+                            "Q49=Yes",
+                            "Q50=Playable casino games, lotteries, or racetrack betting"
+                          ]
+                        }
+                      ],
+                      "details": "Casinos, Lotteries, or Racetrack Gambling\nInteractive games normally played in casinos, gambling halls, horse tracks. Any interactive activity associated with gambling in the real world (bingo has its own option). Games that teach card games usually played for money, or how to play the odds in horse racing, must be disclosed. Does not cover betting that is simply part of the storyline or occurs in the background."
+                    },
+                    {
+                      "label": "Any other games that use in-game currency/tokens to play and can reward the same currency through gameplay."
+                    }
+                  ],
+                  "id": "Q50",
+                  "path": [
+                    "Q49=Yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q49",
+          "path": []
+        }
+      ]
+    },
+    "Language": {
+      "guidance": "Roblox Community Standards prohibit slurs, hate speech, strong language used in a sexual context. Other strong language is allowed for games targeting 18+ users.\nAnswer based on your game content. This includes language in your scripts, dialogue, signs, audio, cutscenes, and whether you allow 'strong language' under your game's Communication Settings.\nMild vs. strong profanity. IARC distinguishes between mild profanity (e.g., \"damn,\" \"hell\") and stronger language. Classify any scripted language accurately.",
+      "questions": [
+        {
+          "q": "Does the game contain any potentially offensive language? Please note that this question does not refer to user-generated content.",
+          "type": "single",
+          "options": [
+            {
+              "label": "Yes",
+              "opens": [
+                {
+                  "q": "Please select all that the game includes:",
+                  "type": "multi",
+                  "options": [
+                    {
+                      "label": "Minor profanities (e.g., \"go to hell\")",
+                      "opens": [
+                        {
+                          "q": "How frequently do minor profanities occur?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Rarely"
+                            },
+                            {
+                              "label": "Often"
+                            }
+                          ],
+                          "id": "Q58",
+                          "path": [
+                            "Q56=Yes",
+                            "Q57=Minor profanities (e.g., \"go to hell\")"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Moderate swearing or other language or gestures that could be considered moderately or significantly offensive",
+                      "opens": [
+                        {
+                          "q": "How frequently does moderate swearing occur?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Rarely"
+                            },
+                            {
+                              "label": "Often"
+                            }
+                          ],
+                          "id": "Q59",
+                          "path": [
+                            "Q56=Yes",
+                            "Q57=Moderate swearing or other language or gestures that could be considered moderately or significantly offensive"
+                          ]
+                        }
+                      ],
+                      "details": "Moderate Swearing or Offensive Gestures\nExamples include \"shit,\" \"asshole,\" and using the middle finger."
+                    },
+                    {
+                      "label": "Discriminatory language (against race, religion, sex, etc...)",
+                      "opens": [
+                        {
+                          "q": "How frequently does discriminatory language occur?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Rarely"
+                            },
+                            {
+                              "label": "Often"
+                            }
+                          ],
+                          "id": "Q60",
+                          "path": [
+                            "Q56=Yes",
+                            "Q57=Discriminatory language (against race, religion, sex, etc...)"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Sexual expletives",
+                      "opens": [
+                        {
+                          "q": "How frequently do sexual expletives occur?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Rarely"
+                            },
+                            {
+                              "label": "Often"
+                            }
+                          ],
+                          "id": "Q61",
+                          "path": [
+                            "Q56=Yes",
+                            "Q57=Sexual expletives"
+                          ]
+                        }
+                      ],
+                      "details": "Sexual Expletives\nExamples include \"fuck\" and \"cunt.\""
+                    }
+                  ],
+                  "id": "Q57",
+                  "path": [
+                    "Q56=Yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q56",
+          "path": []
+        }
+      ]
+    },
+    "Controlled Substance": {
+      "guidance": "Roblox Community Standards prohibit depictions or references to illegal drugs or tobacco in any game. Alcohol is allowed in games 18+.\nFantasy drugs. This refers to fictional substances that mimic real world illegal or illicit drugs. This does not include health potions, speed boosts, or power ups that don't resemble real-world substances.\nAlcohol. Decorative references, like bars, potion shops, or background bottles that visually reference alcohol qualify, even if players can't interact with them.",
+      "questions": [
+        {
+          "q": "Does the game contain any reference to or use of drugs, alcohol, or tobacco? Please note that this question does not refer to user-generated content.",
+          "type": "single",
+          "options": [
+            {
+              "label": "Yes",
+              "opens": [
+                {
+                  "q": "Please select all that the game includes:",
+                  "type": "multi",
+                  "options": [
+                    {
+                      "label": "Illegal or Recreational Drugs",
+                      "opens": [
+                        {
+                          "q": "Illegal or Recreational Drugs",
+                          "type": "multi",
+                          "details": "Illegal or Recreational Drugs (Tabs: Reference / Use / Encourages/Glamorizes)\nReference: text, dialogue, lyrics, and/or images of illegal/recreational drugs.",
+                          "options": [
+                            {
+                              "label": "Reference"
+                            },
+                            {
+                              "label": "Use",
+                              "opens": [
+                                {
+                                  "q": "Is the use of illegal or recreational drugs interactive?",
+                                  "type": "single",
+                                  "details": "Interactive Use of Illegal Drugs\nThe player's input may influence actions and/or the character can actively choose to use drugs or control the drug use (e.g. choosing to light a joint, controlling the amount consumed). Simply touching or running past a depiction of a drug typically does not count.",
+                                  "options": [
+                                    {
+                                      "label": "Yes"
+                                    },
+                                    {
+                                      "label": "No"
+                                    }
+                                  ],
+                                  "id": "Q65",
+                                  "path": [
+                                    "Q62=Yes",
+                                    "Q63=Illegal or Recreational Drugs",
+                                    "Q64=Use"
+                                  ]
+                                },
+                                {
+                                  "q": "Is the use of illegal or recreational drugs related to incentives or rewards?",
+                                  "type": "single",
+                                  "details": "Incentives for Illegal Drugs\nThe player is given a reward like a special ability (super-speed), a more powerful weapon, or easier progress from using the drug. A storyline referencing the drug trade typically does not count.",
+                                  "options": [
+                                    {
+                                      "label": "Yes"
+                                    },
+                                    {
+                                      "label": "No"
+                                    }
+                                  ],
+                                  "id": "Q66",
+                                  "path": [
+                                    "Q62=Yes",
+                                    "Q63=Illegal or Recreational Drugs",
+                                    "Q64=Use"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "label": "Encourages/Glamorizes"
+                            },
+                            {
+                              "label": "Detailed Instruction for Use"
+                            }
+                          ],
+                          "id": "Q64",
+                          "path": [
+                            "Q62=Yes",
+                            "Q63=Illegal or Recreational Drugs"
+                          ]
+                        }
+                      ],
+                      "details": "Illegal or Recreational Drugs\nDrugs that are typically illegal, or used without medical justification. Must be real, not fantasy drugs."
+                    },
+                    {
+                      "label": "Fantasy Drugs",
+                      "opens": [
+                        {
+                          "q": "Fantasy Drugs",
+                          "type": "multi",
+                          "details": "Fantasy Drugs (Tabs: Reference / Use / Encourages/Glamorizes)\nReference: text, dialogue, lyrics, and/or images of fantasy drugs.",
+                          "options": [
+                            {
+                              "label": "Reference"
+                            },
+                            {
+                              "label": "Use"
+                            },
+                            {
+                              "label": "Encourages/Glamorizes"
+                            }
+                          ],
+                          "id": "Q67",
+                          "path": [
+                            "Q62=Yes",
+                            "Q63=Fantasy Drugs"
+                          ]
+                        },
+                        {
+                          "q": "How frequently do fantasy drugs occur?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Rarely"
+                            },
+                            {
+                              "label": "Often"
+                            }
+                          ],
+                          "id": "Q68",
+                          "path": [
+                            "Q62=Yes",
+                            "Q63=Fantasy Drugs"
+                          ]
+                        }
+                      ],
+                      "details": "Fantasy Drugs\nDrugs that do not exist in real life but mirror the effects of real-world drugs. Drug slang (\"getting high,\" \"junkie,\" \"dealer\") or paraphernalia (vials, syringes, bongs) usually indicate this. Healing/health potions and mushroom power-ups are NOT fantasy drugs without these references."
+                    },
+                    {
+                      "label": "Medical Drugs",
+                      "opens": [
+                        {
+                          "q": "Medical Drugs",
+                          "type": "multi",
+                          "details": "Medical Drugs (Tabs: Reference / Use / Encourages/Glamorizes)\nReference: text, dialogue, lyrics, and/or images of medical drugs.",
+                          "options": [
+                            {
+                              "label": "Reference"
+                            },
+                            {
+                              "label": "Use"
+                            },
+                            {
+                              "label": "Encourages/Glamorizes"
+                            }
+                          ],
+                          "id": "Q69",
+                          "path": [
+                            "Q62=Yes",
+                            "Q63=Medical Drugs"
+                          ]
+                        },
+                        {
+                          "q": "How frequently do medical drugs occur?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Rarely"
+                            },
+                            {
+                              "label": "Often"
+                            }
+                          ],
+                          "id": "Q70",
+                          "path": [
+                            "Q62=Yes",
+                            "Q63=Medical Drugs"
+                          ]
+                        }
+                      ],
+                      "details": "Medical Drugs\nDrugs not typically illegal but available for medical purposes. Even if abused, if they can be made available for medical purposes they count as medical drugs."
+                    },
+                    {
+                      "label": "Alcohol",
+                      "opens": [
+                        {
+                          "q": "Alcohol",
+                          "type": "multi",
+                          "details": "Alcohol (Tabs: Reference / Use / Encourages/Glamorizes)\nReference: text, dialogue, lyrics, and/or images of alcohol.",
+                          "options": [
+                            {
+                              "label": "Reference"
+                            },
+                            {
+                              "label": "Use",
+                              "opens": [
+                                {
+                                  "q": "Can the player ever use alcohol in a first-person perspective?",
+                                  "type": "single",
+                                  "options": [
+                                    {
+                                      "label": "Yes"
+                                    },
+                                    {
+                                      "label": "No"
+                                    }
+                                  ],
+                                  "id": "Q72",
+                                  "path": [
+                                    "Q62=Yes",
+                                    "Q63=Alcohol",
+                                    "Q71=Use"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "label": "Encourages/Glamorizes"
+                            }
+                          ],
+                          "id": "Q71",
+                          "path": [
+                            "Q62=Yes",
+                            "Q63=Alcohol"
+                          ]
+                        },
+                        {
+                          "q": "How frequently does this alcohol content occur?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Rarely"
+                            },
+                            {
+                              "label": "Often"
+                            }
+                          ],
+                          "id": "Q73",
+                          "path": [
+                            "Q62=Yes",
+                            "Q63=Alcohol"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Tobacco",
+                      "opens": [
+                        {
+                          "q": "Tobacco",
+                          "type": "multi",
+                          "details": "Tobacco (Tabs: Reference / Use / Encourages/Glamorizes)\nReference: text, dialogue, lyrics, and/or images of tobacco products.",
+                          "options": [
+                            {
+                              "label": "Reference"
+                            },
+                            {
+                              "label": "Use",
+                              "opens": [
+                                {
+                                  "q": "Can the player ever use tobacco in a first-person perspective?",
+                                  "type": "single",
+                                  "options": [
+                                    {
+                                      "label": "Yes"
+                                    },
+                                    {
+                                      "label": "No"
+                                    }
+                                  ],
+                                  "id": "Q75",
+                                  "path": [
+                                    "Q62=Yes",
+                                    "Q63=Tobacco",
+                                    "Q74=Use"
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "label": "Encourages/Glamorizes"
+                            }
+                          ],
+                          "id": "Q74",
+                          "path": [
+                            "Q62=Yes",
+                            "Q63=Tobacco"
+                          ]
+                        },
+                        {
+                          "q": "How frequently does this tobacco content occur?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Rarely"
+                            },
+                            {
+                              "label": "Often"
+                            }
+                          ],
+                          "id": "Q76",
+                          "path": [
+                            "Q62=Yes",
+                            "Q63=Tobacco"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "Q63",
+                  "path": [
+                    "Q62=Yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q62",
+          "path": []
+        }
+      ]
+    },
+    "Crude Humor": {
+      "guidance": "Roblox Community Standards prohibit realistic depictions and descriptions of vomit or feces.\nDeveloper content only. Answer based on your game content (sound effects, visual gags, scripted animations). Player behavior and chat do not apply.\nSound effects count. Belching and flatulence audio qualify even without visual depictions.",
+      "questions": [
+        {
+          "q": "Does the game contain any bodily functions such as belching, flatulence, or vomiting when used for humorous purposes? Please note that this question does not refer to user-generated content.",
+          "type": "single",
+          "options": [
+            {
+              "label": "Yes",
+              "opens": [
+                {
+                  "q": "What bodily functions are used for humorous purposes in the game? Please check all that apply.",
+                  "type": "multi",
+                  "options": [
+                    {
+                      "label": "Mucus, belching, flatulence sounds"
+                    },
+                    {
+                      "label": "Flatulence (with depiction of \"flatulence cloud\"), whimsical depictions of feces (\"poo coils\"), vomiting"
+                    },
+                    {
+                      "label": "Urination, urine, realistically depicted feces"
+                    },
+                    {
+                      "label": "Act of human defecation visually depicted"
+                    }
+                  ],
+                  "id": "Q78",
+                  "path": [
+                    "Q77=Yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q77",
+          "path": []
+        }
+      ]
+    },
+    "Digital Purchases, Cash Convertible Rewards, or NFTs": {
+      "guidance": "Robux purchases count. If players buy items, passes, or currency in your game using Robux, select \"Yes\" for digital purchases.\nPaid random items. If purchases result in randomized rewards (egg hatching, mystery boxes, gacha), this qualifies as a purchase that includes a random element. Select \"Yes.\"\nPaid item trading. If players can trade purchased items with each other, select \"Yes.\"",
+      "questions": [
+        {
+          "q": "Does the game include the purchase or sale of digital goods, cash rewards, gift cards, play-to-earn features, convertible cryptocurrency rewards, or the issuance of transferable digital assets (e.g., NFTs)?",
+          "type": "single",
+          "options": [
+            {
+              "label": "Yes",
+              "opens": [
+                {
+                  "q": "Please select all that the game includes:",
+                  "type": "multi",
+                  "options": [
+                    {
+                      "label": "Purchases of digital goods",
+                      "opens": [
+                        {
+                          "q": "Can these purchases include random items where the purchaser doesn't know what specific items or features they will receive (e.g., loot boxes), the purchase of items that will be used to create or unlock an unknown item or feature (e.g., a key to unlock a loot box, material used to craft a random item), items that can improve the rate of earning random items (e.g., random drop boosts), or any other chance-based purchases?",
+                          "type": "single",
+                          "details": "Random Prizes\nExample: purchasing a treasure chest that may include one of five different items.",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q81",
+                          "path": [
+                            "Q79=Yes",
+                            "Q80=Purchases of digital goods"
+                          ]
+                        },
+                        {
+                          "q": "Does the game have a system for players to trade items with each other using real money or in-game currency purchased with real money? (e.g. auction house, item exchange)",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q82",
+                          "path": [
+                            "Q79=Yes",
+                            "Q80=Purchases of digital goods"
+                          ]
+                        }
+                      ],
+                      "details": "Digital Purchases\nPurchases for digital goods completed directly from within the game, typically additional content or premiums (unlocking levels or power-ups for a fee, premium upgrades, downloadable songs)."
+                    },
+                    {
+                      "label": "Cash Convertible Rewards - Cash rewards, real-world items of significant monetary value, convertible cryptocurrency rewards or other play-to-earn mechanics",
+                      "opens": [
+                        {
+                          "q": "Does the game include the ability or requirement to wager, purchase entrance fees, additional chances to win, boosts, or any other purchases potentially related to earning or winning cash rewards or rewards of significant monetary value?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q83",
+                          "path": [
+                            "Q79=Yes",
+                            "Q80=Cash Convertible Rewards - Cash rewards, real-world items of significant monetary value, convertible cryptocurrency rewards or other play-to-earn mechanics"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "label": "Issuance (e.g., minting) of transferable digital assets (e.g., NFTs)",
+                      "opens": [
+                        {
+                          "q": "Is the issuance of these digital assets a significant or promoted aspect of the product?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q84",
+                          "path": [
+                            "Q79=Yes",
+                            "Q80=Issuance (e.g., minting) of transferable digital assets (e.g., NFTs)"
+                          ]
+                        },
+                        {
+                          "q": "Does the game contain an integrated marketplace for these assets or promote/feature a particular marketplace for these assets?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q85",
+                          "path": [
+                            "Q79=Yes",
+                            "Q80=Issuance (e.g., minting) of transferable digital assets (e.g., NFTs)"
+                          ]
+                        },
+                        {
+                          "q": "Does the game include the ability or requirement to make any purchases related to the issuance or earning of these digital assets?",
+                          "type": "single",
+                          "options": [
+                            {
+                              "label": "Yes"
+                            },
+                            {
+                              "label": "No"
+                            }
+                          ],
+                          "id": "Q86",
+                          "path": [
+                            "Q79=Yes",
+                            "Q80=Issuance (e.g., minting) of transferable digital assets (e.g., NFTs)"
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "Q80",
+                  "path": [
+                    "Q79=Yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q79",
+          "path": []
+        }
+      ]
+    },
+    "Miscellaneous": {
+      "guidance": "Safety tools. Roblox provides a built-in chat system, counts, platform-level blocking, reporting, moderation, and can limit chat to friends only. These answers are marked \"Yes.\"\nRoblox does not allow the sharing of precise location. This answer is marked \"No.\"\nRoblox Community Standards prohibit any depiction, reference to, or iconography of terrorist or extremist organizations, as well as content that recreates or imitates real-world sensitive events. If your game includes any of this content, please update your game.",
+      "questions": [
+        {
+          "q": "Does the game natively allow users to interact or exchange content with other users through voice communication, text, or sharing images or audio?",
+          "type": "single",
+          "details": "Online Interaction or Content Exchange\nAnswer \"Yes\" if users can freely exchange content they have created: communicate between users, comment, share photos, etc. Only consider the game's native services, not secondary apps. Multiplayer functionality by itself (no means for communication or sharing) does not require \"Yes\".",
+          "options": [
+            {
+              "label": "Yes",
+              "opens": [
+                {
+                  "q": "Does the game include the ability to block users or user-generated content?",
+                  "type": "single",
+                  "options": [
+                    {
+                      "label": "Yes"
+                    },
+                    {
+                      "label": "No"
+                    }
+                  ],
+                  "id": "Q88",
+                  "path": [
+                    "Q87=Yes"
+                  ]
+                },
+                {
+                  "q": "Does the game include the ability to report users or user-generated content?",
+                  "type": "single",
+                  "options": [
+                    {
+                      "label": "Yes"
+                    },
+                    {
+                      "label": "No"
+                    }
+                  ],
+                  "id": "Q89",
+                  "path": [
+                    "Q87=Yes"
+                  ]
+                },
+                {
+                  "q": "Does the game include chat moderation?",
+                  "type": "single",
+                  "options": [
+                    {
+                      "label": "Yes"
+                    },
+                    {
+                      "label": "No"
+                    }
+                  ],
+                  "id": "Q90",
+                  "path": [
+                    "Q87=Yes"
+                  ]
+                },
+                {
+                  "q": "Can interactions in the game be limited to invited friends only?",
+                  "type": "single",
+                  "options": [
+                    {
+                      "label": "Yes"
+                    },
+                    {
+                      "label": "No"
+                    }
+                  ],
+                  "id": "Q91",
+                  "path": [
+                    "Q87=Yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q87",
+          "path": []
+        },
+        {
+          "q": "Does the game share the user's current and precise physical location with other users?",
+          "type": "single",
+          "details": "Displays User's Location to Others\nAnswer \"Yes\" only if the game transmits the user's current, precise location to other people (players could find each other in the real world). Broad location (city, country) is not precise. Using location only for server selection or default language is \"No\".",
+          "options": [
+            {
+              "label": "Yes"
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q92",
+          "path": []
+        },
+        {
+          "q": "Does the game contain any swastikas, other Nazi symbols or propaganda deemed unconstitutional in Germany?",
+          "type": "single",
+          "details": "Nazi Symbols or References\n\"YES\" if: the Nazi swastika, SS-runes, \"Heil Hitler\" / Hitlergruß, glorifying portraits or busts of Hitler, Nazi propaganda songs. \"NO\" for the Iron Cross, the Reichskriegsflagge without swastika, or mentioning Hitler/the Nazi regime in a non-glorifying context.",
+          "options": [
+            {
+              "label": "Yes"
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q93",
+          "path": []
+        },
+        {
+          "q": "Does the game contain any content that can substantially erode the national identity of the Republic of Korea by describing anti-national acts or distorting historical facts?",
+          "type": "single",
+          "options": [
+            {
+              "label": "Yes"
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q94",
+          "path": []
+        },
+        {
+          "q": "Does the game advocate committing acts of terrorism?",
+          "type": "single",
+          "details": "Advocacy of Real-World Terrorism\nThe game advocates or praises a real-world terrorist act or instructs how to commit terrorism. High threshold: does not include games where the player fights terrorists or fictional \"terrorist\" characters in the plot.",
+          "options": [
+            {
+              "label": "Yes"
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q95",
+          "path": []
+        },
+        {
+          "q": "Does the game contain realistic descriptions of crimes (e.g., robbery, kidnapping) or techniques that can be used in criminal offenses?",
+          "type": "single",
+          "options": [
+            {
+              "label": "Yes",
+              "opens": [
+                {
+                  "q": "Are these crimes or criminal techniques likely to be imitated by children or youths?",
+                  "type": "single",
+                  "options": [
+                    {
+                      "label": "Yes"
+                    },
+                    {
+                      "label": "No"
+                    }
+                  ],
+                  "id": "Q97",
+                  "path": [
+                    "Q96=Yes"
+                  ]
+                },
+                {
+                  "q": "Are there detailed descriptions of techniques that could be used in criminal offenses?",
+                  "type": "single",
+                  "details": "Criminal Instruction\nVery detailed, specific instruction that would let players commit a real-world crime (e.g. how to make a Molotov cocktail or break into a car). Playing a fictional criminal character typically does not count.",
+                  "options": [
+                    {
+                      "label": "Yes"
+                    },
+                    {
+                      "label": "No"
+                    }
+                  ],
+                  "id": "Q98",
+                  "path": [
+                    "Q96=Yes"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "No"
+            }
+          ],
+          "id": "Q96",
+          "path": []
+        }
+      ]
+    }
+  },
+  "step3_roblox_questions": [
+    {
+      "category": "Social Hangout",
+      "q": "Is the primary theme or activity of this experience a social hangout?",
+      "type": "single",
+      "help": "Social hangout: Experiences where the primary theme or activity is to talk to or interact with other players using voice or text chat. This includes hangouts, vibe games, socializing spaces, and supportive places like sad rooms.\nIf your title or description includes content referencing social hangouts, your experience will be classified as a social hangout.\nDo NOT measure: Experiences where the primary theme or activity is roleplay. To be considered a roleplay experience the roleplay components - such as adopting a new role and using in-game items to play your role with - must be central to the experience.",
+      "options": [
+        {
+          "label": "Yes",
+          "opens": [
+            {
+              "q": "Does your experience include private spaces?",
+              "type": "single",
+              "help": "Private spaces: Enclosed spaces that meet both of the following two criteria: designed for activities that are personal and secluded (e.g., sleeping, changing clothes, bathing); designed for one person or for a very small number of people (e.g. bathroom stall, bedroom, small tent).",
+              "options": [
+                {
+                  "label": "Yes"
+                },
+                {
+                  "label": "No"
+                }
+              ],
+              "id": "R2",
+              "path": [
+                "R1=Yes"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "No"
+        }
+      ],
+      "id": "R1",
+      "path": []
+    },
+    {
+      "category": "Free-form User Creation",
+      "q": "Does this experience include free-form user creation?",
+      "type": "single",
+      "help": "Free-form user creation: In-game, free-form drawing or creation (e.g., writing or drawing on a chalkboard, whiteboard, or with spray paint).\nDo NOT measure: In-experience user creations assembled with 3D assets (e.g., building a house, creating short-form videos, or creating an outfit) or that go through Roblox moderation before being published/replicated. This does not apply to AI APIs (Mesh Generation API, Text Generation API) provided by Roblox.",
+      "options": [
+        {
+          "label": "Yes"
+        },
+        {
+          "label": "No"
+        }
+      ],
+      "id": "R3",
+      "path": []
+    },
+    {
+      "category": "Sensitive Issues",
+      "q": "Is the primary theme of this experience a sensitive issue?",
+      "type": "single",
+      "help": "Primary theme: a majority of the content or gameplay refers to the sensitive issue.\nSensitive issue: a current sensitive social, political, or religious issue that is both polarizing and emotionally charged.\nDo NOT measure: Experiences that include content related to sensitive issues or the people implicated by them, but are not primarily themed on that issue (e.g. a religious building in a city role play, guns in first-person shooters, or a national holiday parade in a hangout experience).",
+      "options": [
+        {
+          "label": "Yes"
+        },
+        {
+          "label": "No"
+        }
+      ],
+      "id": "R4",
+      "path": []
+    },
+    {
+      "category": "Cross-Experience Content",
+      "q": "Does your experience allow users to view content that was captured from other experiences on Roblox?",
+      "type": "single",
+      "options": [
+        {
+          "label": "Yes"
+        },
+        {
+          "label": "No"
+        }
+      ],
+      "id": "R5",
+      "path": []
+    },
+    {
+      "category": "AI Interaction",
+      "q": "Does your experience allow users to interact with Generative AI components?",
+      "type": "single",
+      "help": "AI Interaction: Experiences where a user can interact with a Generative AI model in any way where these interactions trigger a response of any kind from the model. This includes text and voice chat, images, 3D generations, avatar movement, etc.\nDo NOT measure: Experiences developed using AI or Generative AI, but where users do not interact with Generative AI.",
+      "options": [
+        {
+          "label": "Yes",
+          "opens": [
+            {
+              "q": "What type of interactions does your experience allow between users and a Generative AI model?",
+              "type": "single",
+              "help": "Extended Interactions: Experiences with at least one of the following criteria: cross-session memory is enabled (context of a user's prior interaction with AI can be saved and loaded into subsequent sessions); the experience's main theme or purpose is for users to continuously interact with a generative AI bot or character, without a time limit.\nLimited Interactions: All experiences that do not include Extended Interactions.",
+              "options": [
+                {
+                  "label": "Limited"
+                },
+                {
+                  "label": "Extended"
+                }
+              ],
+              "id": "R7",
+              "path": [
+                "R6=Yes"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "No"
+        }
+      ],
+      "id": "R6",
+      "path": []
+    },
+    {
+      "category": "Media Sharing",
+      "q": "Does your experience allow users to share media content (videos, images, text, audio, 3D models) from their gameplay that other users can see?",
+      "type": "single",
+      "options": [
+        {
+          "label": "Yes",
+          "opens": [
+            {
+              "q": "Does this experience respect the IsContentSharingAllowed policy API?",
+              "type": "single",
+              "help": "Learn about IsContentSharingAllowed policy API.",
+              "options": [
+                {
+                  "label": "Yes"
+                },
+                {
+                  "label": "No"
+                }
+              ],
+              "id": "R9",
+              "path": [
+                "R8=Yes"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "No"
+        }
+      ],
+      "id": "R8",
+      "path": []
+    },
+    {
+      "category": "Continuous Media Feed and Autoplay",
+      "q": "Does your experience contain content feeds with continuous loading or audio/video that plays automatically?",
+      "type": "single",
+      "help": "Continuous Load: Content automatically loads as the user scrolls, providing a continuous flow without requiring the user to engage in any specific interaction such as manual \"load more\" actions or separate pagination.\nAutoplay: Media content (video or audio) automatically begins to play when visible, without requiring user interaction or initiation (e.g. selecting a play button).\nDo NOT measure: Videos and audios that are playing in the background of the gameplay experience and are not the main focus (for example, videos playing on billboards, audio playing as background music).",
+      "options": [
+        {
+          "label": "Yes"
+        },
+        {
+          "label": "No"
+        }
+      ],
+      "id": "R10",
+      "path": []
+    }
+  ],
+  "step4_preview": {
+    "description": "Read-only preview, then a Send button that submits. Shows: (1) Roblox content maturity rating + descriptors (used where IARC ratings are not shown); (2) IARC ratings table with columns Rating system / Rating / Interactive elements / IARC descriptors / Roblox descriptors; (3) Regional limitations table (Location / Descriptors / Age Restriction).",
+    "rating_systems": [
+      "ACB (Australia)",
+      "ClassInd (Brazil)",
+      "DGSC (Taiwan)",
+      "ESRB (Americas)",
+      "Generic (Rest of world)",
+      "Gmedia (Saudi Arabia)",
+      "GRAC (Korea)",
+      "IGRS (Indonesia)",
+      "PEGI (Europe)",
+      "Russia (Russian Federation)",
+      "USK (Germany)"
+    ],
+    "example_all_no": {
+      "Roblox": "Minimal",
+      "ACB": "General",
+      "ClassInd": "All ages",
+      "DGSC": "General Public",
+      "ESRB": "Everyone",
+      "Generic": "3+",
+      "Gmedia": "3",
+      "GRAC": "For all ages",
+      "IGRS": "3+",
+      "PEGI": "PEGI 3",
+      "Russia": "All ages",
+      "USK": "Everyone"
+    }
+  }
+}

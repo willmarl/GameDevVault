@@ -1,0 +1,210 @@
+---
+tags: [genre, simulator]
+---
+# Incremental Simulator
+
+The "+1" simulator: every hit, step or swing adds to a number that only grows, and the number
+opens the next zone. The player pushes as far as the number allows, cashes in, buys a
+multiplier, and resets for a permanent bonus. Typical references: a hill-climb runner
+(+1 Speed per step, AFK treadmills), a scythe harvester (+1 per crop hit, an extra scythe every
+few levels), a digging simulator (+1 Strength per bucket hit).
+
+Pick this genre when the fun is watching a number climb and the world opens up as it does.
+Compare with the others in [[Genre Index]]; the per-genre feature defaults are in
+[[Genre Feature Checklist]].
+
+## The loop
+1. **The verb gives the main stat.** Every hit or step adds to it. Gain comes from the action
+   (a hit, a footstep), never from a per-second timer: that is what makes an AFK area possible
+   and makes gain feel physical.
+2. **The track** has zones of rising HP. The player pushes as far as the stat allows.
+3. **Win pads** at the end of each zone pay the second currency (wins). Stepping on one pays and
+   sends the player back. Zones respawn only when the player claims a pad.
+4. **Spend wins** on the next tool or vehicle tier (a multiplier), pets (multipliers), trails.
+5. **Rebirth** resets the stat for a permanent multiplier (below).
+6. **AFK area:** the player trains while idle at a fraction of active gain. Robux nodes there are
+   a classic sale.
+7. **Worlds:** World 2 continues the HP curve with its own hub and a stronger tier ladder.
+
+> Example (DigPower): a digging excavator. Strength from bucket hits, wins from pads at
+> 1, 3, 7, 15, 30, 50, 75, 100, 150, 250, 400, then World 2. See [[DigPower]].
+
+## What makes it fun
+- **Something moves in the first second and a "+1" pops.** A new reward every ~2 s early on.
+- **The animated verb is the toy.** Polish the swing or the stride before adding systems.
+- **Damage lands when the tool hits,** not on a timer. Extra tools (arms, scythes) land in an
+  offset wave. Divide gain per hit by the square root of the tool count, so 7 tools add ~2.6x,
+  not 7x.
+- **Attack rate never drops as power grows.** A new tool or upgrade must not lower the hits per
+  second or the rhythm of the hit sound: the late game should sound like a machine gun, not
+  slow down.
+- **HP, not "weight".** HP says a determined player can always chip through; weight reads as a
+  hard gate.
+- **Name the main stat so it sounds like it only grows.** "Power" or "Energy" sounds like a
+  resource that drains; use Strength, Speed, XP.
+- **Keep systems one plain effect each.** The audience is young. A tech tree can work (a hex map
+  with one niche per direction was a hit) if each node is one plain effect, everything is buyable
+  eventually and there is no respec. Otherwise use ladders.
+- **Kids don't min-max.** Reward tables can be simple and a little arbitrary; spend the effort
+  on feel, not on an optimal-path puzzle.
+- **Remove an upgrade that isn't satisfying.** One main upgrade (the tool or vehicle) reads
+  better than several weak ones.
+  > Example (DigPower): an "Arm Length" upgrade filled the screen and wasn't fun; it was cut.
+
+## Progression ladders
+General ladder, prestige and level rules are in [[Progression Systems]]. For this genre:
+
+**Tool or vehicle tiers**
+- Physical purchase pads in the hub, each with a spinning display model that uses the same
+  sub-models as the equipped version (no old primitive part on a display).
+- Bought **in order.** Pad colours per player: red = locked, yellow = the next you can buy,
+  blue = owned, green or teal = equipped.
+- Buying is instant (no dwell or debounce): a rich player rolls across the row and buys them all.
+- An **Equip Best** pad in front, so nobody steps on a lower tier by accident. Equip by walking
+  onto a pad; no HUD equip button.
+- World 2 has its own row with stronger tiers; its first tier doesn't need all of World 1's.
+- Robux or exclusive tiers (a day-7 reward, a limited one) are re-equipped from an inventory tab,
+  without a new HUD button.
+
+**Rebirth**
+- A HUD button that opens a Before -> After window, never a place in the world.
+- Resets the main stat and the level; **keeps wins,** tiers, pets and the current world (the
+  player lands in that world's hub).
+- The first rebirth is cheap so everyone learns it in minutes (about 10 wins, from a level cap
+  of 10). The second costs much more (DigPower: ~300 wins), then a formula, rounded
+  ([[Economy and Balance]]).
+- **Smooth steps** (the general rule is in [[Economy and Balance]]): keep each rung within a few
+  times the one before, and cut slow early rungs after live play.
+  > Example (DigPower): the third rebirth jumped from 150 to 1,900 wins (12.7x) and felt jarring.
+- A level cap per rebirth (10, then higher): rebirth is how the cap rises.
+- Sell a Skip Rebirth for Robux (this genre only; tycoons should not, see [[Tycoon and Idle]]).
+- Guide the first rebirth on screen ([[Onboarding and First Minute]]): players don't find it.
+
+**Levels and extra tools**
+- Levels from hits; an extra tool at set levels, capped (DigPower: up to 7 arms).
+- Derive the level thresholds from the pacing targets, never pick them by hand.
+
+**Multipliers**
+- Steps of **0.5** (x1.5, x2, x2.5) or doubling (x2, x4, x8). "x1.1" doesn't feel worth
+  buying; tune the economy around the steps, not the other way round.
+- In a pass ladder only the highest pass counts (x64 means x64, not x2·x4·...·x64). Say so in
+  the shop.
+- **Show an all-time stat** (the sum across rebirths) on the HUD and the board, so a reset never
+  feels like lost progress.
+
+**Worlds**
+- A portal opens a Worlds window (room for World 3).
+- World 2 continues the HP curve and pays more per minute. Going back to World 1 is allowed as an
+  overpowered "victory lap", but World 1 must never out-earn World 2 per minute.
+- **Wins per minute rise with every zone tier** (the general rule, "the reward rate rises with
+  the tier", is in [[Economy and Balance]]). Check it with the pacing bot.
+  > Example (DigPower): the ruby zone paid more wins per minute than the golden one above it.
+
+## Pacing targets
+The method (pacing bots, naive bot, seeds, parity) is in [[Economy and Balance]]. These targets
+worked for this genre (genre rules of thumb, from FlyHigher's `docs/research.md`, confirmed on
+DigPower):
+
+| Target | Window |
+|---|---|
+| First wins | <= 15 s (the first zone is tiny) |
+| First tool upgrade | 30 s - 2 min |
+| First rebirth (an easy one) | 2 - 5 min |
+| The first *kept* power spike (after the easy rebirth) | 4 - 9 min (players average ~7 min a session) |
+| Second rebirth | 25 - 45 min |
+| A new zone | every 1-2 sessions (30 min each) |
+| World 2 unlock | 4 - 6 h active |
+| Whole tech tree | >= 12 h |
+| AFK area vs active | 50 - 70% of active stat per second |
+| World 1 vs World 2 per minute | World 1 never out-earns World 2 |
+
+- Keep zone data in one reference table: tier, HP, strip width, wins. Every zone is narrow enough
+  that a new player crosses the first in seconds.
+- **The AFK area must feel worth it.** If parked gain falls short of 50%, let one AFK hit count
+  as several.
+- **Levers:** rebirth base cost, zone HP and widths, pad wins, tier multipliers, the square-root
+  tool exponent, the level cap per rebirth. Change one, rerun the bot, read the table.
+- Mark milestones *after* the easy rebirth: a spike that the rebirth takes away is not the one
+  players keep ([[Design and Balance Lessons]]).
+
+> Example (DigPower): the full pacing numbers and the 50-item store are in
+> [[DigPower - Catalogue and Pacing]].
+
+## Hub and track layout
+General hub rules are in [[World and Level Layout]]. For this genre:
+- **Compact hub:** every station 2-5 s of travel from spawn (measure it with a script).
+- **A compass template** that worked: the goal (track or mine) north, upgrades west, the AFK area
+  east, misc (pets, spin wheel, free-rewards chest, leaderboards) south, the event plaza in the
+  middle. Leave empty plots for later features.
+- **The AFK area is always there,** not a first-session extra.
+- **Track zones as strips with consistent buffers:** [6 empty, 4 win pad, 6 empty] floor squares,
+  the same at every tier, with room for two vehicles side by side.
+- Floating zone labels (name + HP) ahead of the player, never clipped by the ceiling.
+- A tall-walled shaft with a roof seen only from the hub keeps a free camera working.
+- Later worlds copy the World 1 hub with stronger tiers. A spiral pit needs barriers so nobody
+  drops into deeper zones.
+- **Every premium display model has a Robux prompt** (or a stated reason it has none), and every
+  paid node's prompt is big enough to trigger.
+- A limited or premium lot goes in front of the main activity; move the world to make room
+  rather than putting it in a bad spot.
+
+## HUD and UI
+General rules: [[UI and HUD Rules]]. For this genre:
+- Left HUD: aim for 4 buttons, a 2x6 grid at most, short labels ("Medals", not "Achievements").
+- Rebirth is a side HUD button.
+- "+N" pop-ups on every gain, sized by value; AFK pop-ups confined to a small area mid-screen
+  ([[Juice and Feel]]).
+- A friend-boost icon bottom right shows the bonus.
+
+## Camera and controls
+A free 3D camera, no lock (the per-genre table is in [[Camera and Controls]]). For a vehicle or turret tool, the tool acts
+where the vehicle faces (no manual aiming) and a plain-named toggle ("Face Forward") in Settings
+locks it for one-handed play.
+> Example (DigPower): the turret follows the camera and WASD only drives the treads.
+
+## Social and live-ops
+- Friend boost: +10% of the main stat per friend in the server, up to 5 (the tooltip names the
+  stat).
+- Leaderboards: three all-time boards with one naming scheme: **Top Spenders, Top Wins,
+  Top <main stat>** (or Time Played). Technique in [[Leaderboards]].
+- Spin wheel, daily calendar (day 7 = an exclusive tier), crates with pity, limited OP stock,
+  events in the hub middle: [[Retention and Live-ops]].
+
+## Monetization
+Rules and pricing psychology: [[Monetization and Pricing]], [[Monetization by Genre]]. The
+pattern for this genre:
+
+| Kind | Pattern |
+|---|---|
+| Stat ladder passes | Cheap x2 of the main stat, then x4, x8, x16... each needing the previous, cheaper per unit as it grows (DigPower: R$ 4 -> 9 -> 17 -> 39 -> 79 -> 149) |
+| Other passes | x2 wins on pads, pet slots, AFK nodes up to an anchor (R$ 699-799) |
+| Boosts (15 min) | x2 stat, x2 wins, x2 luck, a short "break anything" power |
+| Packs | Every currency (wins, XP, ore) in 3 sizes, scaled to progress |
+| Spins and crates | Odds shown, pity, policy-gated ([[Policy and Safety]]) |
+| Other | Skip Rebirth, trails with a multiplier, limited stock, a gift product per pass |
+
+Every darkened buy offers the top-up ([[Monetization and Pricing]]).
+
+## Server, store page and trailer
+- **Server size: small, about 12** (the default 50 is too many for a shared hub and track).
+- **Store genre:** Simulation -> Incremental Simulator ([[Game Details Form]]).
+- **Title:** "+1" first with an update tag: `[TAG] +1 <Stat> <Thing>` (the emoji tag format is in
+  [[Store Page and Art]]).
+- **Thumbnails:** one huge subject, floating "+1"s, a before -> after split with a rainbow number.
+- **Trailer:** the hook mid-action with "+1" on screen in the first second; about 15 shots of
+  2 s ([[Trailer]]).
+
+## Build order
+1. Graybox the verb and the track; the "+1" pops ([[Juice and Feel]]).
+2. Win pads, the tier pads, rebirth, levels and extra tools.
+3. The pacing bot and the naive bot against the target table.
+4. The hub (compass layout, AFK area), saves, leaderboards.
+5. Store, top-up, live-ops (daily, spin, crates), onboarding.
+6. Sound, art, store page, trailer ([[Launch Checklist]]).
+
+## Risks
+- The first rebirth goes unfound (DigPower: 9% did it): guide it, and read the live funnel.
+- The scripted bot hides stalls a real player hits: run the naive bot too.
+- Repetition: "do kids enjoy hitting the same thing?" Test on an alt like a new player.
+
+Case study: [[DigPower]].

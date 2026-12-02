@@ -1,0 +1,168 @@
+---
+tags: [workflow, claude, agents]
+---
+# Parallel Agents
+
+The canonical page for how agents build a game: the main chat plans and merges, subagents build
+features in parallel, each in its own git worktree, each with its own Studio on its own build.
+The `roblox-game` skill follows this page.
+
+## The hard rule: lots of subagents, in parallel
+The owner made this a hard rule. It overrides any default to avoid spawning agents.
+- **Building:** every feature that can be split goes to its own subagent in its own worktree,
+  started together in one message. Aim for 3-6 at a time. Build alone only the shared base they
+  all need, and the merge.
+- **Checks and assets run in parallel too:** the drift check, the AI playtest, pacing runs,
+  icon and sound generation, research and doc work each get their own agent, alongside the build
+  wherever they don't depend on it.
+- **Before every build step, ask "what here can run at the same time?"** A milestone with 2+
+  independent features is always fanned out. A whole milestone built one feature after another
+  in one session breaks this rule.
+- **Small jobs too:** even a one-feature job starts the builder, the checks writer, a reviewer
+  (StudKit and phone rules) and an audit agent together; the session that got the job
+  orchestrates and merges.
+- **Every handoff says so:** a brief sent to another session or machine says "be the
+  orchestrator, not the builder; start the parallel subagents in ONE message". A receiving
+  session runs on Opus at high effort.
+- Delegate builds so the main chat stays free to talk with the owner.
+
+> Example (HarvestHex): a milestone built one feature after another with only 3 helper agents
+> made the owner set this rule; parallel builds later saved about 6 hours on another game.
+
+## Read once, then fork
+Parallel subagents that each start cold re-read the same repo files, and that burns usage fast.
+- The orchestrator reads the shared context once (the spec, the handoff, the files the parts
+  touch), then starts the builders as **forks** (`subagent_type: "fork"`,
+  `isolation: "worktree"`), which inherit that context from the prompt cache.
+- Cold subagents only for small, self-contained jobs (a pacing run, a review).
+- No forks available: the orchestrator writes a context file each subagent reads first.
+
+> Example: 6 cold subagents plus a resumed big transcript used 15% of a 5-hour window in
+> 3 minutes ([[Agent and Workflow Lessons]]).
+
+## The roster and models
+The owner left model choice to the agents. Rule of thumb: an agent that writes or merges code
+gets Opus; one that reads, measures or lists gets Sonnet (`model: "sonnet"`). A read-only task
+that needs deep reasoning (a tricky bug hunt) can still get Opus.
+
+| Role | Worktree | Model | Count |
+|---|---|---|---|
+| Orchestrator: plans, merges, fixes the merge, runs checks, pushes | main checkout | Opus, high effort | 1 |
+| Builder: one per independent part, with named files it owns | yes | Opus | 1-3 |
+| Checks writer: Lune tests and source checks; thinks up edge cases and proves each check fails on the old code | yes | Opus | 1 |
+| Reviewer (read-only): StudKit STYLE/MENUS rules, phone fit, sizes; reports numbers to the orchestrator | no | Sonnet | 0-1 |
+| Balance reviewer (read-only): pacing runs at fresh, mid and high meta, checks targets | no | Sonnet | 0-1 |
+| Audit (read-only): regressions in shared files, idea lists, log reading | no | Sonnet | 0-1 |
+
+- **Size the roster to the job:** a small UI tweak needs a builder, a checks writer and maybe a
+  Sonnet reviewer; a feature wave gets 2-3 builders, a checks writer and 2 Sonnet helpers. Six
+  parallel Opus agents drain the 5-hour window fast, and several jobs often overlap on one
+  account, so don't pad the roster.
+- **Tiny fixes stay local:** a one-file fix that needs Studio to judge (a colour, an asset id)
+  is faster done directly than sent as a job.
+
+## The recipe
+1. **Push master first.** `isolation: "worktree"` branches from the remote default branch, so an
+   unpushed local merge is invisible to new agents. Check `git status -sb` is not ahead, and have
+   each agent run `git merge-base --is-ancestor <local master> HEAD` before starting.
+2. **Build and commit the shared base** (below).
+3. **Write the branch-to-feature map** and an "in progress" note in `docs/handoff.md`, so a
+   usage-limit stop can be resumed.
+4. **Start one agent per independent feature,** all in one message. Two agents never edit the
+   same files at the same time: name the files each builder owns.
+5. Each agent builds its own check copy into the session scratchpad (never the game's `build/`
+   folder, [[Working with the Owner#Files and folders]]), opens its **own** Studio on it after
+   the RAM gate, tests there, never touches the owner's Studio ([[Studio MCP]]).
+6. The main chat merges, reruns all checks, rebuilds the owner's place files and pushes.
+
+If `isolation: "worktree"` fails (the cwd isn't a git repo), make the worktree by hand:
+`git worktree add -b <branch> .claude/worktrees/<name> master`. Copy `Packages/` (the
+gitignored Wally output) into each worktree, or run `wally install` there.
+
+## What every agent brief says
+- The task, the repo and files it owns, and what done looks like.
+- The owner's decisions the job must honour, quoted, and the vault pages and StudKit docs to
+  read first.
+- Never `git commit -a`; add files by name. Never prune, clean or stash worktrees.
+- Commit a WIP checkpoint early and after each finished file.
+- Run `lune run tools/check` until it passes with 0 failures, and `rojo build` each project.
+- Pass the RAM gate before opening Studio; end your own Studio with `Stop-Process`.
+- Questions come back to the orchestrator, never to the owner ([[Working with the Owner]]).
+- The report: the commit hash, the files changed, the check counts, what a Studio check should
+  look at (with the dev commands that set up each state), **what is not verified**, and anything
+  uncertain with a recommendation.
+
+## The shared base that keeps branches merge-clean
+- **Per-feature check files:** `tools/check.luau` runs every `tools/checks/*.luau` (each returns
+  `function(ctx)`), so no agent edits the shared check file.
+- **Asset-key tables in the base** (`Config/Images`, `Sounds`, `Meshes`, ids 0) plus a loader
+  with a graybox fallback: art, sound and icon agents fill files and ledgers, never the same
+  table.
+- **Per-feature notes:** each agent writes `docs/<milestone>/<feature>.md` (decisions, upload
+  list); the main chat assembles the handoff from them.
+- **Reserve shared names in the base brief:** hotkeys (one table per screen) and player
+  attributes. A dialog over a window takes its own key or mutes the window's.
+
+> Example (HarvestHex): 8 branches built on this base merged with conflicts only in the two
+> `Main.client` / `Main.server` files and one HUD block. Before hotkeys were reserved, two
+> agents both picked M (Shop and music).
+
+## Merging
+- Conflicts cluster in shared lists: the check runner, `Remotes`, `Main.server` / `Main.client`,
+  the HUD, `docs/plan.md`. Usually "keep both".
+- Scripted conflict fixes must match `\r?\n` (CRLF).
+- A scripted "keep both sides" fix can drop the line both sides shared (a block's `end`, a
+  table's `}`) and interleave blocks: run the compile check right after an append-only merge.
+  For a big conflicted test file, rebuild it as ours plus the branch's block taken whole.
+- After a merge, rerun every check: checks from one branch often pin numbers the other changed.
+
+## Regressions
+When something that worked breaks, don't theorise: roll back to the last good build in a new
+worktree and bisect the merges. Real-play builds bisect faster than reading code for bugs Studio
+can't reproduce (input and cursor locks).
+
+## Studio RAM gate
+Each Studio takes about 2 GB. Open another one only while there is room for it: RAM in use plus
+2 GB per new Studio must stay under the machine's total RAM minus 1 GB. Subagents that don't open
+Studio (code, Lune checks, docs) need no gate. Before EVERY Studio launch, yours or a subagent's,
+run from the vault folder:
+
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File Tools\studio-ram-gate.ps1
+```
+Exit 0 = go. It reads the machine's total RAM itself; waits up to 10 minutes for room;
+`-NoWait` only checks; `-Count 2` asks room for two; `-LimitGB` overrides the limit. With no
+room, finish with Lune checks or wait. Six Studios at once filled a 32 GB PC and Windows swapped.
+Subagent briefs say this.
+
+## Usage budget and limits
+- **Budget:** how freely to fan out depends on the owner's plan; it's in their [[Environment]].
+- **The 5-hour window can run out mid-task.** Keep `docs/handoff.md` and the worktree branches
+  current so the next session resumes at once.
+- **Near the limit (about 95%)**, do only cheap work: planning, theorycrafting, markdown. Build
+  after the reset.
+- **After a reset, continue where you left off** without re-asking. Resume each stopped agent
+  with `SendMessage` (it continues from its transcript) instead of starting a new one.
+- **Never resume a big transcript** (over about 1 MB, an orchestrator's `.jsonl`): its cache has
+  expired, so every turn resends it at full price. Brief a fresh orchestrator instead: what's
+  merged (commits), the dirty worktrees to salvage, what's left.
+- **Headless orchestrators** (`claude -p`) must never end their turn while subagents run; start
+  them with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`.
+
+## One writer per repo
+Only one orchestrator writes to a repo at a time. Queue the next job to
+start when the first ends cleanly. If the owner gives another chat the same job directly, cancel
+your own run.
+
+## Git rules
+- Commit freely on the game's branches without asking; add files by name, **never
+  `git commit -a`** (the owner keeps private uncommitted notes in repos).
+- Push only to the owner's private repos. No secrets in repos.
+- Commit as the owner's git identity, from their [[Environment]]; on a machine with two `gh`
+  accounts, `gh auth switch` to theirs first.
+- Commit and push the vault after editing it.
+
+## What subagents are good at
+Teardowns of reference screenshots (one agent per folder of images), visual polish passes with
+screenshots, test-heavy services, the trailer director, the audio and icon pipelines, balance
+runs, audits.

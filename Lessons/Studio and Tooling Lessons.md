@@ -1,0 +1,122 @@
+---
+tags: [lessons, tooling, studio, performance]
+---
+# Studio and Tooling Lessons
+
+Lessons about Studio, the test tools, phones and the asset pipeline. Each one is
+Symptom / Cause / Rule / Example; the rule's full wording lives on the linked page. Index:
+[[Lessons Index]].
+
+## Generic Roblox, Studio and Lune traps
+These are API and tool traps with a one-line fix. They live on [[Roblox Gotchas]] (stated once
+there, not here):
+- PowerShell 5.1 `Set-Content` wrote BOMs that broke Lune (DigPower, 2026-11-21).
+- R15 root `C0` is read-only (DigPower, 2026-11-21).
+- Merge-resolving regexes failed on CRLF (DigPower, 2026-11-22).
+- "UI looks the same": a stale open Studio window (DigPower, 2026-11-22).
+- A Python script wrote `\n` into a Luau string literal (DigPower, 2026-11-23).
+- Lune has no `Color3` (DigPower, 2026-11-23).
+- A reset from Roblox's menu left floating arms (DigPower, 2026-11-23).
+- Studio MCP `execute_luau` has its own module cache (HarvestHex, 2026-11-25).
+- The app's browser pane serves local files as `data:` URLs (HarvestHex, 2026-11-25).
+- A heredoc edit script lost its backslashes (HarvestHex, 2026-11-26).
+- `Model:PivotTo` with a rotated PrimaryPart (HarvestHex M3, 2026-11-26).
+- A React hook missed an attribute set between render and listen (HarvestHex M3, 2026-11-26).
+- A server `Humanoid:MoveTo` doesn't move a client-owned character (HarvestHex M3, 2026-11-26).
+- Open Cloud: the universe PATCH ignores the name; an icon PATCH with JSON gives 404
+  (DigPower, 2026-11-23; recipes on [[Open Cloud Recipes]]).
+
+## Testing in Studio
+
+### The AI playtester's dead buttons
+- **Symptom:** the AI playtester reported buttons that did nothing; two fix rounds went to it.
+- **Cause:** its clicks landed ~58 px off (screenshot vs input coordinates); one real bug was in
+  a remote's reply.
+- **Rule:** treat "button did nothing" as unverified until reproduced by the instance path or a
+  hotkey; give every card or menu action a hotkey ([[AI Playtester]]).
+- **Example:** HarvestHex, 2026-11-26.
+
+### A test walk that cut nothing
+- **Symptom:** a scripted test walk cut no wheat.
+- **Cause:** Head Start's free level-ups had paused the solo run on its first cards, and the
+  server-side MoveTo didn't move the character anyway.
+- **Rule:** pick pending cards first in test scripts; drive the character from the client (MCP
+  `character_navigation`) ([[Testing]]).
+- **Example:** HarvestHex M3, 2026-11-26.
+
+### Studio restarts are slow
+- **Symptom:** a rebuilt `.rbxl` reopened in a new Studio took 2-4 min before Studio MCP listed
+  it.
+- **Rule:** batch fixes per Studio restart; check several screens per Play before rebuilding
+  ([[Studio MCP]], [[Testing]]).
+- **Example:** HarvestHex, 2026-11-26.
+
+### A tool flag that did nothing
+- **Symptom:** `Pacing.Seed=` changed nothing.
+- **Cause:** the override path is `Pacing.Bot.Seed=N`.
+- **Rule:** check a what-if override's full config path ([[Economy and Balance]]).
+- **Example:** DigPower, 2026-11-22.
+
+### A long string cut off after a rename
+- **Symptom:** the Shop's thank-you line was cut off once the game had its longer name.
+- **Rule:** a fit check for every long string, run again after any rename ([[Testing]]).
+- **Example:** DigPower, 2026-11-23.
+
+### Smooth in Studio, stutter in the real client
+- **Symptom:** the owner saw stutter launching the live game on a PC that Studio never showed;
+  frame rates measured in a background Studio window read low.
+- **Rule:** also check the production Roblox client, and measure performance in a focused window
+  (Studio throttles background windows) ([[Testing]], [[Performance and Mobile]]).
+- **Example:** DigPower, 2026-11-21 and 11-23.
+
+## Phones and performance
+
+### Rocks became balls on phones
+- **Symptom:** the rocks fell back to SpecialMesh balls and the bucket to one block, on phones
+  only.
+- **Cause:** EditableMesh has a per-client memory budget that phones and low-end PCs run out of.
+- **Rule:** upload meshes as Model assets and clone them; EditableMesh only as a fallback
+  ([[Performance and Mobile]]).
+- **Example:** DigPower, 2026-11-23.
+
+### The first hit froze the phone
+- **Symptom:** the first rock hit froze a phone for ~1 s; invisible in Studio.
+- **Cause:** the first draw of a new particle, pop-up or sound.
+- **Rule:** warm up first-time draws and sounds at spawn ([[Performance and Mobile]]).
+- **Example:** DigPower, 2026-11-23.
+
+### A loading screen held live players 10-15 s
+- **Symptom:** fast in Studio, but on live servers players waited 10-15 s.
+- **Cause:** the screen waited for every start-up job, which is slow on live servers.
+- **Rule:** don't make players wait for start-up work; a rare hitch beats a long wait
+  ([[Performance and Mobile]]).
+- **Example:** DigPower, 2026-11-23 (the loading screen was removed).
+
+### A crowd of foes cost 31 ms a frame
+- **Symptom:** 400 foes at 8-10 Parts each cost ~31 ms a frame.
+- **Cause:** `BulkMoveTo` costs ~4.5 µs per part; part count, not triangles, drives a moving
+  crowd's cost.
+- **Rule:** count parts per crowd model (about 6 for common foes) ([[Performance and Mobile]]).
+- **Example:** HarvestHex M4, 2026-11-26.
+
+### Wide trailer shots ran out of parts
+- **Symptom:** a bare or popping field in wide shots.
+- **Cause:** the renderer culled to where the screen corners hit the ground, which on a tilted
+  camera ran hundreds of studs out and past the part pool's cap.
+- **Rule:** far ground draws as cheap slabs or LOD, real detail only near the camera
+  ([[Performance and Mobile]], [[Trailer]]).
+- **Example:** HarvestHex trailer, 2026-11-29.
+
+## Assets
+
+### glTF came in rotated and dark
+- **Symptom:** an uploaded glTF model was rotated and too dark.
+- **Rule:** pre-rotate x,z to -x,-z and write sRGB colours ([[3D Models and Meshes]]).
+- **Example:** DigPower, 2026-11-23.
+
+### Owner-uploaded music stayed silent
+- **Symptom:** a music track the owner uploaded didn't play in the game.
+- **Cause:** audio must be shared with (granted to) the experience before it plays.
+- **Rule:** grant every uploaded sound to the experience as part of the upload step
+  ([[Sound and Music]]).
+- **Example:** DigPower, 2026-11-22.

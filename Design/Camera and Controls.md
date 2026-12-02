@@ -1,0 +1,60 @@
+---
+tags: [design, controls]
+---
+# Camera and Controls
+
+Pick the camera from the genre, state it in the plan, and make every control work with a mouse,
+a touch thumbstick and a gamepad.
+
+## The default
+- **Default: Roblox's free 3D camera, with no camera lock.**
+- **Lock or fix the camera only when the game is clearly built for a fixed view,** and say so in
+  the plan.
+- **The prototype's camera is not the spec.** A top-down HTML prototype does not make a top-down
+  Roblox game ([[Design Process]]).
+
+## By genre
+| Genre | Camera | Movement and aim | Notes |
+|---|---|---|---|
+| Incremental simulator | Free 3D third person | WASD / thumbstick; the verb acts on its own or on click | tested ([[Incremental Simulator]]) |
+| Roguelite survivors | Fixed tilt from above, like an RTS (StarCraft 2, Warcraft 3) | Move only; weapons fire on their own; instant turn | tested ([[Roguelite Survivors]]) |
+| Obby / platformer | Free 3D third person, zoom allowed | Default jump and run; shift lock optional | research, not yet tested by us ([[Obby and Platformer]]) |
+| Tycoon / idle | Free 3D third person | Walk to buttons and pads | research, not yet tested by us ([[Tycoon and Idle]]) |
+| Tower defense | Fixed or orbit camera from above the map | Tap to place and upgrade | research, not yet tested by us ([[Tower Defense]]) |
+| Shooter | First person or over-the-shoulder with mouse lock | Aim with the mouse or right thumb, fire button on touch | research, not yet tested by us ([[Shooter and Combat]]) |
+
+## Rules
+- **A fixed tilt** is slightly tilted down, not straight down, so characters read.
+- **Characters whose weapons hit in front turn instantly:** Humanoid AutoRotate off, snap to the
+  move direction. Roblox's default turn-around breaks kiting.
+- **Don't make players aim when aiming isn't the fun.** The tool acts where the player or
+  vehicle faces.
+- **A control toggle has a plain-language name and lives in Settings,** not on the HUD (for
+  example "Face Forward": the action locks toward the goal while the camera stays free).
+- **One-hand play** is a nice extra on phones: a toggle that points the action at the goal so
+  the player only steers.
+- **Under a fixed camera, the view is a fairness rule:** a minimap or radar shows nothing the
+  camera wouldn't, except where the players are ([[UI and HUD Rules]]).
+- **Roofs and walls must not trap the free camera:** a roof visible only from outside, ceilings
+  high enough ([[World and Level Layout]]).
+- **Touch:** keep the thumbstick and jump zones clear of every button and window; a "Play" or
+  "walk to" action cancels the moment the player steers.
+- **Mouse-locked games:** a `Modal` button inside a ScrollingFrame frees the first-person cursor
+  even while hidden. Bisect cursor-lock bugs in real play ([[Roblox Gotchas]]).
+- **Gamepad:** default movement works for free with the built-in character controller; every
+  window action needs a button, not only a click.
+
+## Vehicles
+- For a vehicle with a turret or arm: WASD or the thumbstick drives the tracks or wheels, the
+  body or turret looks where the camera looks (at a capped turn rate), so the player can drive
+  one way and act another.
+- No manual aiming: the tool acts where the vehicle faces.
+- A "Face Forward" toggle locks the turret toward the goal while the camera stays free. It goes
+  in Settings, not on the HUD.
+- Animate the tool only when there is a target in front of it ([[Juice and Feel]]).
+
+> Example (DigPower): tank controls, the turret follows the camera, and a Face Forward toggle in
+> Settings points it down the dig path ([[DigPower]]).
+>
+> Example (HarvestHex): a fixed RTS tilt, instant turn, the whole loadout on the HUD, wheat drawn
+> only inside the camera's ground rectangle ([[HarvestHex]]).

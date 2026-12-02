@@ -1,0 +1,248 @@
+---
+tags: [lessons, design, balance, ui]
+---
+# Design and Balance Lessons
+
+Lessons about pacing, genre design, the world, the UI and the look. Each one is
+Symptom / Cause / Rule / Example; the rule's full wording lives on the linked page. Index:
+[[Lessons Index]].
+
+## Pacing and balance
+
+### The prototype's numbers ended the game in 30 minutes
+- **Symptom:** played with the prototype's numbers, the whole game was done in ~30 min.
+- **Rule:** build the pacing bot before tuning by hand ([[Economy and Balance]]).
+- **Example:** DigPower, 2026-11-21.
+
+### A prototype maxed every weapon by 10:00
+- **Symptom:** the first roguelite numbers reached Lv 84 with every weapon maxed by 10:00.
+- **Cause:** tuned by feel; the app's browser pane also kept the game loop running between test
+  scripts.
+- **Rule:** drive HTML prototypes headlessly (expose the state, call `update(dt)` in a loop with a
+  kiting bot) and check runs at fresh, mid and high meta before tuning by hand
+  ([[Economy and Balance]]).
+- **Example:** HarvestHex prototype, 2026-11-25.
+
+### One seed is not a result
+- **Symptom:** prototype parity read 18:26 on 3 seeds and 21:16 on 9, with no code change.
+- **Cause:** one seed ranges 10-31 min.
+- **Rule:** parity verdicts need 5+ seeds and a band; report the spread ([[Economy and Balance]]).
+- **Example:** HarvestHex, 2026-11-26.
+
+### Harder curves made runs longer
+- **Symptom:** four late-game difficulty levers each left the same lucky test-bot run alive to
+  30:00; tougher foes made runs longer.
+- **Cause:** the foe cap was already full for a strong build, so curves couldn't add pressure.
+- **Rule:** check whether the cap is full before tuning curves; change the cap or the foe mix
+  ([[Economy and Balance]], [[Combat and Enemies]]).
+- **Example:** HarvestHex M3, 2026-11-26.
+
+### The bot's power spike wasn't the one players kept
+- **Symptom:** the bot logged the 2nd arm at 2 min; live data put it at 16-19 min, past most
+  sessions.
+- **Cause:** an averaged wheel payout gave the bot the arm, and the easy rebirth took it away.
+- **Rule:** mark milestones after any reset, run the bot once without lucky rewards, compare with
+  the live funnel; ease a curve without making any level dearer, so saves only go up
+  ([[Economy and Balance]]).
+- **Example:** DigPower, fixed 2026-11-28.
+
+### A jarring step in a cost ladder
+- **Symptom:** the 3rd rebirth jumped from 150 to 1,900 wins; the 2nd (300) felt slow live.
+- **Rule:** keep ladder steps smooth (write out the first rungs, then the formula); cut slow early
+  rungs after live play ([[Progression Systems]]).
+- **Example:** DigPower, 2026-11-24.
+
+### A higher tier paid less
+- **Symptom:** the ruby zone paid wins faster than the golden one, a tier above it.
+- **Rule:** gains per minute must rise with tier; have the bot print every tier's rate
+  ([[Economy and Balance]]).
+- **Example:** DigPower, 2026-11-22.
+
+### A short mode with no evolutions
+- **Symptom:** in a fresh 10-minute run no elite died, so no chest dropped and nothing evolved.
+- **Rule:** shorter modes scale elite HP and XP, and the bot checks a key reward is reachable in
+  every mode ([[Roguelite Survivors]]).
+- **Example:** HarvestHex M5, 2026-11-28.
+
+## Genre design
+
+### Six weapons made every run the same
+- **Symptom:** in the first owner playtest every run had the same loadout; Scythe, Sickle and
+  Thresher all read as white glow rectangles; 30-min runs felt long for kids; no quick way to test
+  the boss.
+- **Rule:** roguelites ship a big roster with evolutions and unlock goals, distinct weapon looks,
+  run-length modes and an owner dev skip ([[Roguelite Survivors]], [[Genre Feature Checklist]]).
+- **Example:** HarvestHex, 2026-11-28.
+
+### The boss nobody saw
+- **Symptom:** "sitting 15 s after the portal, not seeing the Reaper".
+- **Cause:** it rose in the off-map arena and waited for players to come in.
+- **Rule:** a final boss arrives visibly, is fast, hits hard and hunts one player at a time
+  ([[Roguelite Survivors]], [[Combat and Enemies]]).
+- **Example:** HarvestHex, 2026-11-29.
+
+### Nine in ten players skipped the first rebirth
+- **Symptom:** 54% reached zone 3 but only 9% did the cheap 10-win first rebirth.
+- **Cause:** the guide stopped at the first upgrade, and the pacing bot (scripted to rebirth)
+  hid it.
+- **Rule:** guide every core mechanic once, and read the real funnel in the first days
+  ([[Onboarding and First Minute]]).
+- **Example:** DigPower, 2026-11-24 (the banner step and pulsing button lifted it to 10-19%).
+
+### An upgrade that wasn't fun
+- **Symptom:** the Arm Length upgrade filled the screen and wasn't satisfying.
+- **Rule:** remove a system that doesn't feel good; one main upgrade reads better
+  ([[Core Loop and Session Design]]).
+- **Example:** DigPower, 2026-11-22.
+
+## World and look
+
+### Rocks that seemed not to respawn
+- **Symptom:** players reported rocks not respawning.
+- **Cause:** dead bays at the corners of wide zone strips looked like missing rocks.
+- **Rule:** reproduce on a fresh save; question the geometry before the code
+  ([[World and Level Layout]]).
+- **Example:** DigPower, 2026-11-23.
+
+### A field that read empty
+- **Symptom:** thin wheat sticks over bare soil hid the cut path; tall clumps hid the player and
+  the rats; later the owner wanted "no ground until you cut it".
+- **Rule:** a field reads full with wide tiles (one block per grid square) at knee height on dark
+  soil; a cut must show contrasting ground ([[World and Level Layout]], [[Juice and Feel]]).
+- **Example:** HarvestHex, 2026-11-25 and Gate B 2026-11-26.
+
+### Flicker on flat ground, twice
+- **Symptom:** the spawn square fought the path, worse while walking; it came back on the home
+  hexagon.
+- **Cause:** coplanar faces.
+- **Rule:** never overlap flat faces; lift or merge them, and run a coplanar-face check
+  ([[Juice and Feel]], [[Testing]]).
+- **Example:** HarvestHex, 2026-11-27 and 2026-11-29.
+
+### World labels on top of each other
+- **Symptom:** FREE REWARDS and FEEDBACK overlapped at every height; a 3D Play sign stacked
+  under the HUD Play button on a phone.
+- **Rule:** project world labels from the spawn and every pad at phone and PC sizes and fail on
+  overlaps; one prompt per action ([[World and Level Layout]]).
+- **Example:** HarvestHex Hub, 2026-11-27 and 11-28.
+
+### The machine sound slowed as power grew
+- **Symptom:** past 4 arms the hit sound's rate dropped; it stopped sounding like a machine gun.
+- **Rule:** attack and sound rate never drop as power grows ([[Juice and Feel]]).
+- **Example:** DigPower, 2026-11-28.
+
+### Old primitives on display models
+- **Symptom:** the Yard's display excavators still had the old blocky bucket.
+- **Rule:** display and shop models use the same builder as the equipped one
+  ([[3D Models and Meshes]]).
+- **Example:** DigPower, 2026-11-22.
+
+### Three egg tiers in one menu
+- **Symptom:** HarvestHex shipped Bronze, Silver and Gold eggs as three cards side by side in one
+  window with a full-screen reveal. The owner: "not a fan ... just be simple in same menu".
+- **Rule:** each tier gets its own world station (a themed vehicle or machine) and pad. Hatching
+  closes the menu, the station opens the egg in the world, then the result pops up and the menu
+  comes back. Port the closest case study's version rather than inventing a flatter one
+  ([[Retention and Live-ops]], [[Juice and Feel]]).
+- **Example:** HarvestHex, 2026-11-29 (DigPower's crate stations were the reference).
+- **Then the window:** the first port kept HarvestHex's plain odds list. The owner: "should of just
+  copy the code from DigPower". When a case study already has the screen, **copy its component
+  tree** (here: OddsRow rarity cards with "OP!" on the rarest, the pity bar, the huge price, the
+  storage chip, E x1 / R x10 / T Auto key tiles under the panel, a ClaimPopup for x10), changing
+  only the names and the currency.
+
+## UI
+
+### Icons in three styles, then emoji
+- **Symptom:** DigPower's icons mixed glyphs, 3D renders and emoji; later HarvestHex's Roblox
+  build used emoji for weapon and HUD icons.
+- **Cause:** icons were left to a late art pass, and the start prompt never said "no emoji".
+- **Rule:** one generated icon set in one style, each icon made when its item is added; no emoji
+  in a Roblox build ([[Icons and Images]]).
+- **Example:** DigPower, 2026-11-22; HarvestHex, 2026-11-25.
+
+### Eight of the owner's screenshots studied
+- **Symptom:** the agent studied ~8 reference screenshots and only listed the rest.
+- **Rule:** look at every reference image ([[Design Process]]).
+- **Example:** DigPower, 2026-11-22.
+
+### Panels missing their stroke
+- **Symptom:** panels lacked their stroke and padding.
+- **Cause:** truncated fractional offsets.
+- **Rule:** measure against a reference screenshot (StudKit `docs/parity.md`) ([[UI and HUD Rules]]).
+- **Example:** DigPower, 2026-11-22.
+
+### Pop-ups that overlapped, then sat too far apart
+- **Symptom:** Grain and XP "+N" overlapped; the first fix put them in far-apart columns.
+- **Rule:** stack pop-ups in one column, currency on top, XP below, close together
+  ([[UI and HUD Rules]]).
+- **Example:** HarvestHex, 2026-11-28 and 11-29.
+
+### Nobody knew what the gems were
+- **Symptom:** "no idea what gems are" for the XP pop.
+- **Rule:** a currency or pickup uses a cartoony icon players already know ([[UI and HUD Rules]]).
+- **Example:** HarvestHex, 2026-11-29.
+
+### A button that seemed dead
+- **Symptom:** To Hub seemed to do nothing; a second press said "moving you".
+- **Cause:** the busy state cleared when the teleport started, not when it finished.
+- **Rule:** a slow action shows a spinner at once and ignores repeat presses until it ends
+  ([[UI and HUD Rules]], [[Multiplayer and Places]]).
+- **Example:** HarvestHex, 2026-11-29.
+
+### Lost on a big map
+- **Symptom:** "I'm getting lost, I don't know where my home is."
+- **Rule:** a large roaming map gets a minimap in the match ([[UI and HUD Rules]]).
+- **Example:** HarvestHex, 2026-11-28.
+
+### A naked hub and an unclear toggle
+- **Symptom:** the Hub HUD looked bare; on the pad panel it was hard to tell PVP on from off, with
+  a "+" button beside it.
+- **Rule:** show the selected character in the hub HUD; a toggle shows its state unmistakably,
+  with nothing unrelated beside it ([[UI and HUD Rules]]).
+- **Example:** HarvestHex, 2026-11-27.
+
+### Hotkeys on the side menu
+- **Symptom:** the left menu showed key chips.
+- **Rule:** no hotkeys on HUD side menus; hotkeys belong to the open window ([[UI and HUD Rules]]).
+- **Example:** HarvestHex, 2026-11-27.
+
+### A progress bar that never moved
+- **Symptom:** the XP bar read `17/80` and players saw nothing happen.
+- **Rule:** progress bars show decimals when gains are small ([[Economy and Balance]]).
+- **Example:** DigPower, 2026-11-22.
+
+### Hunting for the close button
+- **Symptom:** the owner hunted for the Tech Tree's close X, which was only in the corner.
+- **Rule:** full-screen windows get a second close X beside the header ([[UI and HUD Rules]]).
+- **Example:** DigPower, 2026-11-28.
+
+### Clicks landed on the wrong upgrade
+- **Symptom:** in a scaled, scrolling window the cursor had a vertical offset, so hovering one
+  upgrade bought another.
+- **Rule:** hit-testing must match what is drawn; test with a real mouse ([[UI and HUD Rules]]).
+- **Example:** DigPower, 2026-11-22.
+
+### Rewards that hid themselves
+- **Symptom:** opening a crate reopened the shop over the reveal; a second spin behind the prize
+  pop-up hid the first prize; a crate won on the wheel went into the inventory unseen.
+- **Rule:** a reward pop-up locks whatever made it and plays in full; won crates are stored and
+  shown where to open them ([[UI and HUD Rules]], [[Retention and Live-ops]]).
+- **Example:** DigPower, 2026-11-22 and 11-28.
+
+### A locked thing that looked usable
+- **Symptom:** an AFK arm dug at a rock that needed 6 rebirths.
+- **Rule:** a locked or unowned thing never looks usable ([[UI and HUD Rules]]).
+- **Example:** DigPower, 2026-11-22.
+
+### Names players didn't get
+- **Symptom:** "drone" wasn't as clear as "pets"; "titles" sounded like name tags; "power"
+  sounded like a resource that drains.
+- **Rule:** use the words players already know for menus and stats ([[UI and HUD Rules]]).
+- **Example:** DigPower, 2026-11-20 to 11-22.
+
+### A timer over the tooltips
+- **Symptom:** the event timer covered tooltips.
+- **Rule:** park persistent HUD widgets where tooltips don't open; test with a tooltip up
+  ([[UI and HUD Rules]]).
+- **Example:** DigPower, 2026-11-22.

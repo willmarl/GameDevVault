@@ -1,0 +1,71 @@
+---
+tags: [assets, api, launch]
+---
+# Open Cloud Recipes
+
+The Roblox web API calls an agent uses to set up and launch a game, all through Studio MCP
+`open_cloud_invoke` (base `https://apis.roblox.com`). A Studio must be open on a **published**
+place of the game (the MCP token comes from it), and the owner must have granted the scopes
+(Assistant > Manage MCP Servers > MCP Permissions). Load Roblox's `rbx-open-cloud-usage` and
+`rbx-permissions` skills first. Never use the owner's cookies. Where each call fits:
+[[Launch Checklist]].
+
+Read the ids first: `execute_luau` -> `game.GameId` (universe `{u}`), `game.PlaceId` (start place
+`{p}`), `game.CreatorId` (owner userId, or the group); other places with
+`GET /cloud/v2/universes/{u}/places`.
+
+## The calls
+| Task | Call | Notes |
+|---|---|---|
+| Name + description | `PATCH /cloud/v2/universes/{u}/places/{p}?updateMask=displayName,description`, body `{"path":"universes/{u}/places/{p}","displayName":..,"description":..}` | Scope `universe.place:write`. On the **start place**: the universe's own name is read-only and follows it. `updateMask=description` alone sets only the text. 409 = the place is open in Team Create: close it, retry |
+| Server size | same place PATCH, `updateMask=serverSize`, `{"serverSize": 6}` | Live for new servers, no republish. `GET` it back |
+| Upload image / audio / model | `POST /assets/v1/assets`, multipart: body `{"request":{"assetType":"Decal"/"Image"/"Audio"/"Model","displayName":..,"description":..,"creationContext":{"creator":{"userId":".."},"assetPrivacy":"OpenUse"}}}` + file part `fileContent` | Scopes `asset:read`, `asset:write`. Returns an operation: poll `GET /assets/v1/operations/{id}` until `done`, read `response.assetId`. Page icon and previews: **Image, Open Use** (Decal if Image is refused). Group games: `"groupId"` instead of `"userId"` |
+| Page icon | `PATCH /assets/v1/assets/{p}?updateMask=icon`, body `{"request":{"assetId":"{p}","icon":"assets/<image id>"}}` | **Must be multipart with a dummy file part named `unused`** (any small file). A JSON body gives 404. The place version doesn't change |
+| Thumbnails | same, `updateMask=previews`, `"previews":[{"asset":"assets/<id>","altText":".."}, ...]` | Same dummy-file trick. The list replaces the old one; its order is the page order. Check with `GET /assets/v1/assets/{p}?readMask=icon,previews` |
+| Home page A/B test | `POST /thumbnail-personalization-api/v1/universes/{u}/thumbnails/uploads` (multipart field `files`, scope `universe.thumbnail:write`) -> poll `.../uploads/status?operationIds=..` (`universe.thumbnail:read`), take each `homepageThumbnailId` (not the asset id) -> `POST .../personalization/create` `{"homepageThumbnailIds":[up to 5]}` | Roblox picks one per player and keeps click stats. Later swaps: `.../personalization/update` with the active config id (read with `GET .../personalization?status=Active`) keeps the stats |
+| List passes / products | `GET /game-passes/v1/universes/{u}/game-passes/creator?pageSize=50`, `GET /developer-products/v2/universes/{u}/developer-products/creator` | **Always list first**: they can't be deleted, so a rerun must reuse ids, not make twins |
+| Game pass | `POST /game-passes/v1/universes/{u}/game-passes`, multipart form fields `name`, `description`, `price`, `isForSale=false`, `isManagedPricingEnabled=false`, `isTrialEnabled=false`, file `imageFile` | Scopes `game-pass:write`/`:read`. Reply `gamePassId`. Rate limit 5/s. Use the circle-safe image |
+| Developer product | `POST /developer-products/v2/universes/{u}/developer-products`, fields `name`, `description`, `price`, `isForSale=false`, `isManagedPricingEnabled=false`, optional `imageFile` | Scopes `developer-product:write`/`:read`. Reply `productId`. Rate limit 3/s. Names must be unique |
+| Price change / on sale | `PATCH /game-passes/v1/universes/{u}/game-passes/{id}` or `PATCH /developer-products/v2/universes/{u}/developer-products/{id}`, field `price` or `isForSale=true` | Multipart form fields, never a JSON body. On sale only at launch with the owner's yes |
+| Ads | `/ads-management/v1/...`: campaign options, billing accounts, `campaigns:validate`, then create | Exact amount confirmed by the owner first ([[Ads]]) |
+| Analytics | `POST /analytics-query-api/v1/universes/{u}/metrics` with `x-api-key` | Not through Studio MCP (no analytics scope there): an owner-made API key ([[Analytics and Data]]) |
+
+## Decal id vs image id
+An ImageLabel needs the **image** id (`rbxassetid://<id>`).
+- **Where the image id is (Decal uploads, 2026-11):** the decal operation's `response.assetId` is the
+  DECAL id (it won't load in an ImageLabel). The image id is in `metadata.childOperations[0]`: that
+  child op ends `done` with a "1 item failed" error whose `failedItems` lists the image id (reason
+  `ModerationPending`). Confirm with `GET /assets/v1/assets/{imageId}` (assetType Image, moderation
+  Approved) and a PreloadAsync test in your own Studio.
+  > Example (SpiritDrift): 31 icons, all resolved this way (`art/icons/uploads.json`).
+- **Group-owned game = group creator:** with Studio's MCP token on a group-owned place, a
+  `creator.userId` upload fails with 403 "User not authenticated" even though the `asset:write`
+  scope probe passes; use `creator.groupId`. Open Cloud Decal uploads usually return
+an id that works directly, but a Creator Store **decal** id is not its image id (e.g. decal
+100000003 -> image 100000001). After the first upload, load one in your own Studio
+(`ContentProvider:PreloadAsync`, then check it shows). If it stays blank, resolve it: insert the
+decal in Studio and read its `Texture`, then store that image id (keep the decal id in the ledger).
+
+## Images in-game without a Decal upload
+A game thumbnail's asset id won't load as `rbxassetid://`, but
+`rbxthumb://type=Asset&id=<id>&w=768&h=432` does (768 x 432 max). Roblox downsizes every uploaded
+image to 1024 px.
+
+## Reading DataStores
+`execute_luau` in Edit with Studio API access on. Example: a feedback store with one key per UTC
+day (`"Day_" .. utcDay`) ([[Analytics and Data]]). Turn the access off again after.
+
+## Not in Open Cloud (dashboard or owner only)
+Creating a universe or adding places, publishing a `.rbxl`, genre and subgenre, promo text, the
+video upload (3 a month), the maturity questionnaire, making the game public, earnings,
+moderation, collaborators. Dashboard pages can be filled by the agent in the built-in browser with
+the owner signed in and the owner's yes ([[Game Details Form]], [[Content Rating]]).
+
+## Keep a ledger
+Rule: every created id goes into a file the checks read (`docs/robux-ids.tsv` as kind / key / name /
+price / id, `art/sound/uploads.json`, `art/icons/uploads.json`, `art/thumbnails/README.md`), at the
+moment it is created. Config, ledger and Roblox can't drift apart; a store-ledger tool rewrites the
+TSV from the config and the checks fail while they differ ([[Asset Pipeline Overview]]).
+
+> Example: HarvestHex created 29 items off sale in one pass, then 6 more at launch, and PATCHed two
+> prices ([[HarvestHex]]). DigPower found the multipart dummy-file trick ([[DigPower]]).

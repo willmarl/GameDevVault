@@ -1,0 +1,177 @@
+---
+tags: [lessons, agents, workflow]
+---
+# Agent and Workflow Lessons
+
+Lessons about running AI agents, worktrees, machines and the owner's time. Each one is
+Symptom / Cause / Rule / Example; the rule's full wording lives on the linked page. Index:
+[[Lessons Index]].
+
+## Parallel agents
+
+### A milestone built one feature at a time
+- **Symptom:** a whole milestone took one long session; the owner asked why there weren't more
+  agents.
+- **Cause:** features were built in sequence, with only 3 helper agents.
+- **Rule:** fan every milestone with 2+ independent features out to parallel agents, each in its
+  own worktree, on a shared base ([[Parallel Agents]]).
+- **Example:** HarvestHex M3, 2026-11-26. Parallel builds then saved about 6 hours.
+
+### Cold subagents re-read the repo
+- **Symptom:** resuming a 2.4 MB orchestrator transcript plus 6 cold subagents used 15% of a
+  5-hour usage window in 3 minutes.
+- **Cause:** every cold agent re-read the same files, and the resume reloaded the huge transcript.
+- **Rule:** read once, then fork; never resume a big transcript, start a fresh orchestrator with a
+  short brief ([[Parallel Agents]]).
+- **Example:** HarvestHex M5, 2026-11-28.
+
+### A shared base keeps 8 branches merge-clean
+- **Symptom (good):** 8 worktree agents merged with conflicts only in the `Main.*` scripts and one
+  HUD block.
+- **Cause:** the shared base landed first: the config shapes, asset-key tables, remotes and
+  per-feature check files every branch needed.
+- **Rule:** build the shared base before fanning out; give each agent named files it owns
+  ([[Parallel Agents]]).
+- **Example:** HarvestHex M4, 2026-11-26.
+
+### The whole fan-out hit the usage limit at once
+- **Symptom:** 8 worktree agents and the main chat stopped together, all mid-task, with
+  uncommitted work.
+- **Cause:** one 5-hour window shared by everything; no record of which branch held what.
+- **Rule:** write the branch-to-feature map and an "in progress" note in the handoff before
+  fanning out; after the reset, resume each agent with SendMessage, never restart it
+  ([[Parallel Agents]]).
+- **Example:** HarvestHex M4, 2026-11-26.
+
+### Two agents picked the same hotkey
+- **Symptom:** M opened both the Shop and the music toggle; a dialog's Buy (E) sat over a
+  darkened buy button also on E, and one press fired both.
+- **Cause:** parallel agents chose keys alone, and StudKit Pressables bind keys globally.
+- **Rule:** reserve hotkeys in the shared base before fanning out (one table per screen); a dialog
+  over a window takes its own key or mutes the window's ([[Parallel Agents]], [[UI and HUD Rules]]).
+- **Example:** HarvestHex M4, 2026-11-26.
+
+### Worktree agents started from a stale branch
+- **Symptom:** 5 of 6 worktree agents started 12 commits behind; the paperwork agent wrote
+  content-rating answers for a game without the spin wheel.
+- **Cause:** `isolation: worktree` branches from the remote default branch, and the last wave was
+  merged locally but never pushed.
+- **Rule:** push master (or check `git status -sb` says not ahead) before spawning worktree
+  agents; each agent first runs `git merge-base --is-ancestor <local master> HEAD`
+  ([[Parallel Agents]]).
+- **Example:** HarvestHex wave B, 2026-11-28. Again 2026-11-29: the base was committed but not
+  pushed, and 1 of 4 forks (`subagent_type: fork`) started from origin's master; it caught up
+  with a fast-forward merge once told. Push the base too, not only the last wave.
+
+### A headless orchestrator quit with agents running
+- **Symptom:** a headless `claude -p` run exited while 5 subagents were still working; they
+  stopped mid-work, uncommitted.
+- **Cause:** the orchestrator ended its turn before every subagent had reported.
+- **Rule:** never end a headless turn with subagents running (start it with
+  `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` and wait for every notification); every brief says
+  to commit a WIP checkpoint early and after each finished file ([[Parallel Agents]]).
+- **Example:** HarvestHex wave B, 2026-11-28.
+
+### Worktree isolation failed outside a git repo
+- **Symptom:** `isolation: worktree` failed, and one worktree's metadata vanished.
+- **Cause:** the session's working directory wasn't a git repo; an agent pruned or stashed.
+- **Rule:** create worktrees by hand when needed; tell agents never to prune or stash
+  ([[Parallel Agents]]).
+- **Example:** DigPower, 2026-11-22.
+
+### A scripted merge fix dropped shared lines
+- **Symptom:** after a "keep both sides" conflict fix, a block's `end` and a table's `}` were
+  gone and two blocks were interleaved.
+- **Cause:** an append-only resolution dropped the line both sides shared.
+- **Rule:** run the compile check right after any append-only merge; rebuild a big conflicted test
+  file as ours plus the branch's block taken whole ([[Parallel Agents]]).
+- **Example:** HarvestHex M2, 2026-11-26.
+
+### Near the usage limit
+- **Symptom:** the owner was at 95% of the window with build work queued.
+- **Cause:** building near the limit leaves agents cut off mid-change.
+- **Rule:** near the limit, do only cheap planning and Markdown work (theorycrafting, specs);
+  build after the reset ([[Parallel Agents]]).
+- **Example:** HarvestHex planning, 2026-11-25.
+
+## Git and files
+
+### Committing with -a published a private file
+- **Symptom:** the owner's private `docs/qa.md` was committed.
+- **Cause:** `git commit -qam` stages every tracked change.
+- **Rule:** never `git commit -a`; add files by name ([[Parallel Agents]]).
+- **Example:** DigPower, 2026-11-23.
+
+## Studio and machines
+
+### Using the owner's Studio
+- **Symptom:** an agent started Play in the owner's open Studio and screenshotted their desktop.
+- **Cause:** it drove whichever Studio was open and captured the whole screen.
+- **Rule:** use your own Studio on your own build; capture only the game window ([[Studio MCP]]).
+- **Example:** DigPower, 2026-11-23.
+
+### Taking the owner's gate build for your own
+- **Symptom:** a session worked in the owner's Gate B build, still open in Studio.
+- **Cause:** its own Studio had been closed, so the one open instance looked like its own.
+- **Rule:** open a separate copy for your Studio work and pick the instance by that file name;
+  the owner's place files are theirs once a gate hands them over ([[Studio MCP]]).
+- **Example:** HarvestHex, 2026-11-26.
+
+### Too many Studios ran out of RAM
+- **Symptom:** subagents each opened a Studio and the PC hit its RAM limit.
+- **Cause:** each Studio takes about 2 GB, and nothing capped them.
+- **Rule:** gate every Studio start on free RAM ([[Parallel Agents]], [[Studio MCP]]).
+- **Example:** HarvestHex, 2026-11-27.
+
+### Proving the agents run
+- **Symptom:** the owner saw no activity and asked whether 3 worktrees meant 3 subagents.
+- **Rule:** when asked, prove it with evidence: the process list, CPU and RAM, one worktree per
+  subagent ([[Working with the Owner#Status and long runs]]).
+- **Example:** HarvestHex, 2026-11-27.
+
+## Working with the owner
+
+### The owner read test bots as bot players
+- **Symptom:** asked about "the kite bot survives", the owner thought of in-game bot players and
+  answered a difficulty question about a test tool.
+- **Rule:** call them "test bots (they only measure balance, never in the game)" and ask about
+  the player's experience ("a no-upgrade run reaches 30:00 2 times in 7")
+  ([[Working with the Owner]]).
+- **Example:** HarvestHex Gate B, 2026-11-26.
+
+### A reported bug the owner couldn't find
+- **Symptom:** an agent reported a WASD bug the owner couldn't reproduce.
+- **Rule:** verify an agent's bug claim before passing it on, and say what isn't verified
+  ([[Working with the Owner]], [[AI Playtester]]).
+- **Example:** DigPower, 2026-11-22.
+
+### QA notes the owner couldn't read
+- **Symptom:** "Titles show over other players' excavators" in the QA list meant nothing to the
+  owner.
+- **Rule:** write QA steps in plain words: what to do and what to see ([[Working with the Owner]]).
+- **Example:** DigPower, 2026-11-23.
+
+### Long runs and queued work with no status
+- **Symptom:** the owner asked "are there subagents working on the other items?" and "running for
+  1h 11m, is that normal?"
+- **Rule:** keep a status board of queued and running agents, and say what a long run is doing
+  and why (a build, a 30-min match sim) ([[Working with the Owner]]).
+- **Example:** DigPower, 2026-11-22; HarvestHex, 2026-11-29.
+
+### Answering from memory
+- **Symptom:** a generic answer to a current-facts question.
+- **Rule:** research current facts with tools before answering from training
+  ([[Working with the Owner]]).
+- **Example:** DigPower, 2026-11-26.
+
+### Asking for paths already approved
+- **Symptom:** the agent asked per sub-folder for access the owner had already granted.
+- **Rule:** `Documents\roblox` and its sub-folders, and Studio MCP access, are pre-approved
+  ([[Working with the Owner]]).
+- **Example:** HarvestHex, 2026-11-27.
+
+### A regression theorised instead of bisected
+- **Symptom:** "rocks not respawning" after a change.
+- **Rule:** roll back to the last good build in a worktree and bisect; reproduce on a fresh save
+  before theorising ([[Testing]]).
+- **Example:** DigPower, 2026-11-23.

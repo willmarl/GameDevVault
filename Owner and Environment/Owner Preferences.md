@@ -1,0 +1,106 @@
+---
+tags: [preferences, owner]
+---
+# Owner Preferences
+
+The owner's taste and standing rules, collected from corrections given while making games. Read
+this before starting any game, so the owner never has to repeat a correction. Each rule is a
+default, not a law: if a game needs otherwise, raise it in the main chat
+([[Working with the Owner]]).
+
+This page holds the owner's **taste** and the rules about **money and spending**. Process rules
+live on their own pages (linked below). Game-design rules the owner gave live on the topic or
+genre page an agent reads when building that system; the index at the bottom links them.
+
+Not for EngineerLab: that lab ignores this vault's rules (see the `engineer-lab` memory).
+
+## Who the owner is
+- "The owner" is whoever runs this vault. Their background, machine, services and git identity
+  are in their own [[Environment]] page (`Personal/`, git-ignored; template in
+  `Personal.example/`). Read it first: how to explain things depends on it.
+- Wants to few-shot prompt an entire Roblox game: plays, publishes and records; agents do the
+  rest ([[Milestones and Gates]]).
+
+## Process rules (each has its own page)
+| Rule | Canonical page |
+|---|---|
+| One main chat: side sessions and subagents never ask the owner; they report back to it | [[Working with the Owner]] |
+| Plan first, then build; give options with a recommendation; look at every reference screenshot | [[Working with the Owner]], [[Design Process]] |
+| Do proofs of concept in a copy of the game before big gameplay changes | [[Design Process]] |
+| Subagents in parallel where it genuinely speeds the work (read once, then fork); not to spend usage (2026-11-30: the rush to use up weekly limits is over) | [[Parallel Agents]] |
+| Keep going without asking; stop only at the four gates | [[Milestones and Gates]] |
+| Studio: your own copy, never the owner's; `Stop-Process` when done; the RAM gate; the build folder holds only the owner's place files | [[Studio MCP]], [[Parallel Agents]] |
+| StudKit stays its own repo and game-agnostic; update its STYLE/MENUS docs when the owner teaches a UI rule | [[Working with the Owner#Keeping the vault and StudKit current]] |
+
+## Money and spending
+- **Prices: decide them yourself, with reasons.** Use mobile-game microtransaction psychology;
+  the owner does not want to set prices ([[Monetization and Pricing]]).
+- **Anything that spends the owner's money gets the exact amount confirmed first:** ads, Robux,
+  and paid generation credits (a paid image or 3D service like [[ForgeGUI]]). The owner answers
+  with the number ("i confirm $25").
+- Uploads and anything public or irreversible get the owner's yes first, asked once per batch at
+  a gate ([[Working with the Owner#What needs a yes]]).
+- Every darkened buy button offers the cheapest pack that covers the shortfall when clicked
+  (the top-up). Build it in from the start in any game with a currency economy
+  ([[Monetization and Pricing]]).
+
+## Taste: look and feel
+- **Stylized stud look everywhere** (UI panels, shaders, materials, props). Realistic materials
+  next to cartoon ones look wrong: no realistic rocks in a cartoon world.
+- **Animation is the fun part:** smooth, realistic motion paths (never triangle-shaped paths) and
+  real geometry that reads as the real object.
+  > Example (DigPower): a bucket with a real cavity whose opening faces the cab, and hydraulics
+  > that read as pistons ([[3D Models and Meshes]]).
+- **Generous, consistent spacing.** The owner counts the floor's visible squares, so check what
+  "a stud" means on screen, and keep the same spacing at every tier.
+- **Game hats or gear on the head replace avatar hats only** and keep the avatar's hair. Hair
+  clipping through the hat is fine. ([[HarvestHex]] uses hats as characters.)
+
+## Standing rules that live on other pages
+Each rule below is stated once, on its canonical page. Read that page when building the system.
+
+**UI and HUD** ([[UI and HUD Rules]]):
+- UI is StudKit only, started from its blocks.
+- Live-ops (Daily, Spin, events, free rewards) go top right, never in the left nav.
+- Settings is one coloured row per setting (big icon, bold title, one-line subtitle, ON/OFF
+  switch), with Music and Sound effects toggles in every place.
+- No hotkeys on side menus; short labels players already know.
+- Pop-ups of different kinds never overlap; claims are instant; toasts slide in from the top right.
+- The full list: hit areas, phone menus growing left, no top-centre clutter, pets and crate
+  windows.
+
+**Icons:** no emoji as icons in a Roblox build, not even as placeholders ([[Icons and Images]]).
+**No flat images either (hard rule, 2026-11-30):** every picture is a detailed, shaded icon like
+DigPower's, never a flat placeholder graphic. The owner: "why does the gift logo look primitive
+like something you made. should use icon just like excavator game has".
+
+**Camera and controls** ([[Camera and Controls]]): a free 3D camera by default, a fixed view
+only when the game is built for one, stated in the plan.
+
+**Feel** ([[Juice and Feel]]): floating world text with gradients, fancier VFX on paid items,
+distinct weapon looks, animate only with a target in front.
+
+**Onboarding** ([[Onboarding and First Minute]]): little ground arrows along a bezier curve,
+never a beacon; medals claimed by hand.
+
+**Numbers** ([[Economy and Balance]]): round numbers (1,900 not 1.92K; K only from 10,000).
+
+**Progression** ([[Progression Systems]]): an account level is cosmetic plus rewards, with no
+stat bonus.
+
+**Leaderboards** ([[Leaderboards]]): the owner kept off; podium colours; a scrollable top 50
+with "Your rank".
+
+**Content rating** ([[Content Rating]]): stays Minimal or Mild; no casino words or art.
+
+**Store page** ([[Store Page and Art]]): the description uses emoji; the in-game UI never does.
+
+**Performance** ([[Performance and Mobile]]): no start-up wait that holds live players.
+
+**Testing** ([[Testing]]): a game with a long run or a boss gets a hidden owner-only dev skip.
+
+**Genre rules the owner gave:**
+- Incremental simulators (rebirth, ordered pad upgrades, 0.5 multiplier steps, the HUD grid):
+  [[Incremental Simulator]].
+- Roguelite survivors (big roster, run-length modes, the near-impossible boss, packed fields,
+  the run loadout on the HUD): [[Roguelite Survivors]].

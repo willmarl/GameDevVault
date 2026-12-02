@@ -1,0 +1,97 @@
+---
+tags: [genre, checklist, planning]
+---
+# Genre Feature Checklist
+
+The features popular Roblox games share, with a default per genre. Every new game's plan
+(`/plan-roblox`) walks this list row by row and sets each row to **MVP**, **post-launch** or
+**N/A** for that game, with a one-line reason. The owner collected the first rows from games they
+played; the genre columns come from our games and from research (see each genre page).
+
+**Key:** **M** = MVP, **P** = post-launch, **o** = optional (decide per game), **-** = N/A.
+Genres: **Sim** = [[Incremental Simulator]], **Rogue** = [[Roguelite Survivors]],
+**Obby** = [[Obby and Platformer]], **Tyc** = [[Tycoon and Idle]], **TD** = [[Tower Defense]],
+**Shoot** = [[Shooter and Combat]], **ARPG** = [[Open-World Action RPG]] (researched).
+
+## Social and growth
+| Feature | How | Sim | Rogue | Obby | Tyc | TD | Shoot | ARPG | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| **Like + join group for a reward** | A "FREE REWARDS" chest in the hub: "Like the Game!" only asks; "Join the Group!" prompts and is checked on the server, once per account | M | M | M | M | M | M | M | Never reward likes (manipulation, no API). [[Retention and Live-ops]] |
+| **Friend boost** | A bonus per friend in the server (e.g. +10% of the main stat, max 5) | M | - | o | o | o | - | o | A stat bonus breaks PVP fairness; in fair games give a cosmetic or currency bonus instead |
+| **Favourite prompt** | After 30 min of play, at most every 3 days, only when no menu is open | M | M | M | M | M | M | M | [[Retention and Live-ops]] |
+| **Gifting** | Buy a pass or product for another player in the server | M | M | P | P | P | P | P | [[Monetization and Pricing]] |
+| **Leaderboards** | Three all-time boards: **Top Spenders, Time Played or a level, Top <the core loop>** | M | M | M | M | M | M | M | Sim: Wins, main stat. Rogue: Level, Survivor. Obby: stage or best time. Tyc: cash earned, rebirths. TD: highest wave. Shoot: kills, wins. [[Leaderboards]]: owner kept off, mock rows for the trailer |
+| **Feedback mailbox** | A world object (or menu row) that opens "Share your feedback" | M | M | P | M | M | P | M | [[Analytics and Data]] |
+| **Parties and matchmaking** | Join with friends; a lobby pad, an elevator or a queue to a match server | - | M | - | - | M | M | M | [[Multiplayer and Places]] |
+
+## Feel ("juice")
+| Feature | How | Sim | Rogue | Obby | Tyc | TD | Shoot | ARPG | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| **+N pop-ups** | A floating "+N" on every gain, sized by value; kinds stack in one column, never overlap | M | M | o | M | M | o | M | [[Juice and Feel]], [[Economy and Balance]] |
+| **Screen confetti** | A burst on big moments: level-up, rebirth, legendary, purchase, a win | M | M | M | M | M | P | M | StudKit Motion; respect reduced motion. [[Juice and Feel]] |
+| **Pitch ramping / musical combo** | Pickups in quick succession climb a semitone each and reset after a pause | M | M | o | o | o | - | o | A combo counter feeding PlaybackSpeed. [[Sound and Music]] |
+| **Robux purchase effect** | A special screen effect and sound on every Robux purchase, bigger for OP items | M | M | M | M | M | M | M | Paid items get fancier VFX. [[Juice and Feel]] |
+| **Thank-you line in the shop** | The shop ends with a short thank-you to supporters | M | M | M | M | M | M | M | [[Monetization and Pricing]] |
+| **Hit feedback** | Hit markers, damage numbers, a hit sound, a flash on the target | - | M | - | - | M | M | M | [[Combat and Enemies]] |
+
+## Progression
+| Feature | How | Sim | Rogue | Obby | Tyc | TD | Shoot | ARPG | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| **Prestige: Rebirth** | Resets the main stat and level, keeps the second currency; the first is easy; a UI button, not a place | M | - | o | M | - | - | - | Rogue: the meta shop and account level are the meta. [[Progression Systems]] |
+| **Sub upgrades** | Tool tiers, weapons, pets: each its own ladder feeding one multiplier stack | M | M | - | M | M | o | M | [[Progression Systems]] |
+| **Tech / upgrade tree** | Only if the game has many small upgrades; else ladders. Full screen: a close X beside the header too | o | o | - | o | o | - | P | Keep each node one plain effect |
+| **Achievements / medals** | Claimed by hand; claimed rows stay; titles shown over the player | P | M | M | P | P | P | P | Obby: badges per section. [[Retention and Live-ops]] |
+| **Account level** | XP from every session, a badge over the head, rewards every few levels, no stat bonus | o | M | - | - | M | M | M | [[Progression Systems]] |
+| **Earns offline** | Banked gains while away, capped (e.g. 8 h), shown on return with a x2 Robux option | o | - | - | M | - | - | - | Idle and tycoon. [[Tycoon and Idle]] |
+| **Big roster** | 15+ weapons and 12+ passives (or units); a run or loadout holds a fixed number; each looks distinct | - | M | - | - | M | M | M | A thin roster makes every run the same |
+| **Evolutions** | Max weapon + its partner passive + a chest = an evolved weapon; recipes shown | - | M | - | - | o | - | P | The build-chasing hook |
+| **Unlock goals** | VS-style goals ("reach Lv 7 with X", "survive 10:00") unlock items; a Robux tier skips one; a Collection window | - | M | - | - | o | o | o | Never Robux-only |
+| **Run length modes** | Short to full runs picked on the start pad, longer pays more, a reward table beside the picker | - | M | - | - | o | o | - | When a run passes ~10 min |
+| **Checkpoints and stage save** | The stage number saved; respawn at the checkpoint | - | - | M | - | - | - | M | [[Obby and Platformer]] |
+| **Plot ownership** | One plot per player that builds as they buy, saved and rebuilt on join | - | - | - | M | - | - | - | [[Tycoon and Idle]] |
+| **Owner dev skip** | Owner-only hidden menu: jump to the end game with max gear, god mode | o | M | o | o | M | o | M | When a run passes ~10 min or has a boss. [[Testing]] |
+
+## HUD
+| Feature | How | Sim | Rogue | Obby | Tyc | TD | Shoot | ARPG | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| **Run loadout bar** | Every weapon and passive slot with levels | - | M | - | - | M | M | M | [[UI and HUD Rules]] |
+| **Minimap** | Player facing, home, other players; tap to enlarge | o | M | - | - | - | o | M | Large roaming maps only, not the hub |
+| **Death / result screen** | Stats, plus Spectate, Back to Hub and a paid Revive | - | M | - | - | M | M | M | [[UI and HUD Rules]] |
+| **TP buttons at the top** | Teleport to key places (Race, Plot, Shop) | o | - | o | o | - | - | o | When walking somewhere takes over ~10 s. [[World and Level Layout]] |
+
+## Monetization
+| Feature | How | Sim | Rogue | Obby | Tyc | TD | Shoot | ARPG | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| **Stat ladder passes** | Cheap x2 of the main stat or currency, then x4, x8...; each needs the previous; cheaper per unit as it grows | M | M | - | M | o | - | o | Shoot: never sell power. [[Monetization by Genre]] |
+| **Top-up on insufficient funds** | A darkened buy offers the cheapest pack that covers the gap | M | M | o | M | M | o | M | Needs a currency-pack economy. [[Monetization and Pricing]] |
+| **Pay to speed up time** | Skip a wait (hatch, craft, cooldown) for Robux, priced by time left | o | - | - | o | o | - | - | Only where waits exist; never sell a wait you made on purpose |
+| **Skip Stage** | A cheap repeatable product that adds one stage | - | - | M | - | - | - | - | [[Obby and Platformer]] |
+| **Revive / continue** | A paid revive on the death screen, rising price per use, a countdown | - | M | - | - | o | - | o | [[Roguelite Survivors]] |
+| **Cosmetics** | Skins, trails, effects, emotes | P | P | M | P | M | M | M | The main income where power can't be sold |
+| **Season / battle pass** | A goal ladder per season, free and paid tracks | - | P | - | - | P | P | P | [[Retention and Live-ops]] |
+| **Pity** | Every Nth roll without a Legendary is a Legendary | M | o | - | - | o | o | o | If there are random rolls; paid random items show odds ([[Policy and Safety]]) |
+| **Limited supply OP item** | A global stock that rotates every few days, with rainbow text | P | - | - | P | P | - | - | Rainbow text. [[Retention and Live-ops]] |
+| **Starter pack** | A one-time bundle whose stated value is the true sum, for a limited time | P | M | o | P | P | P | P | [[Monetization and Pricing]] |
+
+## Retention
+| Feature | How | Sim | Rogue | Obby | Tyc | TD | Shoot | ARPG | Notes |
+|---|---|---|---|---|---|---|---|---|---|
+| **Free spin every 30 min** | A wheel with odds shown; extra spins for Robux; Spin waits for Collect; crate prizes stored | M | o | P | o | o | - | o | No casino words ([[Content Rating]]). [[Retention and Live-ops]] |
+| **Free x2 boost after 10 min** | After 10 min in a session, a free x2 of the main stat for 10-15 min; teaches the paid boost | M | o | - | M | o | - | o | [[Onboarding and First Minute]] |
+| **Daily reward** | A 7-day calendar, day 7 a great reward; opens itself for returning players; Skip Day / Unlock All for Robux | M | M | P | M | M | P | M | [[Retention and Live-ops]] |
+| **Playtime gifts** | 7 gifts over the first hour of play each UTC day, a HUD button with a countdown | P | P | P | P | P | o | P | [[Retention and Live-ops]] |
+| **Daily / weekly quests** | 3 daily + 4 weekly goals from lifetime counters, paying scaled rewards | P | P | - | P | M | M | M | [[Retention and Live-ops]] |
+| **AFK-area minigames** | Small 2D games (runner, flyer, catcher) with bests and a Top 10, shown only where players park to train | P | - | - | o | - | - | - | [[Retention and Live-ops]] |
+| **Events** | Themed 2-week events with a hub build, a currency, a crate and a multiplier; scheduled weeks ahead | P | P | P | P | P | P | P | [[Retention and Live-ops]] |
+
+## How to use it
+- `/plan-roblox` copies the rows into the plan with this game's genre column as the starting
+  value, then sets each to MVP / post-launch / N/A with a reason.
+- **Keep the MVP / post-MVP list as a standing file** in the game repo (the owner re-reads it to
+  answer "what's left?"), and state the milestone count in the plan up front.
+- A game that mixes genres takes the union of the columns and drops the rows that fight the core
+  loop (a stat friend boost in a PVP game).
+- New finds go here: add a row when the owner or a playtest spots a common feature, and fill
+  every genre column.
+- Each game's own status against this list lives in its case study ([[DigPower]],
+  [[HarvestHex]]).

@@ -1,0 +1,70 @@
+---
+tags: [design, workflow]
+---
+# Design Process
+
+How to make design choices fast without building things twice: show options, work from
+references, prototype cheaply, scope MVP vs post-launch, then verify the real thing.
+How to talk to the owner (one main chat, closed questions) is on [[Working with the Owner]].
+
+## Show options, recommend one
+| Kind | How to show it |
+|---|---|
+| Generated art | 4 images per prompt, several prompts, one contact sheet per kind (rows = prompts, columns = takes), named A1-A4 / T1-T4 so the answer can be "A1 T2" ([[Icons and Images]]) |
+| UI concepts | Before building a screen in Roblox, mock 3-4 directions on one animated HTML/CSS page. Each sits in a 16:9 frame sized with container units (`cqw`) so it scales like a real screen, in the game's font and colours. Embed images as data URIs: the app's preview pane can't load relative paths. Build the pick once, in Luau |
+| Sounds and music | Rank candidates with earshot, then offer 2-3 finalists; generate several themes and let the owner pick ([[Sound and Music]]) |
+| Animation | An HTML motion-path page (smooth curves, timing) when a motion looks jagged |
+| Maps | A Blender mockup; the agent reads the `.blend` export and builds to it ([[World and Level Layout]]) |
+
+Rule: recommend one option and say why. Mixes are normal ("B's motion with A's tips").
+Label options with letters and numbers so a short reply is unambiguous.
+
+> Example (DigPower): the loading-screen concepts page was `art/loading/concepts.html`.
+
+## Art direction first
+- Give the look as named game aesthetics ("mechanical and cool, like Warcraft 3 humans and
+  StarCraft 2 terrans") and make AI concept art before any model.
+- Special events get their own strong themed brief (for example a space event in a
+  StarCraft 2 / Warhammer 40k style), written down before the event's art.
+- The house style (stud look, cartoon, bright lighting) is on [[Juice and Feel]].
+
+## References
+- **Look at every reference image, not a sample,** and read the folder structure: the folder
+  names (menus, misc, full-screen UI) say where things sit on screen. Large teardowns can go
+  to subagents, one per folder.
+- Keep the owner's image numbers ("image 4, 5 and 6") when you talk about them.
+- A screen recording of someone playing a reference game shows mechanics and timing better than
+  screenshots plus notes. Ask for one when a mechanic is unclear, and study it frame by frame.
+- Look for an owner-supplied kit, model or `.rbxl` first (a downloaded UI pack, a mockup)
+  before making one from scratch.
+
+## Prototype cheaply
+1. **HTML prototype** for the core idea: one file, a proof of concept. Drive it headlessly (a
+   `window.<Game>` state object and an `update(dt)` loop) so a bot can check its balance
+   ([[Economy and Balance]]).
+2. **The prototype is not the spec.** Its numbers and camera are guesses: a top-down prototype
+   does not mean a top-down game ([[Camera and Controls]]), and prototype pacing has finished
+   a whole game in 30 minutes.
+3. **A copy of the game** for a risky mechanic: prove it there, then merge.
+
+## Scope: MVP vs post-launch
+- The MVP is the gameplay loop with no Robux, but shape the code for the store from day one
+  ([[Core Loop and Session Design]], [[Monetization and Pricing]]).
+- Walk the [[Genre Feature Checklist]] and mark every row MVP / post-launch / N/A with a reason.
+- Pick one environment for the MVP (for example a small cave-mouth hub or the whole open
+  quarry), not both; the other can come later.
+- State the milestone count in the plan and keep milestones small ([[Milestones and Gates]]).
+- Keep a standing "MVP vs post-launch" list in the game's handoff doc, so "what is left?" has
+  a one-look answer.
+- Leave room for post-launch features: a stubbed HUD slot ([[UI and HUD Rules]]), an empty plot
+  in the hub ([[World and Level Layout]]).
+
+## Beat game-dev blindness
+After weeks on a game you can't see it fresh. Playtest on an alt account like a brand-new
+player: no dev panel, no knowledge of where things are. Question the loop against the real
+audience's patience ([[Core Loop and Session Design]], [[Testing]]).
+
+## Then verify the real thing
+Live servers behave differently from Studio: load times, phones, real accounts, other players.
+A feature that depends on timing gets a live check before it is called done
+([[Testing]], [[Performance and Mobile]]).

@@ -1,0 +1,135 @@
+---
+tags: [genre, tycoon]
+---
+# Tycoon and Idle
+
+A tycoon gives each player a plot that builds itself as they buy it: droppers make product,
+conveyors carry it, a collector turns it into cash, and cash buys the next button. Idle games
+are the same economy with less walking: income keeps coming while the player waits or is away.
+
+We haven't shipped one yet. Claims marked (research) come from creator guides, DevForum threads
+and the top games; treat them as starting values to test.
+
+Compare with the others in [[Genre Index]]; per-genre feature defaults are in
+[[Genre Feature Checklist]].
+
+## Subgenres
+| Kind | What it is |
+|---|---|
+| **Classic dropper tycoon** | Droppers, conveyors, a collector, a row of buy buttons per plot |
+| **Themed business tycoon** | Customers or shoppers instead of parts (a mall, a restaurant, a pizza place); upgrades raise traffic and price |
+| **Base or war tycoon** | The plot builds defences and weapons; players raid each other |
+| **Idle / clicker** | No plot walking: a panel of generators, offline earnings, prestige |
+
+Store genre: Simulation -> Tycoon, or Simulation -> Idle ([[Game Details Form]]).
+
+## The loop
+1. **Claim a plot** on join (or be given one).
+2. **Collect cash** from the collector (or automatically).
+3. **Buy the next button:** a dropper, a faster belt, an upgrader, a wall, a floor.
+4. **Income rises,** the next buttons appear, the building grows.
+5. **Rebirth** when the plot is complete: the plot resets for a permanent income multiplier.
+6. Repeat with bigger droppers and a bigger building.
+
+## Design rules
+- **Each next purchase takes about a couple of minutes** of current income (research). Faster
+  feels trivial; slower feels stuck.
+- **25-40 purchasable items over 3-4 tiers** for a first plot, giving **30-60 min to the first
+  rebirth** (research: "the hook"). This is slower than an incremental simulator's 2-5 min first
+  rebirth: a tycoon's first plot is itself the reward.
+- **A branching upgrade tree,** not one straight row (research): let the player pick what to buy
+  next (more droppers, faster belts, upgraders, decoration).
+- **The building is the progress bar.** Every buy should visibly add something on the plot.
+- **Start small, expand outward** (research): the first buttons sit by the spawn pad; later ones
+  lead the player round the plot and up floors.
+- **A distinct hook** (research): there are close to a million tycoons on Roblox. The theme and
+  one twist (a raid, a customer sim, a vehicle) decide whether anyone stays.
+- Income per second = drop value / drop interval; show it on the HUD so upgrades read as numbers.
+- Round costs and the number formats: [[Economy and Balance]].
+
+## Systems checklist (MVP defaults)
+| System | MVP default |
+|---|---|
+| Plot assignment and ownership | MVP: identical plots, an Owner value, every button and collector checks it |
+| Droppers, conveyors, collector, upgraders | MVP |
+| Buy buttons with price labels | MVP; a darkened button opens the top-up ([[Monetization and Pricing]]) |
+| Save the unlocked buttons | MVP: cash, rebirths and the list of unlocked button ids ([[Data Saving]]) |
+| Rebirth | MVP if the first plot finishes inside ~1 h; else post-launch |
+| Auto-collect | MVP as a pass (below) |
+| Offline earnings | MVP for idle games, post-launch for plot tycoons: banked while away, capped (e.g. 8 h), shown on return with a x2 Robux option |
+| Owner-only doors and walls | MVP (a VIP or friends-only door is a common pass) |
+| Leaderboards | MVP: cash earned (all-time), rebirths, Top Spenders ([[Leaderboards]]) |
+| Daily reward, spin, events | Post-launch ([[Retention and Live-ops]]) |
+| Raids and PVP | Base and war tycoons only |
+
+## Pacing targets
+| Target | Window |
+|---|---|
+| First purchase | within 10-20 s (the first dropper is free or nearly) |
+| Each next purchase | ~1-3 min of current income (research) |
+| First plot complete / first rebirth | 30-60 min (research) |
+| Rebirth cost growth | about x2.5 per rebirth (research; an example guide) |
+| Rebirth multiplier | +0.5 per rebirth, or x2 then x3 (research) |
+| Offline earnings cap | a few hours (8 h is a common cap) |
+
+Simulate it with a pacing bot that buys like a player (the cheapest affordable button first),
+as in [[Economy and Balance]]. The idle-earnings formula has to be the same module the server
+uses.
+
+## Monetization
+The standard pass stack (research) doesn't break the balance:
+
+| Kind | Pattern |
+|---|---|
+| x2 Cash pass | Permanent, stacks with rebirth (seen at R$ 299-399) |
+| Auto-Collect pass | Cash goes straight to the player, no walking to the collector (seen at ~R$ 199) |
+| VIP pass | A VIP door or area, a faster dropper, a name tag |
+| Cash packs | 3 sizes scaled to the player's current income |
+| Boosts | x2 income for 15-30 min |
+| Offline x2 | Double the banked earnings on return |
+
+- **Don't sell a rebirth skip** or direct plot completion (research): it removes the core loop.
+  (Incremental simulators do sell Skip Rebirth; there the reset is quick and repeated.)
+- Prices end in 9 and the first buy is cheap ([[Monetization and Pricing]], [[Monetization by Genre]]).
+
+## Retention
+- The half-built plot is the reason to come back; offline earnings make the return pay.
+- Rebirth tiers that unlock new dropper models and building themes.
+- Limited droppers or decorations for events ([[Retention and Live-ops]]).
+- Visiting friends' plots, a plot like or rating board (optional).
+
+## Camera and controls
+The default third-person camera ([[Camera and Controls]]). Buttons are walk-over pads or click
+prompts; a walk-over buy is fine only when the player walked onto it on purpose (never a top-up
+on a walk-over pad).
+
+## Engineering notes
+- **Plots:** identical models (Plot1..PlotN). Assign on join, clear the Owner on leave so the plot
+  can be reclaimed. If no plot is free, the server is full: size the server to the plot count.
+- **All cash and buys on the server.** A button checks the owner and the price on the server; a
+  `bought` flag stops a double buy.
+- **Destroy every cash part at the collector.** Parts left lying around pile up and kill the frame
+  rate. For many droppers, simulate the drops as data and draw only near the player
+  ([[Performance and Mobile]]).
+- **Save the unlock list, then rebuild the plot on join** from it.
+- Saves: autosave every ~2 min, retry with backoff, and if a load fails, never save defaults over
+  the real data ([[Data Saving]]).
+- Receipts are idempotent ([[Monetization and Pricing]]).
+- Conveyors: an anchored part with a set `AssemblyLinearVelocity`, a slight slope, low side walls.
+
+## Server size
+**Server size = the plot count:** most tycoons ship 6 plots a server (research); 4-8 is the
+usual range.
+
+## Build order
+1. One plot: dropper, conveyor, collector, three buttons, cash on the HUD.
+2. Plot assignment for N players, ownership checks, the save and the rebuild.
+3. The full first plot (25-40 items) and the pacing bot.
+4. Rebirth, passes (x2 Cash, Auto-Collect, VIP), top-up, leaderboards.
+5. Offline earnings, daily reward, store page ([[Launch Checklist]]).
+
+## Risks
+- Too many dropped parts on phones.
+- A flat economy curve: every buy feels the same.
+- A generic theme in a crowded genre.
+- Client-side cash or buys (exploits) ([[Security and Exploits]]).

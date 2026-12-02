@@ -1,0 +1,8 @@
+# Obsidian per-device state
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+.claude/
+
+# Your own setup (machine, services, identity): its own private repo, see Personal.example/
+Personal/

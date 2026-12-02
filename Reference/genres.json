@@ -1,0 +1,276 @@
+{
+  "_about": "Roblox Creator Hub > Experience > Game details > Genre / Subgenre dropdowns, captured 2026-11-29. Subgenre is optional ('None' is always offered) and its list depends on the genre. Genres can only be changed every 3 months. Docs: https://create.roblox.com/docs/production/publishing/experience-genres",
+  "genres": [
+    {
+      "id": "action",
+      "label": "Action",
+      "subgenres": [
+        {
+          "id": "battlegrounds_and_fighting",
+          "label": "Battlegrounds & Fighting"
+        },
+        {
+          "id": "music_and_rhythm",
+          "label": "Music & Rhythm"
+        },
+        {
+          "id": "open_world_action",
+          "label": "Open World Action"
+        }
+      ]
+    },
+    {
+      "id": "adventure",
+      "label": "Adventure",
+      "subgenres": [
+        {
+          "id": "exploration",
+          "label": "Exploration"
+        },
+        {
+          "id": "scavenger_hunt",
+          "label": "Scavenger Hunt"
+        },
+        {
+          "id": "story",
+          "label": "Story"
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Education",
+      "subgenres": []
+    },
+    {
+      "id": "entertainment",
+      "label": "Entertainment",
+      "subgenres": [
+        {
+          "id": "music_and_audio",
+          "label": "Music & Audio"
+        },
+        {
+          "id": "showcase_and_hub",
+          "label": "Showcase & Hub"
+        },
+        {
+          "id": "video",
+          "label": "Video"
+        }
+      ]
+    },
+    {
+      "id": "obby_and_platformer",
+      "label": "Obby & Platformer",
+      "subgenres": [
+        {
+          "id": "classic_obby",
+          "label": "Classic Obby"
+        },
+        {
+          "id": "runner",
+          "label": "Runner"
+        },
+        {
+          "id": "tower_obby",
+          "label": "Tower Obby"
+        }
+      ]
+    },
+    {
+      "id": "party_and_casual",
+      "label": "Party & Casual",
+      "subgenres": [
+        {
+          "id": "childhood_game",
+          "label": "Childhood Game"
+        },
+        {
+          "id": "coloring_and_drawing",
+          "label": "Coloring & Drawing"
+        },
+        {
+          "id": "minigame",
+          "label": "Minigame"
+        },
+        {
+          "id": "quiz",
+          "label": "Quiz"
+        }
+      ]
+    },
+    {
+      "id": "puzzle",
+      "label": "Puzzle",
+      "subgenres": [
+        {
+          "id": "escape_room",
+          "label": "Escape Room"
+        },
+        {
+          "id": "match_and_merge",
+          "label": "Match & Merge"
+        },
+        {
+          "id": "word",
+          "label": "Word"
+        }
+      ]
+    },
+    {
+      "id": "rpg",
+      "label": "RPG",
+      "subgenres": [
+        {
+          "id": "action_rpg",
+          "label": "Action RPG"
+        },
+        {
+          "id": "open_world_and_survival_rpg",
+          "label": "Open World & Survival RPG"
+        },
+        {
+          "id": "turn_based_rpg",
+          "label": "Turn-based RPG"
+        }
+      ]
+    },
+    {
+      "id": "roleplay_and_avatar_sim",
+      "label": "Roleplay & Avatar Sim",
+      "subgenres": [
+        {
+          "id": "animal_sim",
+          "label": "Animal Sim"
+        },
+        {
+          "id": "dress_up",
+          "label": "Dress Up"
+        },
+        {
+          "id": "life",
+          "label": "Life"
+        },
+        {
+          "id": "morph_roleplay",
+          "label": "Morph Roleplay"
+        },
+        {
+          "id": "pet_care",
+          "label": "Pet Care"
+        }
+      ]
+    },
+    {
+      "id": "shooter",
+      "label": "Shooter",
+      "subgenres": [
+        {
+          "id": "battle_royale_shooter",
+          "label": "Battle Royale"
+        },
+        {
+          "id": "deathmatch_shooter",
+          "label": "Deathmatch Shooter"
+        },
+        {
+          "id": "pve_shooter",
+          "label": "PvE Shooter"
+        }
+      ]
+    },
+    {
+      "id": "shopping",
+      "label": "Shopping",
+      "subgenres": [
+        {
+          "id": "avatar_shopping",
+          "label": "Avatar Shopping"
+        }
+      ]
+    },
+    {
+      "id": "simulation",
+      "label": "Simulation",
+      "subgenres": [
+        {
+          "id": "idle",
+          "label": "Idle"
+        },
+        {
+          "id": "incremental_simulator",
+          "label": "Incremental Simulator"
+        },
+        {
+          "id": "physics_sim",
+          "label": "Physics Sim"
+        },
+        {
+          "id": "sandbox",
+          "label": "Sandbox"
+        },
+        {
+          "id": "tycoon",
+          "label": "Tycoon"
+        },
+        {
+          "id": "vehicle_sim",
+          "label": "Vehicle Sim"
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "label": "Social",
+      "subgenres": []
+    },
+    {
+      "id": "sports_and_racing",
+      "label": "Sports & Racing",
+      "subgenres": [
+        {
+          "id": "racing",
+          "label": "Racing"
+        },
+        {
+          "id": "sports",
+          "label": "Sports"
+        }
+      ]
+    },
+    {
+      "id": "strategy",
+      "label": "Strategy",
+      "subgenres": [
+        {
+          "id": "board_and_card_games",
+          "label": "Board & Card Games"
+        },
+        {
+          "id": "tower_defense",
+          "label": "Tower Defense"
+        }
+      ]
+    },
+    {
+      "id": "survival",
+      "label": "Survival",
+      "subgenres": [
+        {
+          "id": "one_vs_all",
+          "label": "1 vs All"
+        },
+        {
+          "id": "escape",
+          "label": "Escape"
+        }
+      ]
+    },
+    {
+      "id": "utility_and_other",
+      "label": "Utility & Other",
+      "subgenres": []
+    }
+  ]
+}
