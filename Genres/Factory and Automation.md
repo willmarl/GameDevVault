@@ -189,6 +189,14 @@ Building wants a **top-down or steep-tilt camera** with a grid cursor ([[Camera 
 - **PC:** hover ghost, R to rotate, drag to lay belts, right click to remove.
 - **Gamepad:** a cursor that snaps to cells.
 - Keep touch targets large and hide the world UI that blocks the grid ([[UI and HUD Rules]]).
+- **Facing rules, decided up front** (ToyFactory M1 spent three fix waves on them):
+  - each belt in a drag faces the next tile;
+  - a drag's last belt turns into an accepting box or machine beside it;
+  - a machine that feeds nothing yet turns toward a belt laid beside it;
+  - a new Miner faces an adjacent belt or machine.
+  - Players don't think about rotation on a phone, so the game must.
+- **Draw the resource patches and a first-loop guide in the first build,** not after a playtest
+  ([[ToyFactory]]).
 
 ## Engineering notes
 ### Do not use physics for items
