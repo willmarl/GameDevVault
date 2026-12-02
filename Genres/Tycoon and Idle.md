@@ -20,6 +20,7 @@ Compare with the others in [[Genre Index]]; per-genre feature defaults are in
 | **Themed business tycoon** | Customers or shoppers instead of parts (a mall, a restaurant, a pizza place); upgrades raise traffic and price |
 | **Base or war tycoon** | The plot builds defences and weapons; players raid each other |
 | **Idle / clicker** | No plot walking: a panel of generators, offline earnings, prestige |
+| **Build-a-track tycoon** | "Build a ___": each player builds a track or run from bought pieces that earn per second; a vehicle or marble passing collects each piece's bank; a limited-stock piece shop with a restock timer and mutations |
 
 Store genre: Simulation -> Tycoon, or Simulation -> Idle ([[Game Details Form]]).
 
@@ -46,6 +47,30 @@ Store genre: Simulation -> Tycoon, or Simulation -> Idle ([[Game Details Form]])
   one twist (a raid, a customer sim, a vehicle) decide whether anyone stays.
 - Income per second = drop value / drop interval; show it on the HUD so upgrades read as numbers.
 - Round costs and the number formats: [[Economy and Balance]].
+
+## Build-a-track tycoons
+(research / in progress) The player's "plot" is a track built from pieces, and a runner (a
+vehicle, a marble) passing over the track is what collects the money.
+- **Snap to the open end** rather than free grid placement: no aiming, so it works on phones,
+  and the track always connects, so every piece pays.
+- **The runner follows a scripted path, not physics:** physics loops and jumps fail at random
+  and lag on phones. The server schedules laps from path lengths; clients draw the runner along
+  the same path. Contraption pieces animate by timing.
+- **Each piece banks its income, with a cap** (about 60 s of its rate), so the runner's lap is
+  the action that pays and a faster or extra runner is worth buying.
+- **Height as a light constraint:** pieces that would sink below the floor run flat; drops and
+  loops need height; a lift piece (always buyable) gets it back.
+- **Limited-stock piece shop:** stock rolled per player per UTC window, a shared countdown, rare
+  pieces only sometimes. A paid refill restores the shown set; a paid new random draw would be a
+  paid random item.
+- **Mutations** (Golden, Diamond) roll only on cash buys; Robux piece buys are always Normal.
+  Runner crates are cash only, odds shown.
+- **A piece limit and a plot size** make rarer pieces matter; a sell shop turns old pieces into
+  cash. Rebirth raises the limit, the plot and the piece tier.
+
+> Example (BuildMarbleRun): a toy marble run in a giant bedroom; refill R$ 19 restores the
+> shown stock, restock every 2 min, bank cap 60 s, rebirth resets cash only. See
+> [[BuildMarbleRun]].
 
 ## Systems checklist (MVP defaults)
 | System | MVP default |

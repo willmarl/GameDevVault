@@ -64,7 +64,9 @@ Genres: **Sim** = [[Incremental Simulator]], **Rogue** = [[Roguelite Survivors]]
 |---|---|---|---|---|---|---|---|---|---|
 | **Stat ladder passes** | Cheap x2 of the main stat or currency, then x4, x8...; each needs the previous; cheaper per unit as it grows | M | M | - | M | o | - | o | Shoot: never sell power. [[Monetization by Genre]] |
 | **Top-up on insufficient funds** | A darkened buy offers the cheapest pack that covers the gap | M | M | o | M | M | o | M | Needs a currency-pack economy. [[Monetization and Pricing]] |
-| **Pay to speed up time** | Skip a wait (hatch, craft, cooldown) for Robux, priced by time left | o | - | - | o | o | - | - | Only where waits exist; never sell a wait you made on purpose |
+| **Pay to speed up time** | Skip a wait (hatch, craft, cooldown) for Robux, priced by time left | o | - | - | o | o | - | - | Only where waits exist; never sell a wait you made on purpose (owner-requested exception: the restock refill in build-a-track tycoons, [[BuildMarbleRun]]) |
+| **Limited-stock shop with restock timer** | Per-player stock rolled per UTC window, a shared countdown; a paid refill restores the shown set only, never a paid new random draw | o | - | - | M | o | - | o | M for build-a-track tycoons; one shared stock rule on server and UI. [[Tycoon and Idle]] |
+| **Sell shop** | Sell owned items for part of their price (e.g. 50%), so old items fund better ones | o | - | - | M | o | - | o | M for build-a-track tycoons, where a piece limit fills. [[Tycoon and Idle]] |
 | **Skip Stage** | A cheap repeatable product that adds one stage | - | - | M | - | - | - | - | [[Obby and Platformer]] |
 | **Revive / continue** | A paid revive on the death screen, rising price per use, a countdown | - | M | - | - | o | - | o | [[Roguelite Survivors]] |
 | **Cosmetics** | Skins, trails, effects, emotes | P | P | M | P | M | M | M | The main income where power can't be sold |

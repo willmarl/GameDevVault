@@ -44,7 +44,7 @@ genre is [[Genre Feature Checklist]].
 | Incremental simulator ("+1" games) | [[Incremental Simulator]] | yes, [[DigPower]] |
 | Roguelite survivors | [[Roguelite Survivors]] | yes, [[HarvestHex]] |
 | Obby and platformer | [[Obby and Platformer]] | researched |
-| Tycoon and idle | [[Tycoon and Idle]] | researched |
+| Tycoon and idle | [[Tycoon and Idle]] | in progress, [[BuildMarbleRun]] |
 | Tower defense | [[Tower Defense]] | researched |
 | Shooter and combat | [[Shooter and Combat]] | researched |
 | Open-world action RPG (driving) | [[Open-World Action RPG]] | in progress, [[SpiritDrift]] |
@@ -123,6 +123,7 @@ Games we built, with their ids, decisions, numbers, results and reusable code.
 - [[HarvestHex]]: a [[Roguelite Survivors]] game; [[HarvestHex - Milestone Log]],
   [[HarvestHex - Monetization and Pacing]]
 - [[SpiritDrift]]: an [[Open-World Action RPG]] where you are a car (in progress)
+- [[BuildMarbleRun]]: a build-a-track [[Tycoon and Idle]] game, a toy marble run (in progress)
 - [[Ads Tests]]: every paid ad test and its result
 
 ## Lessons
