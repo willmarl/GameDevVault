@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: in progress; Gate A passed 2026-12-02, M1 factory core
+status: in progress; Gate A passed 2026-12-02, M1 done, M2 Build-Off
 ---
 # ToyFactory
 
@@ -74,10 +74,33 @@ Pacing targets: first machine under 10 s, first sale under 60 s, first tech 3-5 
 20-30 min, tier 3 at 2-3 h, tier 4 at 8-12 h; a new player's first Build-Off earns 1 star.
 
 ## 6. Results
-None yet.
+**M1 factory core, done 2026-12-02** (no players yet; numbers from checks and AI playtests):
+- 2196 Lune checks; 47 planted bugs (mutants) all caught; parity with the HTML prototype exact
+  (0.0000 over 20 cases).
+- The checks writer found 8 real base bugs (bridge capacity and stranded tunnels, a mixed-belt
+  Shaper, the mirror's Coins rate and Build-Off kit, the rejoin refund, the blueprint cap) before
+  any player could.
+- Pacing for a bot that follows only the guide's hints: first Miner 0:08, first sale 0:19, first
+  tech 4:18 (target 3-5 min).
+- Perf: server tick about 0.07 ms a plot; the client item pass 0.03-0.04 ms with 2,400 items; phone
+  fps is unmeasured until Gate C.
+- It took four AI playtests and four fix waves before a new player could reach the first tech by
+  sight alone (see section 7).
 
 ## 7. What we'd do differently
-Nothing yet.
+- **Write the first-loop guide and draw the resource patches in the first wave, not after the
+  playtest.** The first AI playtest sat at 0 Coins for 4 minutes: nothing showed where to mine or
+  which way belts and Miners point. For a builder game the "where do I start" layer is part of the
+  core, not polish ([[Onboarding and First Minute]]).
+- **Facing is the hard part of grid building on touch.** Three waves went to it: drag-laid belts,
+  a Miner's default facing, and a drag's last belt beside the target. Machines now turn to face a
+  belt laid beside them and a line's end turns into the box it stops next to. Plan these rules up
+  front for any belt game.
+- **Test the guide with a bot that uses the real input rules.** The guide bot first planned
+  ideal routes and passed while the AI player rerouted; it now releases drags through build mode's
+  own `release` function.
+- **The playtester's "button did nothing" was the click offset again** (also HarvestHex): it cost a
+  fix round. The rule is now in the [[AI Playtester]] page.
 
 ## 8. Reusable code
 None yet.
