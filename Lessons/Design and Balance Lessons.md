@@ -77,6 +77,17 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 
 ## Genre design
 
+### Bots passed, the loop wasn't fun
+- **Symptom:** every bot pacing target passed, but the owner found the loop not fun.
+- **Cause:** one steering axis plus a passive number check ("smash it if your stat is at least
+  the number") gives no choices, and the bots can't measure fun. Every tier was only a bigger
+  multiplier.
+- **Rule:** a 5-minute feel prototype of the verb comes before the economy sim and its tuning,
+  and each tier of an upgrade ladder should change how the game plays, not only a multiplier
+  ([[Design Process]], [[Progression Systems]]). See also "An upgrade that wasn't fun" below.
+- **Example (SailHome):** rejected at Gate A, 2026-12-02. Two feel prototypes followed, then a
+  new direction (a driven obstacle course).
+
 ### Six weapons made every run the same
 - **Symptom:** in the first owner playtest every run had the same loadout; Scythe, Sickle and
   Thresher all read as white glow rectangles; 30-min runs felt long for kids; no quick way to test

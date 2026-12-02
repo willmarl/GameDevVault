@@ -46,6 +46,14 @@ Label options with letters and numbers so a short reply is unambiguous.
    does not mean a top-down game ([[Camera and Controls]]), and prototype pacing has finished
    a whole game in 30 minutes.
 3. **A copy of the game** for a risky mechanic: prove it there, then merge.
+4. **Feel before the economy.** Build a 5-minute feel prototype of the verb (what the player
+   does every second) and have the owner play it before writing the economy sim or tuning
+   numbers. Bots check pacing; they can't tell whether the verb is fun. If the verb is one
+   steering axis plus a passive number check, there are no choices to feel.
+
+> Example (SailHome): the first prototype passed all 19 pacing targets and was rejected at Gate A
+> as "restricted" and "repetitive". Two quick feel prototypes of the verb came next. See
+> [[SailHome]].
 
 ## Scope: MVP vs post-launch
 - The MVP is the gameplay loop with no Robux, but shape the code for the store from day one

@@ -20,6 +20,8 @@ paced by the test bots ([[Economy and Balance]]).
 | Collectibles | Pets, hats, trails with multipliers or looks | simulator, roguelite |
 
 ## Tier ladders
+- **Each tier changes how the game plays,** not only a multiplier: a new move, a shortcut or a
+  place the last tier couldn't reach. A ladder of x2, x3, x5 is a price list.
 - **Bought in order.** Each state is unmistakable: locked, next you can buy, owned, equipped
   (for example red, yellow, blue, green).
 - **Buying is instant,** no dwell or debounce: a rich player rolls across the row and buys all.

@@ -152,6 +152,36 @@ and the next run goes a little further because the stat grew on the way.
 > Example (SailHome): waves are the walls and a toy duck is the vehicle; a Firework junk part is
 > the start boost and the wash-up card is the run-result card. See [[SailHome]].
 
+## Speed obby simulators
+*Researched from one reference (a screen recording of a speed-simulator obby), not yet shipped.*
+Half obby, half incremental: the player drives or runs a course, and the stat decides how far
+they get. Plan it with [[Obby and Platformer]] (stage numbers, checkpoints, kill bricks) next to
+this page.
+- **A course of numbered stages** (the reference has 10) with a stage bar on screen. Each stage
+  opens with a banner showing a **recommended level** and a **Speed Required** gate.
+- **Speed pickups along the path** add to the stat, and the stat also climbs over time. The
+  stat is the number that only grows.
+- **A capped real speed versus the stat.** The stat can reach millions while the character's real
+  speed follows a capped curve, so the course stays playable. Some jumps need a minimum real
+  speed.
+- **A custom speed cap setting** (a slider) lets the player slow down for the tricky parts.
+- **Wins are paid at a stage's end,** and the Speed Required gate is the soft wall: when the stat
+  is too low, the player loops the stages they can do (training laps).
+- **Skip Stage and Wins pads** are the obby-standard products. Skip Stage must skip obstacles,
+  never a Speed Required gate, or it cheapens the stat ladder.
+- **Infinite revives:** a fall costs nothing, with a free instant respawn at the checkpoint.
+- **Rebirth, trails and auras** are the meta (a permanent multiplier plus cosmetics), plus a
+  friend boost.
+- **A timed race event** with other players on one course is a natural live-ops beat.
+- **Obstacle kinds seen:** spike rows, a loop, narrow walkways over water, a maze, swinging
+  hammers, gaps to jump and a laser line over lava.
+- Borrow the mechanics only; the reference uses another company's character, so keep the
+  theme, cast and art original ([[Design Process]]).
+
+> Example (SailHome): the third design is a toy boat on a beach waterway, with stages gated by
+> Speed Required, boats whose tricks open shortcut lanes, and free respawns. The first design (a
+> wave-smashing run with one steering axis) failed at Gate A. See [[SailHome]].
+
 ## Hub and track layout
 General hub rules are in [[World and Level Layout]]. For this genre:
 - **Compact hub:** every station 2-5 s of travel from spawn (measure it with a script).

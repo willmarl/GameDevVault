@@ -88,6 +88,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Design and Balance Lessons#A short mode with no evolutions|A short mode with no evolutions]]
 
 **Genre design**
+- [[Design and Balance Lessons#Bots passed, the loop wasn't fun|Bots passed, the loop wasn't fun]]
 - [[Design and Balance Lessons#Six weapons made every run the same|Six weapons made every run the same]]
 - [[Design and Balance Lessons#The boss nobody saw|The boss nobody saw]]
 - [[Design and Balance Lessons#Nine in ten players skipped the first rebirth|Nine in ten players skipped the first rebirth]]

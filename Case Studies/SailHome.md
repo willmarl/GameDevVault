@@ -1,11 +1,17 @@
 ---
 tags: [case-study, game]
-status: in progress; M0 HTML prototype (Gate A next), 2026-12-02
+status: in progress; design v3 (a water speed obby), M0c prototype being built, 2026-12-02
 ---
 # SailHome
 
 ## 1. Summary
-An [[Incremental Simulator]] built on **distance runs**: a tiny toy (the player's own avatar,
+**Current direction (v3):** an [[Incremental Simulator]] built as a **water speed obby** (see
+[[Incremental Simulator#Speed obby simulators]] and [[Obby and Platformer]]): the player drives a
+toy boat through a beach waterway of numbered stages, each with a Speed Required gate, and gets
+faster every run. The v1 design below (distance runs) was rejected at Gate A; section 6 has the
+history. The rest of this page describes v1 unless it says v3.
+
+**v1 design:** an [[Incremental Simulator]] built on **distance runs**: a tiny toy (the player's own avatar,
 shrunk) rides a rubber duck through ever-bigger waves to get home. The family left the toys on the
 beach and the tide swept them to a deserted island. Every wave shows a number; the player smashes
 any wave their Strength beats (+1 Strength each), scoops up Shells, and the first wave too big
@@ -108,7 +114,21 @@ next sail <= 6 s**, a buy offered on >= 7 of the first 10 run ends, each run bea
 >= 80% of the first 20.
 
 ## 6. Results
-None yet.
+- **v1, Gate A, 2026-12-02: rejected.** All 19 bot pacing targets passed (the sim ran green
+  over 5 seeds). The owner's words: "only able to go left and right in small restricted area and
+  its just repetitive go over wave". The loop was one steering axis plus a number check, so there
+  were no choices, and the bots can't measure fun. Lesson:
+  [[Design and Balance Lessons#Bots passed, the loop wasn't fun|Bots passed, the loop wasn't fun]].
+  Files: `prototype/` and `docs/m0/` in the repo.
+- **v2, two quick feel prototypes (open sea and obstacle runs).** The owner picked open sea, then
+  turned down an open-sea plan: their other game ([[SpiritDrift]]) is already an open-world RPG,
+  and they don't want two games of the same type. Kept in `prototype/v2/`.
+- **v3, the owner's choice:** a water speed obby, half obby and half incremental, based on a 95 s
+  recording of a speed-simulator obby (mechanics only; none of its character or look). The boat
+  ladder, Shells, the toy story, the lazy river as the AFK area and rescued toy pals stay from
+  v1. The player drives the boat on a wide track, with real jumps, free respawns at checkpoints
+  and tricks per boat that open shortcut lanes. Gate A is run again on `prototype/v3/obby.html`;
+  the plan is `docs/plan.md` in the repo.
 
 ## 7. Risks
 | Risk | Early test |
@@ -122,7 +142,10 @@ None yet.
 | Two projects on one agent budget | Small rosters, a current handoff note, the owner's priority call at Gate A |
 
 ## 8. What we'd do differently
-Nothing yet.
+- Play a 5-minute feel prototype of the verb before building the economy sim and its tuning. v1's
+  sim was thorough and the loop was still rejected ([[Design Process]]).
+- Check the owner's other games before choosing a genre, so two games don't share a type.
+- Make each tier change how the game plays, not only a multiplier ([[Progression Systems]]).
 
 ## 9. Reusable code
 None yet.
