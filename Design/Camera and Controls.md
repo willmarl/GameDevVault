@@ -22,6 +22,7 @@ a touch thumbstick and a gamepad.
 | Tycoon / idle | Free 3D third person | Walk to buttons and pads | research, not yet tested by us ([[Tycoon and Idle]]) |
 | Tower defense | Fixed or orbit camera from above the map | Tap to place and upgrade | research, not yet tested by us ([[Tower Defense]]) |
 | Shooter | First person or over-the-shoulder with mouse lock | Aim with the mouse or right thumb, fire button on touch | research, not yet tested by us ([[Shooter and Combat]]) |
+| Physics-gun objective shooter | **First person only** (owner pick) | Mouse aim; the wheel is the hold distance, so no camera zoom | HaulBrawl, Gate B 2026-12-02: built with both views, the owner scrapped third person |
 
 ## Rules
 - **A fixed tilt** is slightly tilted down, not straight down, so characters read.

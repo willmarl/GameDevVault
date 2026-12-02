@@ -78,6 +78,13 @@ the clock ends. Hitting players matters only because it interrupts the other tea
   with poor aim beats an aim team with perfect aim 70%+ of matches; sharp aim over casual aim
   with the same roles 55-70%; the team behind at 2:00 still wins 25%+.
 - Rules are one config; the prototype sim runs thousands of bot matches before any Roblox code.
+- **A physics gun uses Garry's Mod's controls,** which players already know: hold left click to
+  grab, the mouse wheel moves the prop closer or farther, right click freezes it in place, and a
+  curved beam bends from the gun to a lagging prop. Freezing is a strategy layer of its own (a
+  frozen fort); an enemy unfreezes one by holding the gun on it for a few seconds. Throwing goes
+  on another key (E). Medium props must be throwable, not only the light ones.
+  > Example (HaulBrawl): Gate B, 2026-12-02. The build had right click = launch and E = pin; the
+  > owner expected Garry's Mod and found a crate (25 kg) too heavy to throw.
 
 **Roblox engineering notes (research, not yet tested by us)**
 - **Physics props:** two ways to move a grabbed prop. Network ownership gives the holder smooth
