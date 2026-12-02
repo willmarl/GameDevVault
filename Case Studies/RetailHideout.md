@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: in progress; M0 HTML prototype (Gate A next)
+status: in progress; Gate A passed 2026-12-02, M1 core loop in Roblox (Gate B after M2)
 ---
 # RetailHideout
 
@@ -114,19 +114,33 @@ Planned prices (R$, all ids 0 until launch):
 | Starter Pack (48 h) | 99 |
 | Golden Throne (anchor, fixed Legendary item) | 699 |
 
-Clock: Day 75 s, Closing 15 s, Night 240 s, Morning 10 s.
+Clock: Day 45 s (75 in the plan; cut after the AI playtest found the first day dead), Closing 15 s,
+Night 240 s, Morning 10 s.
 
 Pacing targets: first grab under 15 s, first Views under 5 s after placing, first upgrade under
 2 min, first night survived within 6 min, next buy 1-3 min of income; departments 2 to 6 at about
-5 min / 15 min / 40 min / 1.5 h / 3 h; caught rate when doing the dare 25-35% fresh and 10-15%
-upgraded; median best streak after 1 h 3-5; at least 1 close call a night; PvP at most 1 item
+5 min / 15 min / 40 min / 1.5 h / 3 h; caught rate when doing the dare 25-35% fresh and 15-25%
+upgraded (10-15% before the strict guards); median best streak after 1 h 3-5; at least 1 close call a night; PvP at most 1 item
 lost per 10 min in a full bot server, bounties under 20% of income.
 
 ## 6. Results
-None yet.
+**Gate A (2026-12-02):** the owner liked the loop but found the guards far too lenient: the meter
+filled only 1.6x faster point blank than at the cone's edge, so they walked right past guards'
+faces, and after a "!" they just ran off. Fixes, then approved:
+- the meter scales with a power-6 curve on distance (x12.5 point blank to x0.2 at 28 studs:
+  about 0.2 s to fill at 3 studs, 6 s at the edge), and a "!" within 4 studs is a catch on the
+  spot;
+- guards chase at 20 against a 22 sprint for 8 s (was 18 for 6 s), so escapes come from breaking
+  line of sight.
+Test bots after both (10 seeds x 60 min): caught on 28% of nights fresh, 24% upgraded; best
+streak 4; 2 close calls a night.
 
 ## 7. What we'd do differently
-Nothing yet.
+- **Tune detection against a "walk past its face" test first.** A linear nearness curve passed
+  every bot target and still felt toothless to a human. Rule: [[Stealth and Hide]] (the meter
+  scales steeply with distance; chases are escaped by breaking line of sight).
 
 ## 8. Reusable code
-None yet.
+| What | Where | Notes |
+|---|---|---|
+| Prototype data -> Luau exporter | `RetailHideout/prototype/tools/export-luau.js` | dumps a JS prototype's map and CONFIG as `--!strict` Luau tables, so the Roblox port reads the tuned numbers instead of copying them |
