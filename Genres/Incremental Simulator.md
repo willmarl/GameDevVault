@@ -130,6 +130,28 @@ DigPower):
 > Example (DigPower): the full pacing numbers and the 50-item store are in
 > [[DigPower - Catalogue and Pacing]].
 
+## Distance runs
+When the "zone" is distance on a forward run (sail, fly, launch), the HP zones become **walls
+along the run**: the player advances until the next wall is bigger than their stat, the run ends,
+and the next run goes a little further because the stat grew on the way.
+- **A run-result card right where the run ends,** not a separate menu: the rewards counted up, a
+  "new best" line, the gap to what beat you ("wall 50: you're at 41", shrinking run by run), the
+  next buy in one tap, and an auto-restart countdown (about 3 s) so one tap, or none, starts the
+  next run. Players often leave right after a run ends, so this moment gets the most polish and
+  the most analytics ([[Analytics and Data]]).
+- **Targets** (add them to the pacing table and assert them in the bot): run length 8-20 s
+  fresh, 20-40 s mid, at most 60 s late; **time from run end to the next run <= 6 s**; the card
+  offers a buy on most early run ends; each run beats the last on most of the first 20.
+- **A speed or start boost** (a rocket start through ground already cleared) keeps runs short
+  as the best distance moves out; without one, run length grows with the frontier.
+- A **journey progress bar** during the run (see [[Genre Feature Checklist]]) shows your best,
+  the next landmark and the goal.
+- A chase camera is fine during a run if the lanes are forward-only; state it in the plan
+  ([[Camera and Controls]]) and free the camera again at the run end.
+
+> Example (SailHome): waves are the walls and a toy duck is the vehicle; a Firework junk part is
+> the start boost and the wash-up card is the run-result card. See [[SailHome]].
+
 ## Hub and track layout
 General hub rules are in [[World and Level Layout]]. For this genre:
 - **Compact hub:** every station 2-5 s of travel from spawn (measure it with a script).

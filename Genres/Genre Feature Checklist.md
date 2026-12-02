@@ -57,6 +57,7 @@ Genres: **Sim** = [[Incremental Simulator]], **Rogue** = [[Roguelite Survivors]]
 | **Steal layer** | Carry items out of a rival's unlocked base: lock timer, slowed glowing carrier, owner alert, one tag returns it, new-player shield, no offline stealing | - | - | - | o | - | - | - | M | Every anti-grief pattern on the genre page; no paid steal tools or lock escapes. [[Stealth and Hide]] |
 | **Tip-off bounty** | Point a seeker NPC at a rival in the open (a cooldown, and the snitch makes noise too); the bounty scales with the victim's streak, so leaders are targets and new players are not | - | - | - | - | - | - | - | M | Night only; shielded players cannot be tipped off. [[Stealth and Hide]] |
 | **Owner dev skip** | Owner-only hidden menu: jump to the end game with max gear, god mode | o | M | o | o | M | o | M | M | When a run passes ~10 min or has a boss. [[Testing]] |
+| **Story collectibles** | A collect-all set that tells the game's story in pieces (e.g. messages in bottles), with an album showing found and missing | o | P | P | P | P | - | o | o | Rare free finds, never Robux-only; M when the story is the pitch. [[Progression Systems]] |
 
 ## HUD
 | Feature | How | Sim | Rogue | Obby | Tyc | TD | Shoot | ARPG | Stealth | Notes |
@@ -66,6 +67,7 @@ Genres: **Sim** = [[Incremental Simulator]], **Rogue** = [[Roguelite Survivors]]
 | **Death / result screen** | Stats, plus Spectate, Back to Hub and a paid Revive | - | M | - | - | M | M | M | M | [[UI and HUD Rules]] |
 | **TP buttons at the top** | Teleport to key places (Race, Plot, Shop) | o | - | o | o | - | - | o | M | When walking somewhere takes over ~10 s. [[World and Level Layout]] |
 | **Phase clock** | One server-wide day/night or round clock from server time, a shared countdown on the HUD | - | - | o | o | - | o | o | M | Never sell the clock. [[Stealth and Hide]] |
+| **Journey progress bar** | Distance and run games: a strip at the top while a run is on, showing you, your best, the next landmark and the goal | o | - | o | - | - | - | - | - | M for distance runs (sail, fly, launch); Sim is o because plain zone games have no run. [[Incremental Simulator#Distance runs]] |
 
 ## Monetization
 | Feature | How | Sim | Rogue | Obby | Tyc | TD | Shoot | ARPG | Stealth | Notes |

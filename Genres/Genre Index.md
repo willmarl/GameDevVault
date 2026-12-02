@@ -68,3 +68,4 @@ full list is
 - [[BuildMarbleRun]]: a build-a-track tycoon, a toy marble run (in progress).
 - [[ToyFactory]]: a factory and automation game with a timed Build-Off mode (in progress).
 - [[RetailHideout]]: a stealth game with a steal layer (in progress).
+- [[SailHome]]: an incremental simulator built on distance runs, a toy duck sailing through waves (in progress).

@@ -41,7 +41,7 @@ genre is [[Genre Feature Checklist]].
 
 | Genre | Page | Built by us |
 |---|---|---|
-| Incremental simulator ("+1" games) | [[Incremental Simulator]] | yes, [[DigPower]] |
+| Incremental simulator ("+1" games) | [[Incremental Simulator]] | yes, [[DigPower]]; in progress, [[SailHome]] |
 | Roguelite survivors | [[Roguelite Survivors]] | yes, [[HarvestHex]] |
 | Obby and platformer | [[Obby and Platformer]] | researched |
 | Tycoon and idle | [[Tycoon and Idle]] | in progress, [[BuildMarbleRun]] |
@@ -127,6 +127,7 @@ Games we built, with their ids, decisions, numbers, results and reusable code.
 - [[SpiritDrift]]: an [[Open-World Action RPG]] where you are a car (in progress)
 - [[BuildMarbleRun]]: a build-a-track [[Tycoon and Idle]] game, a toy marble run (in progress)
 - [[ToyFactory]]: a [[Factory and Automation]] game with a timed Build-Off mode (in progress)
+- [[SailHome]]: an [[Incremental Simulator]] built on distance runs: sail a toy duck through waves (in progress)
 - [[RetailHideout]]: a [[Stealth and Hide]] game: hide in a mega-store overnight, keep a night streak, steal from rivals (in progress)
 - [[Ads Tests]]: every paid ad test and its result
 
