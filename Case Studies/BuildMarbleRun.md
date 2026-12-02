@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: in progress; M0 HTML prototype (Gate A next)
+status: in progress; M1 core loop in Roblox (Gate B next)
 ---
 # BuildMarbleRun
 
@@ -125,11 +125,20 @@ Pacing targets: first pop under 5 s, first buy 10-20 s, next buy 1-3 min of inco
 at rebirth 0 in about 25-35 min, first rebirth 30-45 min, rebirths 2 and 3 at about 1.5 h and
 3 h of play.
 
+Prototype sim after the retune (10 seeds): rebirth 1 at about 37-40 min, rebirth 2 at about
+81 min, rebirth 3 at about 190 min; the naive bot (on-screen guide only) never stalls. Rebirth
+costs 140K / 4.8M / 180M / 300M / 800M.
+
 ## 6. Results
 None yet.
 
 ## 7. What we'd do differently
-Nothing yet.
+- **Gadgets first.** The first prototype had only plastic track pieces; the owner expected
+  Rube Goldberg contraptions (dominoes, pulley, bowling ball -> lever -> bell, boxing glove, RC
+  car). Spec the gadget roster in the plan. Rule: [[Tycoon and Idle]] (build-a-track section).
+- **The prototype took too long.** Several agents worked on its looks and a second view pass.
+  It should have been one quick file, then Gate A and the Roblox build. Rule: "Working
+  preferences" in `Personal/Environment.md`.
 
 ## 8. Reusable code
 None yet.

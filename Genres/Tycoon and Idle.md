@@ -67,10 +67,17 @@ vehicle, a marble) passing over the track is what collects the money.
   Runner crates are cash only, odds shown.
 - **A piece limit and a plot size** make rarer pieces matter; a sell shop turns old pieces into
   cash. Rebirth raises the limit, the plot and the piece tier.
+- **Most of the roster is gadgets, not track.** The fun is the contraption: dominoes, a pulley,
+  a bowling ball slamming a lever that launches something into a bell, a boxing-glove punch, an
+  RC car hitting a button. Plain track (straights, curves, ramps) is the cheap connector tier;
+  every rarity above Common is a gadget with a timed chain of beats and a payoff. Spec the
+  gadgets as data (actors, beats, payoff) in the plan, before the prototype, so the prototype
+  shows them as simple shapes.
 
 > Example (BuildMarbleRun): a toy marble run in a giant bedroom; refill R$ 19 restores the
-> shown stock, restock every 2 min, bank cap 60 s, rebirth resets cash only. See
-> [[BuildMarbleRun]].
+> shown stock, restock every 2 min, bank cap 60 s, rebirth resets cash only. The first
+> prototype had only plastic track pieces and the owner said it missed the point: they expected
+> silly contraptions. 26 gadgets were then specced as beat timelines. See [[BuildMarbleRun]].
 
 ## Systems checklist (MVP defaults)
 | System | MVP default |
