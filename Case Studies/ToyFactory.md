@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: in progress; M0 HTML prototype (Gate A next), 2026-12-02
+status: in progress; Gate A passed 2026-12-02, M1 factory core
 ---
 # ToyFactory
 
