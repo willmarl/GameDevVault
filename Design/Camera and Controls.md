@@ -51,6 +51,12 @@ a touch thumbstick and a gamepad.
 - No manual aiming: the tool acts where the vehicle faces.
 - A "Face Forward" toggle locks the turret toward the goal while the camera stays free. It goes
   in Settings, not on the HUD.
+- **Forward runs** (sail, fly, launch): a chase camera behind and above the vehicle while the
+  run is on, steering left and right with the default move input; the free 3D camera comes back
+  the moment the run ends. This counts as a game built for a fixed view, so the plan says so
+  ([[Incremental Simulator#Distance runs]]).
+  > Example (SailHome): the chase camera follows the duck while sailing; the island hub uses
+  > the free camera ([[SailHome]]).
 - Animate the tool only when there is a target in front of it ([[Juice and Feel]]).
 
 > Example (DigPower): tank controls, the turret follows the camera, and a Face Forward toggle in
