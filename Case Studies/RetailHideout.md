@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: in progress; Gate A passed 2026-12-02, M1 core loop in Roblox (Gate B after M2)
+status: in progress; Gate A passed 2026-12-02, M1 and M2 built, waiting at Gate B
 ---
 # RetailHideout
 
@@ -135,10 +135,36 @@ faces, and after a "!" they just ran off. Fixes, then approved:
 Test bots after both (10 seeds x 60 min): caught on 28% of nights fresh, 24% upgraded; best
 streak 4; 2 close calls a night.
 
+**M1 and M2 (2026-12-02):** the solo loop (M1) and PvP (M2) are on `main`. Checks: 1961 passed,
+0 failed; Studio smoke 14/14 (M1 alone: 1581 and 12/12). The PvP sim (4 and 8 players): 0.7-0.8
+items lost per player per 10 min (target: at most 1), tip-off bounties about 1.2% of income
+(target: under 20%).
+
+The M1 AI playtest's top findings, and the fixes:
+- the first day was dead time: the first item is now grabbable by day, with a guide and a beam;
+- the camera fell to first person inside the hideouts: the stock-room walls became pass-through
+  bodies with invisible colliders (spawn camera 8.6 -> 12.5 studs; no camera script);
+- the streak was missing from the phase pill in some states: the pill always shows it;
+- losing the streak was unclear: the Caught screen says "Streak 3 lost" or "Streak 3 kept";
+- "00:00" showed in the Morning pill (a floored countdown and a write-order race), Hide and Grab
+  disagreed, and several fort labels overlapped: one clock format, one label at a time.
+Two security reviewers then found holes in the steal layer, all fixed: a locked fort could be
+robbed from inside, an owner rejoining mid-carry duplicated an item, a thief could teleport home
+with loot, and two friends could farm the tip-off bounty (details: [[Stealth and Hide]]). One
+risk is documented, not fixed: the owner's and the thief's saves are written separately, so a
+server crash between the two could duplicate one item.
+**Status:** waiting at Gate B (the owner plays two or three nights, then two players).
+
 ## 7. What we'd do differently
 - **Tune detection against a "walk past its face" test first.** A linear nearness curve passed
   every bot target and still felt toothless to a human. Rule: [[Stealth and Hide]] (the meter
   scales steeply with distance; chases are escaped by breaking line of sight).
+
+- **Ask a security reviewer to attack the steal layer before the playtest.** The "you can always
+  get out" door rule, give-back and the bounty each had a hole that bots never hit. Rules:
+  [[Stealth and Hide]]; lesson: [[Design and Balance Lessons#A locked base could be robbed from inside|A locked base could be robbed from inside]].
+- **Measure the camera in the real room early.** Solid walls close to the spawn collapsed the
+  default camera to first person ([[Camera and Controls]]).
 
 ## 8. Reusable code
 | What | Where | Notes |

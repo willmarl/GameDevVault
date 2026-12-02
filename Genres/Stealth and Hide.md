@@ -103,6 +103,29 @@ patterns that keep it fun:
 Tip-off ("snitch") variants follow the same rules: the snitch has to be in the open to do it,
 pays off only on a valuable target, and can be caught doing it.
 
+**Steal rules that a security review found holes in** (the server checks are in
+[[Security and Exploits]]):
+- **"You can always get out" is for walking, not stealing.** A door rule that lets anyone leave a
+  locked base must not make the locked slots stealable from inside: a locked or shielded owner's
+  slots are unstealable, inside or out. Re-run the whole steal test when the hold starts, on every
+  tick of it and when it completes.
+- **Give-back never creates an item.** Returning a stolen item only clears its "away" mark, and
+  only if the owner's save still holds it; if not, do nothing (and log it).
+- **End every carry of a leaving owner synchronously,** in the owner-removed hook, not on the next
+  tick, or a rejoining owner plus the thief's copy is a duplicate.
+- **Cap how fast a thief can travel:** a server movement check with a displacement budget per
+  sample (the fastest legit speed x 1.25, plus a burst allowance for lag), a whitelist for the
+  server's own teleports, and on a violation pull back and return the item.
+- **A stolen item counts only after a minimum carry time and distance,** so teleports and
+  adjacent-base tricks pay nothing.
+- **Two separate saves for one transfer can still duplicate on a crash** between the two writes.
+  Without a transactional save, document the risk instead of hiding it.
+- **Tip-off bounties pay only on a real loss:** hold the payout through any revive window (a free
+  "slip away" streak save), pay once per (snitch, victim) pair per round, take the victim's
+  multipliers out of the figure, and pay nothing for a chase already under way. Otherwise two
+  friends farm it: one tips, the other is "caught" and revives for free.
+> Example (RetailHideout): M2's two security reviews, 2026-12-02 ([[RetailHideout]]).
+
 Why it works (research): loss aversion with a rescue chance; the thief becomes the hunted;
 escalating stakes as items get rarer; timer tension around locks; social stories that become
 clips.

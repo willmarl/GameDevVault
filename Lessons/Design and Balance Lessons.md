@@ -126,6 +126,24 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   should be ones that count ([[UI and HUD Rules]]).
 - **Example (HaulBrawl):** milestone 1 playtest, 2026-12-02.
 
+### A locked base could be robbed from inside
+- **Symptom:** a security review found that a thief already inside a locked hideout could steal
+  from it, and that an owner leaving and rejoining mid-carry duplicated an item.
+- **Cause:** "you can always get out" was reused as the steal test; give-back fell back to a free
+  slot; the carry ended on the next tick, not when the owner left.
+- **Rule:** the lock covers slots, not just the door; give-back never creates; end carries
+  synchronously; check thief speed and a minimum carry; document the two-save crash risk
+  ([[Stealth and Hide]], [[Security and Exploits]]).
+- **Example (RetailHideout):** M2, 2026-12-02.
+
+### Two friends farmed the bounty
+- **Symptom:** a snitch and a friend could split a tip-off bounty every night.
+- **Cause:** the bounty paid at the catch, before the victim's free revive, and included the
+  victim's streak multiplier.
+- **Rule:** pay only when the loss really happens (after the revive window), once per pair per
+  round, without the victim's multipliers ([[Stealth and Hide]]).
+- **Example (RetailHideout):** M2, 2026-12-02.
+
 ## World and look
 
 ### Rocks that seemed not to respawn
@@ -161,6 +179,14 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 - **Symptom:** past 4 arms the hit sound's rate dropped; it stopped sounding like a machine gun.
 - **Rule:** attack and sound rate never drop as power grows ([[Juice and Feel]]).
 - **Example:** DigPower, 2026-11-28.
+
+### The camera collapsed in a narrow room
+- **Symptom:** in a hideout the camera sat 2-8 studs from the player, almost first person.
+- **Cause:** Roblox's default camera pulls in to the first `CanCollide` part under 0.25
+  transparency, and tall solid walls stood just behind the spawn and the back row.
+- **Rule:** tall walls around player rooms are a `CanCollide`-off visual plus an invisible collider,
+  with a thin solid strip on the far side; never lock the camera ([[Camera and Controls]]).
+- **Example (RetailHideout):** M2 playtest round, 2026-12-02 (8.6 -> 12.5 studs at the spawn).
 
 ### Old primitives on display models
 - **Symptom:** the Yard's display excavators still had the old blocky bucket.

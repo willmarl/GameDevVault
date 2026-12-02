@@ -38,6 +38,16 @@ a touch thumbstick and a gamepad.
   camera wouldn't, except where the players are ([[UI and HUD Rules]]).
 - **Roofs and walls must not trap the free camera:** a roof visible only from outside, ceilings
   high enough ([[World and Level Layout]]).
+- **Tall solid walls around a small room collapse the camera to first person.** Roblox's default
+  camera (Poppercam, `DevCameraOcclusionMode` Zoom) pulls in to the first part between it and the
+  player that is `CanCollide` and under 0.25 transparency, so a narrow room with tall walls close
+  behind the spawn leaves the camera 2-8 studs out. Build the tall walls as a visual part with
+  `CanCollide` off plus an invisible collider (`Transparency` 1, which the camera ignores), and
+  keep a thin solid strip on the far side so the camera never ends up in the next room. Never
+  lock or script the camera for this; measure the distance at the spawn and the back row in Studio.
+  > Example (RetailHideout): the 12 x 16 hideouts sat between 20-stud stock-room bands; the
+  > camera sat 2-8 studs out until the bands became pass-through bodies with colliders
+  > ([[RetailHideout]]).
 - **Touch:** keep the thumbstick and jump zones clear of every button and window; a "Play" or
   "walk to" action cancels the moment the player steers.
 - **Mouse-locked games:** a `Modal` button inside a ScrollingFrame frees the first-person cursor

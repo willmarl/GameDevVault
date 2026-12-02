@@ -53,7 +53,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 ## [[Studio and Tooling Lessons]]
 
 **Generic Roblox, Studio and Lune traps**
-- 14 one-line API and tool traps, listed on the page and stated on [[Roblox Gotchas]]
+- 15 one-line API and tool traps, listed on the page and stated on [[Roblox Gotchas]] (newest: `task.cancel` on the running thread)
 
 **Testing in Studio**
 - [[Studio and Tooling Lessons#The AI playtester's dead buttons|The AI playtester's dead buttons]]
@@ -94,8 +94,11 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Design and Balance Lessons#Nine in ten players skipped the first rebirth|Nine in ten players skipped the first rebirth]]
 - [[Design and Balance Lessons#An upgrade that wasn't fun|An upgrade that wasn't fun]]
 - [[Design and Balance Lessons#The nearest prop scored nothing|The nearest prop scored nothing]]
+- [[Design and Balance Lessons#A locked base could be robbed from inside|A locked base could be robbed from inside]]
+- [[Design and Balance Lessons#Two friends farmed the bounty|Two friends farmed the bounty]]
 
 **World and look**
+- [[Design and Balance Lessons#The camera collapsed in a narrow room|The camera collapsed in a narrow room]]
 - [[Design and Balance Lessons#Rocks that seemed not to respawn|Rocks that seemed not to respawn]]
 - [[Design and Balance Lessons#A field that read empty|A field that read empty]]
 - [[Design and Balance Lessons#Flicker on flat ground, twice|Flicker on flat ground, twice]]
