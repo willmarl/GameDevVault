@@ -64,6 +64,17 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   every mode ([[Roguelite Survivors]]).
 - **Example:** HarvestHex M5, 2026-11-28.
 
+### A spike's tuning number replaced the prototype's
+- **Symptom:** the Roblox grab gun threw props too softly to hurt anyone; the sim at its value
+  gave 0.10 knockouts per player per minute (target 1-2) and failed three pillars.
+- **Cause:** the physics spike only had to pick a physics model, but its test value (launch
+  impulse 150) went into the shared config instead of the prototype's tuned 600.
+- **Rule:** a spike settles how something works, not its numbers. After a spike, compare its
+  config with the prototype's tuned values and re-run the sim on any number that differs
+  ([[Economy and Balance]]).
+- **Example (HaulBrawl):** 2026-12-02. The grab builder was told to use 600, and the parity
+  checks writer caught the gap independently.
+
 ## Genre design
 
 ### Six weapons made every run the same
@@ -94,6 +105,15 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 - **Rule:** remove a system that doesn't feel good; one main upgrade reads better
   ([[Core Loop and Session Design]]).
 - **Example:** DigPower, 2026-11-22.
+
+### The nearest prop scored nothing
+- **Symptom:** the AI playtester hauled 0 kg in a whole match and never learned why.
+- **Cause:** the grab gun snaps to the nearest prop, and the nearest props to spawn were the
+  free ammo (ornaments), which score 0 by design. Nothing on screen said so.
+- **Rule:** a thing that looks like it should count but doesn't must say so where it is used
+  (the held-prop readout: "scores 0, throw it"), and the first things a new player can reach
+  should be ones that count ([[UI and HUD Rules]]).
+- **Example (HaulBrawl):** milestone 1 playtest, 2026-12-02.
 
 ## World and look
 

@@ -21,12 +21,13 @@ Working titles (final at Gate D): Haul Brawl, Yoink Squad, Grab & Go.
 | Mode | **Haul War**: most kg in your base at the whistle |
 | Setting | **Moving Day**: two moving crews, two vans, a stuffed house |
 | Camera | **Both views**: over-the-shoulder third person by default, a setting and full zoom-in switch to first person |
-| Folder | Work in `H:\catwork\HaulBrawl` |
+| Folder | Work in `<workspace>\HaulBrawl` |
+| Gate A | "Fun, go to Roblox" |
 
 ## 2. IDs and repos
 | What | Value |
 |---|---|
-| Repo | local `<workspace>\HaulBrawl`, no remote yet |
+| Repo | `<workspace>\HaulBrawl`, the owner's private GitHub repo `HaulBrawl` |
 | Plan | `docs/plan.md` |
 | Prototype | `prototype/index.html` (one file, top-down 2D, headless sim) |
 | Grab spike | `spike/` (scratch place, kept out of git and `build/`) |
@@ -122,14 +123,38 @@ before Gate A:
 
 Prop weights (kg): ornament 1, lamp 5, chair 10, crate 25, fridge 80, piano 200, Prize 600.
 Carry slowdown: walk speed x (1 - 0.5 x m / (m + 100)). Gun range 45 studs. Pin: 3 per player.
-Final numbers: to fill after the sim.
+Tuned (prototype sim, 2,000 matches x 5 seeds, 4v4; the Lune port in `tools/sim/` matches it
+row for row, `tools/sim/PARITY.md`): haulers beat fighters 0.80-0.82, sharp aim beats casual
+0.58, team behind at 2:00 wins 0.31-0.36, blowouts 0.02-0.03, 1.28 KOs per player per minute,
+first deposit median 8.1 s. Damage 0.12 x m x (v - 6), cap 75; regen 8/s after 5 s; a
+restock of half the field at 1:30 elapsed (without it, blowouts ran 18-25%).
+
+Roblox grab gun (Server Authority, spike/REPORT.md): pull force 1,500 per gun (a = F / m), max
+90 studs/s, braking at sqrt(2ad) x 0.8; launch 600 / m capped at 90 with 0.8 s of float. A
+10-stud aim move takes a piano 1.88 s, an ornament 0.17 s, at every ping.
 
 ## 6. Results
-None yet.
+- **Milestone 1 (2026-12-02):** five builders in worktrees (grab gun, arena, match flow, combat,
+  sim port), then three fix builders after the AI playtest and drift check; 1,053 Lune checks.
+  Verified in Studio: grab and hold, base scoring, results and coins, damage and knockback,
+  PivotTo under Server Authority with no client rubber band.
+- **The playtest's main find:** a new player grabbed only ornaments (the nearest props, 0
+  points) and hauled 0 kg with no explanation ([[Design and Balance Lessons#The nearest prop scored nothing]]).
+  Fixed with a held-prop readout, control hints, a base marker and lobby practice props.
 
 ## 7. What we'd do differently
-Nothing yet.
+- Copy the prototype's tuned numbers into the shared config before the builders start; the
+  spike's launch value slipped in ([[Design and Balance Lessons#A spike's tuning number replaced the prototype's]]).
+- Push the shared base and each merge wave before spawning worktree agents
+  ([[Agent and Workflow Lessons#Worktree agents started from a stale branch]]).
+- Spawn points belong in front of any shelter, never inside it: spawning in the van trapped the
+  camera.
 
 ## 8. Reusable code
-None yet. Candidates: the weight-driven pull and damage formulas, the zone-score tracker, the
+- `src/game/shared/Haul/Sim.luau` + `GrabMath.luau`: a Server Authority grab gun (shared
+  simulation, AlignPosition per gun, braking, co-op forces add, scriptable InputActions).
+- `tools/sim/`: a Lune port of a prototype's headless match sim with a parity check
+  (`tools/checks/haul_parity.luau`, mulberry32 bit-for-bit with the JS).
+- `src/game/server/Haul/Arena/Stock.luau`: a pure despawn-and-cap rule for endless ammo props.
+Candidates: the weight-driven pull and damage formulas, the zone-score tracker, the
 grab spike's network-ownership vs Server Authority comparison.

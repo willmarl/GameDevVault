@@ -84,6 +84,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Design and Balance Lessons#The bot's power spike wasn't the one players kept|The bot's power spike wasn't the one players kept]]
 - [[Design and Balance Lessons#A jarring step in a cost ladder|A jarring step in a cost ladder]]
 - [[Design and Balance Lessons#A higher tier paid less|A higher tier paid less]]
+- [[Design and Balance Lessons#A spike's tuning number replaced the prototype's|A spike's tuning number replaced the prototype's]]
 - [[Design and Balance Lessons#A short mode with no evolutions|A short mode with no evolutions]]
 
 **Genre design**
@@ -91,6 +92,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Design and Balance Lessons#The boss nobody saw|The boss nobody saw]]
 - [[Design and Balance Lessons#Nine in ten players skipped the first rebirth|Nine in ten players skipped the first rebirth]]
 - [[Design and Balance Lessons#An upgrade that wasn't fun|An upgrade that wasn't fun]]
+- [[Design and Balance Lessons#The nearest prop scored nothing|The nearest prop scored nothing]]
 
 **World and look**
 - [[Design and Balance Lessons#Rocks that seemed not to respawn|Rocks that seemed not to respawn]]

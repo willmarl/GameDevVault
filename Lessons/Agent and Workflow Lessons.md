@@ -62,6 +62,8 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 - **Example:** HarvestHex wave B, 2026-11-28. Again 2026-11-29: the base was committed but not
   pushed, and 1 of 4 forks (`subagent_type: fork`) started from origin's master; it caught up
   with a fast-forward merge once told. Push the base too, not only the last wave.
+  HaulBrawl, 2026-12-02: all 3 fix agents started at the pushed base, 6 merges behind local main;
+  each fast-forwarded or reset before editing, because the brief named the commit to start from.
 
 ### A headless orchestrator quit with agents running
 - **Symptom:** a headless `claude -p` run exited while 5 subagents were still working; they
