@@ -49,6 +49,9 @@ Genres: **Sim** = [[Incremental Simulator]], **Rogue** = [[Roguelite Survivors]]
 | **Run length modes** | Short to full runs picked on the start pad, longer pays more, a reward table beside the picker | - | M | - | - | o | o | - | When a run passes ~10 min |
 | **Checkpoints and stage save** | The stage number saved; respawn at the checkpoint | - | - | M | - | - | - | M | [[Obby and Platformer]] |
 | **Plot ownership** | One plot per player that builds as they buy, saved and rebuilt on join | - | - | - | M | - | - | - | [[Tycoon and Idle]] |
+| **Build mode with a grid** | A toggle that tilts the camera top-down over your plot: hotbar, a ghost piece, tap to place, drag to lay lines, big Rotate / Remove / Undo buttons | - | - | - | o | M | - | - | M for factory games; the server checks every cell. [[Factory and Automation]] |
+| **Item simulation as data** | Moving items (belt items, drops) are data on a fixed server tick; clients draw only what is near, interpolated; no physics parts | o | - | - | o | - | - | - | M for factory games; a dropper tycoon with many droppers too. [[Factory and Automation]], [[Performance and Mobile]] |
+| **Co-op build permission** | The plot owner lets friends in the server build on their plot; the save stays the owner's | - | - | - | o | - | - | - | M for co-op factory games. [[Factory and Automation]] |
 | **Owner dev skip** | Owner-only hidden menu: jump to the end game with max gear, god mode | o | M | o | o | M | o | M | When a run passes ~10 min or has a boss. [[Testing]] |
 
 ## HUD
@@ -71,6 +74,8 @@ Genres: **Sim** = [[Incremental Simulator]], **Rogue** = [[Roguelite Survivors]]
 | **Revive / continue** | A paid revive on the death screen, rising price per use, a countdown | - | M | - | - | o | - | o | [[Roguelite Survivors]] |
 | **Cosmetics** | Skins, trails, effects, emotes | P | P | M | P | M | M | M | The main income where power can't be sold |
 | **Season / battle pass** | A goal ladder per season, free and paid tracks | - | P | - | - | P | P | P | [[Retention and Live-ops]] |
+| **Timed challenge with star thresholds** | Same kit and map for everyone, a fixed clock, a score by steady output; 1-3 stars against fixed thresholds so it works solo; live matches add placement bonuses | - | o | o | o | o | - | - | M for factory games with a competition mode. [[Factory and Automation#Timed challenge variant]] |
+| **Seasons** | 2-4 week UTC windows that reset a ladder, rotate challenges and carry the season pass; permanent progress never wipes | - | P | - | o | P | P | P | M when competition is the hook. [[Retention and Live-ops]] |
 | **Pity** | Every Nth roll without a Legendary is a Legendary | M | o | - | - | o | o | o | If there are random rolls; paid random items show odds ([[Policy and Safety]]) |
 | **Limited supply OP item** | A global stock that rotates every few days, with rainbow text | P | - | - | P | P | - | - | Rainbow text. [[Retention and Live-ops]] |
 | **Starter pack** | A one-time bundle whose stated value is the true sum, for a limited time | P | M | o | P | P | P | P | [[Monetization and Pricing]] |
