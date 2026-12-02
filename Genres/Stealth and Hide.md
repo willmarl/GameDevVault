@@ -55,6 +55,16 @@ snitch PvP. Clones of 3008 that added no new hook have no players.
 - **Catches are never instant.** A seeker NPC has a visible vision cone and a suspicion meter:
   "?" while it's filling (the player can still break line of sight), "!" when it's full and the
   chase starts. Instant catches read as bugs.
+- **...but the meter scales steeply with distance.** At the cone's far edge it creeps (a few
+  seconds to fill); point blank in front of the seeker it fills almost at once, and a "!" at arm's
+  length is a catch on the spot, with no chase to outrun. A gentle, near-linear curve lets
+  players walk right past a seeker's face, which kills the tension. Use a power curve on
+  distance (power 4-6), not a straight line, and keep the leniency for the edge of the cone.
+
+> Example (RetailHideout): the first prototype filled 1.6x faster point blank than at the edge,
+> and the owner slipped past guards' faces at Gate A. The fix: x12.5 point blank falling with
+> power 6 to x0.5 at 28 studs (about 0.2 s to fill at 3 studs, 2.5 s at the edge), and an
+> instant catch within 4 studs. See [[RetailHideout]].
 - **Noise is a mechanic:** running makes noise rings that NPCs hear; sneaking is slow and quiet.
 - **Patrols are readable:** fixed routes with small variations, a flashlight or cone, footsteps.
   Learning a route is the skill.
