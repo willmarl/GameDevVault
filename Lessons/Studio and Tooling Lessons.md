@@ -33,8 +33,11 @@ there, not here):
 - **Cause:** its clicks landed ~58 px off (screenshot vs input coordinates); one real bug was in
   a remote's reply.
 - **Rule:** treat "button did nothing" as unverified until reproduced by the instance path or a
-  hotkey; give every card or menu action a hotkey ([[AI Playtester]]).
-- **Example:** HarvestHex, 2026-11-26.
+  hotkey; give every card or menu action a hotkey ([[AI Playtester]]). In the Device Simulator
+  x is skewed too (a click aimed at x 564 landed at 502 on a big phone), so read positions from
+  the instance, or click by `instance_path` with the simulator off.
+- **Example:** HarvestHex, 2026-11-26. Again in ToyFactory M1, 2026-12-02: a "Build toggle ignores
+  3 of 4 clicks" finding cost a fix round; with corrected clicks it worked 10 of 10.
 
 ### A test walk that cut nothing
 - **Symptom:** a scripted test walk cut no wheat.

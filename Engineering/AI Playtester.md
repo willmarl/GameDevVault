@@ -17,7 +17,8 @@ in [[Testing]].
   oddly. `execute_luau` only to read the clock and stats for timestamps, never to cheat.
 - **Clicking UI:** `user_mouse_input` coordinates must come from the button's `AbsolutePosition` +
   half its `AbsoluteSize` (read with `execute_luau` on the Client). Screenshot pixels are off by the
-  top-bar inset (about 58 px), so small buttons seem to "do nothing". Give every card and menu action
+  top-bar inset (about 58 px), so small buttons seem to "do nothing"; in the Device Simulator x is
+  skewed as well. Report "did nothing" only after an `instance_path` click also fails. Give every card and menu action
   a hotkey as well, so the agent (and a keyboard player) can reach it another way.
 - **Phone pass:** the Device Simulator (Roblox skill `rbx-device-simulator-lua`) at phone sizes.
 - In test scripts, pick pending choices (level-up cards) first; a paused run moves nothing.
