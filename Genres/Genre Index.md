@@ -22,6 +22,7 @@ researched from the top Roblox games and not yet tested by us.
 | **Tower defense** | Place and upgrade units by a path, survive waves, earn units between matches | Free, zoomed out / top-down to place | lobby 20-30; match 1-4 | Strategy -> Tower Defense | 15-30 min matches | Cosmetics (strategy) or summons with pity (collection), battle pass | [[Tower Defense]] |
 | **Shooter and combat** | Fight in short rounds, level up, unlock and show off cosmetics | First person / over the shoulder | 2-10 duels, 12-20 FFA, 50-100 BR | Shooter -> Deathmatch / BR / PvE; Action -> Battlegrounds & Fighting | 30-90 s rounds, 3-10 min matches | Cosmetics only: skins, cases, season pass | [[Shooter and Combat]] |
 | **Open-world action RPG** | Roam level zones around a safe hub, knock down and recruit creatures, bank loot at safe points, gear up, team up for portal bosses | Chase camera (vehicle) / free 3D | ~12-16 open world; boss party 1-4 | RPG -> Action RPG (or Open World & Survival RPG) | 20+ min sessions; 3-5 min trips between banks; 2-6 min bosses | x2 currency / XP passes, boosts, storage, cosmetics (paint, skins), private servers; no Robux-only power | [[Open-World Action RPG]] |
+| **Stealth and hide** | Sneak past patrols with vision cones, grab loot, bank it in a saved hideout, survive the night for a streak | Free 3D | ~8 hideouts (rounds 8-16) | Survival -> (check at launch; not in [[Game Details Form]]'s list) | ~4 min nights, ~20 min sessions | Streak-save ladder, currency passes and packs, consumables, cosmetics | [[Stealth and Hide]] |
 
 The camera rows are explained in [[Camera and Controls]]; the store genres and their rules (the
 genre locks after a save) in [[Game Details Form]]; the monetization patterns in
@@ -32,19 +33,19 @@ genre locks after a save) in [[Game Details Form]]; the monetization patterns in
 full list is
 [[Genre Feature Checklist]].
 
-| System | Sim | Rogue | Obby | Tycoon | TD | Shooter | ARPG | Where it's explained |
-|---|---|---|---|---|---|---|---|---|
-| Hub world | M | M | o | - | M | o | M | [[World and Level Layout]] |
-| Separate match place (reserved servers, teleports) | - | M | - | - | M | o | o | [[Multiplayer and Places]] |
-| Combat and enemies | - | M | - | - | M | M | M | [[Combat and Enemies]] |
-| Prestige / rebirth | M | - | o | M | - | - | - | [[Progression Systems]] |
-| Meta shop between runs | - | M | - | - | M | o | - | [[Progression Systems]] |
-| Account level | o | M | - | - | M | M | M | [[Progression Systems]] |
-| Pets / collectibles | M | M | P | o | M | - | M | [[Progression Systems]] |
-| Daily reward, spin, events | M | M | P | M | M | P | M | [[Retention and Live-ops]] |
-| Leaderboards | M | M | M | M | M | M | M | [[Leaderboards]] |
-| Pacing bot | M | M | o | M | M | - | M | [[Economy and Balance]] |
-| Server-side hit checks and anti-cheat | o | M | o | M | M | M | M | [[Security and Exploits]] |
+| System | Sim | Rogue | Obby | Tycoon | TD | Shooter | ARPG | Stealth | Where it's explained |
+|---|---|---|---|---|---|---|---|---|---|
+| Hub world | M | M | o | - | M | o | M | - | [[World and Level Layout]] |
+| Separate match place (reserved servers, teleports) | - | M | - | - | M | o | o | - (o for round games) | [[Multiplayer and Places]] |
+| Combat and enemies | - | M | - | - | M | M | M | - (seeker NPCs instead) | [[Combat and Enemies]] |
+| Prestige / rebirth | M | - | o | M | - | - | - | o | [[Progression Systems]] |
+| Meta shop between runs | - | M | - | - | M | o | - | - | [[Progression Systems]] |
+| Account level | o | M | - | - | M | M | M | o | [[Progression Systems]] |
+| Pets / collectibles | M | M | P | o | M | - | M | o | [[Progression Systems]] |
+| Daily reward, spin, events | M | M | P | M | M | P | M | M | [[Retention and Live-ops]] |
+| Leaderboards | M | M | M | M | M | M | M | M | [[Leaderboards]] |
+| Pacing bot | M | M | o | M | M | - | M | M | [[Economy and Balance]] |
+| Server-side hit checks and anti-cheat | o | M | o | M | M | M | M | M | [[Security and Exploits]] |
 
 ## Picking a genre
 - **Pick the genre of the core loop,** not of a side system: a roguelite with a pet shop is
@@ -66,3 +67,4 @@ full list is
 - [[SpiritDrift]]: an open-world action RPG where you are a car (in progress).
 - [[BuildMarbleRun]]: a build-a-track tycoon, a toy marble run (in progress).
 - [[ToyFactory]]: a factory and automation game with a timed Build-Off mode (in progress).
+- [[RetailHideout]]: a stealth game with a steal layer (in progress).

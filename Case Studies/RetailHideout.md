@@ -1,0 +1,132 @@
+---
+tags: [case-study, game]
+status: in progress; M0 HTML prototype (Gate A next)
+---
+# RetailHideout
+
+## 1. Summary
+A [[Stealth and Hide]] game with a steal layer: after closing time, hide in a giant fictional
+mega-store, grab loot off the shelves into a saved hideout, and keep a Night Streak alive while
+cartoon night guards sweep the aisles with flashlight cones. One store per server (8 hideouts),
+a shared Day / Night clock, a suspicion meter instead of an instant catch. Rivals can steal from
+unlocked hideouts or tip the guards off to the server's leader. Started 2026-12-02.
+
+Working titles (final at Gate D): Closing Time Hideout, Overnight in the Mega Store, Don't Get
+Caught: Store Night.
+
+### Owner decisions (2026-12-02)
+| Question | Answer |
+|---|---|
+| Shape | **Saved hideout + night clock**: persistent hideout and loot, one store per server, a shared Day / Night clock, a Night Streak as the "how long you lasted" number |
+| PvP | **Steal + snitch, with safeguards**: new-player shield, no offline stealing, no paid steal tools or lock escapes |
+| Guards | **Cartoon night security**: flashlight cones, "?" then "!", caught = escorted out, no violence |
+| Map | **One mega-store with departments**: each department is a loot tier |
+| Snacks | **Snacks as power-ups, no hunger or thirst meter**: a 3-slot pocket, eating one gives a short boost, crunchy ones make noise in the open |
+
+## 2. IDs and repos
+| What | Value |
+|---|---|
+| Repo | private `willmarl/RetailHideout`, local `<workspace>\RetailHideout` |
+| Plan | `docs/plan.md` |
+| Prototype | `prototype/index.html` (view) + `prototype/core.js` (namespace and tick loop) + `prototype/core/world.js` (map, guards, detection, noise) + `prototype/core/game.js` (clock, economy, steal, tip-off, bots) + `prototype/sim.js` (test bots, Node); contract `prototype/API.md` |
+| Universe / place | not created yet (Gate C) |
+| Store | all ids 0 until launch |
+
+## 3. What we built vs the checklist
+Against [[Genre Feature Checklist]] (plan state, 2026-12-02; every row is planned, nothing built
+yet):
+
+| Feature | Plan | Status |
+|---|---|---|
+| Like + join group reward | MVP (StudStart `freerewards`) | planned |
+| Friend boost | MVP, +10% Views per friend, max 5 | planned |
+| Favourite prompt | MVP | planned |
+| Gifting | post-launch | planned |
+| Leaderboards | MVP: Best Streak, Total Views, Top Spenders | planned |
+| Feedback mailbox | MVP (a suggestion box by the entrance) | planned |
+| +N pops, confetti, purchase effect, thank-you line | MVP | planned |
+| Pitch ramping | post-launch | planned |
+| Rebirth | post-launch ("New Season"; save fields reserved) | planned |
+| Sub upgrades | MVP: item rarities, slots, sneakers, lock, decoys | planned |
+| Achievements | post-launch | planned |
+| Earns offline | post-launch (50% for up to 4 h) | planned |
+| Plot ownership | MVP: 8 hideouts a server, saved, rebuilt on join | planned |
+| Owner dev skip | MVP (skip to night or morning, give Views, blind guards) | planned |
+| Minimap | post-launch (MVP has a HUD arrow to the hideout) | planned |
+| Death / result screen | MVP: the Caught screen and the Morning Report | planned |
+| TP buttons at the top | MVP, day only (a teleport at night would break stealth) | planned |
+| Stat ladder passes | MVP: x2 then x4 Views | planned |
+| Top-up | MVP | planned |
+| Limited-stock shop | MVP: the Bargain Bin, Views only | planned |
+| Sell shop | MVP | planned |
+| Revive / continue | MVP: the streak save | planned |
+| Cosmetics, season pass, limited OP item, events | post-launch | planned |
+| Starter pack | MVP | planned |
+| Free spin, free x2 after 10 min, daily, playtime gifts, quests | MVP (StudStart preset; dares are the nightly quest) | planned |
+| Phase clock, suspicion meter, streak with a streak save, steal layer, tip-off bounty | MVP (new rows) | planned |
+
+## 4. Decisions and why
+**Loop**
+- A dare is needed for streak +1: staying in the hideout all night keeps the streak but does not
+  grow it, so AFK cannot farm it.
+- Hideouts are safe from guards: the hideout is home; the danger is going out.
+- Catches are never instant: a suspicion meter fills ("?" then "!"), faster when close, running
+  or carrying, half as fast when crouching. One shared detection module, tested by bots.
+- Day is a safe breather (no grabbing from shelves); the night is the risk. Teleport buttons
+  work by day only.
+- The clock is never sold (no paid time skips).
+- Views is the currency (the stream fiction); the streak multiplier goes in 0.5 steps.
+- No rebirth in the MVP: the six departments carry the first hours. Offline earnings post-launch.
+- Server size 8 equals the hideout count, so a full server never lacks a hideout.
+- A 2D top-down prototype is the fastest way to prove the stealth maths; the Roblox game is free 3D.
+
+**PvP**
+- Steal any time (unlocked hideouts only); tip-offs at night only, because they need guards on
+  duty.
+- The carrier is slowed, glowing and cannot hide; the owner gets an alert; one tag returns the
+  item; a guard catch returns it too.
+- Tip-off bounty scales with the victim's streak, so leaders are the targets and a streak-0
+  newcomer is worth nothing. The snitch makes a noise ring too.
+- Safeguards: a 3-night new-player shield, no stealing from offline players, no paid steal
+  tools, no paid lock escape (the press called that pattern cruel).
+
+**Store**
+- One free streak save (Slip Away) a UTC day, then a paid ladder behind a real 8 s countdown:
+  the free one teaches the paid one, and it sells at the most painful moment.
+- Never sold: steal tools, lock escapes, catch immunity, paid random items.
+- The Bargain Bin (day shop) stocks 3 items for Views per player per day window; night loot is
+  the risky, free, better way.
+
+## 5. Numbers
+Planned prices (R$, all ids 0 until launch):
+
+| Item | R$ |
+|---|---|
+| Slip Away (streak save), per night | 19 / 39 / 79 |
+| x2 Views pass | 149 |
+| x4 Views pass (needs x2) | 249 |
+| +4 Fort Slots pass | 129 |
+| Silent Sneakers pass | 99 |
+| Decoys x5 | 29 |
+| Snack Box (2 Sugar Rush, 2 Energy Drink, 1 Popcorn) | 29 |
+| x2 Views boost, 15 min | 29 |
+| Views packs S / M / L (15 / 60 / 240 min of income) | 29 / 99 / 299 |
+| Starter Pack (48 h) | 99 |
+| Golden Throne (anchor, fixed Legendary item) | 699 |
+
+Clock: Day 75 s, Closing 15 s, Night 240 s, Morning 10 s.
+
+Pacing targets: first grab under 15 s, first Views under 5 s after placing, first upgrade under
+2 min, first night survived within 6 min, next buy 1-3 min of income; departments 2 to 6 at about
+5 min / 15 min / 40 min / 1.5 h / 3 h; caught rate when doing the dare 25-35% fresh and 10-15%
+upgraded; median best streak after 1 h 3-5; at least 1 close call a night; PvP at most 1 item
+lost per 10 min in a full bot server, bounties under 20% of income.
+
+## 6. Results
+None yet.
+
+## 7. What we'd do differently
+Nothing yet.
+
+## 8. Reusable code
+None yet.
