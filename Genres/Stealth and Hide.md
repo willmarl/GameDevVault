@@ -63,8 +63,17 @@ snitch PvP. Clones of 3008 that added no new hook have no players.
 
 > Example (RetailHideout): the first prototype filled 1.6x faster point blank than at the edge,
 > and the owner slipped past guards' faces at Gate A. The fix: x12.5 point blank falling with
-> power 6 to x0.5 at 28 studs (about 0.2 s to fill at 3 studs, 2.5 s at the edge), and an
+> power 6 to x0.2 at 28 studs (about 0.2 s to fill at 3 studs, 6 s at the edge), and an
 > instant catch within 4 studs. See [[RetailHideout]].
+- **A chase is escaped by breaking line of sight, not by out-running.** Make the seeker only a
+  little slower than the player's sprint (about 90%) and chase for several seconds, so walking
+  away gets you caught and a straight sprint barely works; corners, hide spots it didn't see you
+  enter and home are the way out. A seeker much slower than the sprint makes "!" harmless.
+  Harsher chases raise the caught rate: buy it back at the cone's far edge, never point blank.
+
+> Example (RetailHideout): guards chased at 18 against a 22 sprint for 6 s and the owner just
+> ran off. Now 20 for 8 s; the far-edge fill was slowed (x0.5 -> x0.2) to keep a new player's
+> caught rate at about 28% of nights.
 - **Noise is a mechanic:** running makes noise rings that NPCs hear; sneaking is slow and quiet.
 - **Patrols are readable:** fixed routes with small variations, a flashlight or cone, footsteps.
   Learning a route is the skill.
