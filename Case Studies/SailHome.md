@@ -1,10 +1,14 @@
 ---
 tags: [case-study, game]
-status: in progress; design v3 (a water speed obby), M0c prototype being built, 2026-12-02
+status: parked 2026-12-02 after three Gate A rounds (v3 water speed obby worked but felt generic: no hook)
 ---
 # SailHome
 
 ## 1. Summary
+**Parked (2026-12-02):** the owner played the v3 prototype and found it a generic game with no
+hook of its own. Lesson: a new game needs a one-sentence twist a kid would retell, on top of a
+familiar loop, before any prototype ([[Design Process]]).
+
 **Current direction (v3):** an [[Incremental Simulator]] built as a **water speed obby** (see
 [[Incremental Simulator#Speed obby simulators]] and [[Obby and Platformer]]): the player drives a
 toy boat through a beach waterway of numbered stages, each with a Speed Required gate, and gets
