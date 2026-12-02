@@ -69,3 +69,4 @@ full list is
 - [[ToyFactory]]: a factory and automation game with a timed Build-Off mode (in progress).
 - [[RetailHideout]]: a stealth game with a steal layer (in progress).
 - [[SailHome]]: an incremental simulator built on distance runs, a toy duck sailing through waves (in progress).
+- [[HaulBrawl]]: an objective shooter where a grab gun's output is the score (in progress).

@@ -47,7 +47,7 @@ genre is [[Genre Feature Checklist]].
 | Tycoon and idle | [[Tycoon and Idle]] | in progress, [[BuildMarbleRun]] |
 | Factory and automation | [[Factory and Automation]] | in progress, [[ToyFactory]] |
 | Tower defense | [[Tower Defense]] | researched |
-| Shooter and combat | [[Shooter and Combat]] | researched |
+| Shooter and combat | [[Shooter and Combat]] | researched; in progress, [[HaulBrawl]] (objective shooter) |
 | Open-world action RPG (driving) | [[Open-World Action RPG]] | in progress, [[SpiritDrift]] |
 | Stealth and hide (with a steal layer) | [[Stealth and Hide]] | in progress, [[RetailHideout]] |
 
@@ -129,6 +129,7 @@ Games we built, with their ids, decisions, numbers, results and reusable code.
 - [[ToyFactory]]: a [[Factory and Automation]] game with a timed Build-Off mode (in progress)
 - [[SailHome]]: an [[Incremental Simulator]] built on distance runs: sail a toy duck through waves (in progress)
 - [[RetailHideout]]: a [[Stealth and Hide]] game: hide in a mega-store overnight, keep a night streak, steal from rivals (in progress)
+- [[HaulBrawl]]: an objective [[Shooter and Combat]] game: grab props with a physics gun, score the kg in your base at the whistle (in progress)
 - [[Ads Tests]]: every paid ad test and its result
 
 ## Lessons

@@ -20,6 +20,10 @@ Compare with the others in [[Genre Index]]; per-genre feature defaults are in
 | Arsenal | Fast free-for-all gun game (each kill swaps your weapon). Cosmetics (characters, skins, kill effects, melee) from an earned currency or Robux |
 | Phantom Forces | Team shooter with weapon unlocks by level and attachments |
 | The Strongest Battlegrounds | Melee fighter: characters with movesets, combos, blocks, ragdoll. Almost no progression by design; light monetization (kill sounds, cosmetics, character passes) |
+| Fling Things and People (Horomori) | Physics sandbox, not a shooter: one shared island, left-click puts a grab line on any prop or player, right-click throws, the wheel sets grab range (2-20 studs, 30 with a pass). Protected building plots where others cannot grab you. About 3.8 billion visits and 25k concurrent on one snapshot (research). Proof that grabbing and throwing is fun on all devices; it has no score or teams |
+| Paint War (Beleron Studios) | Two teams (Cyan, Red) paint floors and walls with gear; the most painted territory when the timer ends wins (research). A Splatoon-style objective mode on Roblox; small, no player counts shown, so treat as a pattern, not proof of demand |
+| Paint Wars (ChampnFrank Games) | Auto-assigned teams cover the arena floor in team colour before time runs out; most painted floor wins, no power-ups (research). Same pattern as above; both show the genre is open but thin |
+| Base Wars | Team shooter where facility captures and carrying the enemy flag home are the biggest point sources, ahead of kills (research). An objective-over-kills scoring pattern in a conventional shooter |
 
 Store genre: Shooter -> Deathmatch Shooter / Battle Royale / PvE Shooter; or Action -> Battlegrounds
 & Fighting ([[Game Details Form]]).
@@ -49,6 +53,46 @@ Store genre: Shooter -> Deathmatch Shooter / Battle Royale / PvE Shooter; or Act
   the background.
 - **Fighters (battlegrounds):** a basic attack string (M1 combo), 4 moves per character, a block
   or parry, a dash. Depth comes from combos and timing, not unlocks (research).
+
+## Objective shooters (aim isn't the skill)
+For games where casual players should beat sharp aimers. Reference for the mechanic: Splatoon's
+Turf War.
+
+**The principle:** the weapon's output IS the score, so a miss still helps. Ink that misses every
+player still paints the floor, and the paint is the score. Pick a weapon whose output is
+something countable (paint, moved props, captured ground), then score where that output is when
+the clock ends. Hitting players matters only because it interrupts the other team's output.
+
+**Design rules**
+- **One number drives several stats.** A single value (a prop's weight) sets points, damage,
+  follow speed and carry slowdown, so a big score costs speed and visibility.
+- **Heavy hits are slow and can't be flicked.** Big damage needs a slow, telegraphed swing, so it
+  rewards timing and position, not flick aim.
+- **The core action needs no precise aim.** A grab or paint action snaps to the nearest target in
+  a wide cone; aim is for the optional attack.
+- **A late comeback event** (a big prize or a zone swap near the end) keeps the team behind
+  playing.
+- **KOs interrupt the objective, they don't decide it.** A hit makes the target drop what it
+  carries; a knockout only costs time. Kills never appear in the score.
+- **Pillar numbers the sim asserts** ([[Economy and Balance]], [[Testing]]): an objective team
+  with poor aim beats an aim team with perfect aim 70%+ of matches; sharp aim over casual aim
+  with the same roles 55-70%; the team behind at 2:00 still wins 25%+.
+- Rules are one config; the prototype sim runs thousands of bot matches before any Roblox code.
+
+**Roblox engineering notes (research, not yet tested by us)**
+- **Physics props:** two ways to move a grabbed prop. Network ownership gives the holder smooth
+  motion (`SetNetworkOwner` plus a force-capped constraint); the server checks speed, range and
+  position every step and takes ownership back on a violation. Server Authority (opt-in via
+  `Workspace.AuthorityMode`, needs StreamingEnabled) keeps props server-owned and predicts on the
+  client, which resists cheats; constraint movers under it are undocumented.
+- **A spike first:** compare both at about 150 ms simulated latency on a phone-class frame budget
+  before building ([[Roblox Gotchas]], [[Performance and Mobile]]).
+- **Prop budget:** 150-250 simple-collision props is the starting guess for phones.
+- **Hits come from mass and velocity near characters, checked on the server**
+  ([[Security and Exploits]]).
+
+> Example (HaulBrawl): a 4v4 grab-gun game where the score is the kg in your base at the whistle;
+> see [[HaulBrawl]].
 
 ## Systems checklist (MVP defaults)
 | System | MVP default |
