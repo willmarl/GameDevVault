@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: Gate A passed 2026-12-02; M1 (core dig loop in Roblox) in progress
+status: Gate A passed 2026-12-02; M1 merged; M2 (dinos, powers, guide) in progress
 ---
 # DinoDig
 
@@ -41,7 +41,7 @@ Working titles (final at Gate D): Dino Dig Simulator, Dig to the Dinos, Fossil F
 | Repo | local `H:\catwork\DinoDig` (from StudStart, simulator preset; no remote yet) |
 | Plan | the approved `/plan-roblox` plan, `docs/plan.md`; handoff `docs/handoff.md`; M1 contract `docs/m1/base.md` |
 | Prototype | `prototype/index.html` + `prototype/sim.js` (one file, a side-view cut through your dig site, quick and ugly) |
-| Universe / place | not created yet (Gate C) |
+| Universe / place | 10780640990 / 114568473181056 (private, group 1036171636; published by the owner 2026-12-02) |
 | Store | all ids 0 until launch |
 
 ## 3. What we built vs the checklist
@@ -209,8 +209,35 @@ repo):
 | Too close to another digging game or a dino dig game | A different loop (sell and collect), dinos with powers; the drift check reviews names |
 | Nobody finds the rebirth | A guide step plus a pulse until the first rebirth; the naive bot |
 
+**The one-shot experiment (from 2026-12-02):** after Gate A the owner asked to see whether AI can build the rest
+with little or no human in the loop. The run skips Gate B. The AI playtester stands in for the owner's playtest, and
+every judgment call is logged in `docs/handoff.md`. The owner's only steps are publishing once per milestone and
+the batched list at the end ([[Working with the Owner]]).
+
+**M1 (2026-12-02):** four builders worked in parallel worktrees (digsite, museum, gear, checks), then liveops
+content. On master, 1,750 Lune checks pass. The Lune port of the prototype runs 32 bot milestones with 0
+differences from the HTML sim. The StudStart smoke runner passes 17/17 features in Studio.
+
+**The M1 AI playtest** (Sonnet, its own Studio copy) timed the first fossil at 0:12, the first sell at 2:25 and the
+first shovel at 3:00. It found no Lua errors. It did find six problems:
+- a found egg had no visible moment, although the funnel logged it;
+- the sell card closed before its Buy button could be pressed;
+- the Starter Pack popped up on the first bag-full;
+- the depth bar collided with the DIG button on a phone;
+- nothing said "hold the mouse";
+- the bottom of the world ended in a silent stop.
+
 ## 8. What we'd do differently
-Nothing yet.
+- Give every funnel event an on-screen moment in the same build. In M1 the egg was found and logged, but nobody
+  could see it.
 
 ## 9. Reusable code
-None yet.
+| Code (DinoDig repo) | What it does |
+|---|---|
+| `src/features/dino/shared/SiteGen.luau` | A pure block-content hash shared by client and server, with JavaScript's `Math.imul` ported to Luau (16-bit halves, `bit32`). It lets a prototype's seeded world match in Roblox exactly. |
+| `src/features/digsite/shared/DigGuard.luau` | Server checks on a dig request: whole cells, rate plus slack, reach in blocks and in studs, the block is exposed. |
+| `src/features/digsite/shared/ShellIndex.luau`, `ShellWindow.luau`, `client/SiteView.luau` | An exposed-shell voxel pit: only blocks that touch air exist as Parts, taken from a pool and drawn by the client. |
+| `src/game/shared/GroundCut.luau` | Cuts a flat ground into pieces around rectangular holes (the pit openings). |
+| `src/features/digsite/shared/Lift.luau` | A free lift: surface, back to your last spot, or the stop at an era you reached. It skips spots your tool can't dig. |
+| `prototype/parity-export.js` + `checks/parity.txt` | A text parity fixture: the HTML prototype writes its hashes, HP, values and costs, and a Lune check compares them. |
+| `tools/bots/` | A Lune port of the prototype sim (pacing bot, naive bot, parity). |
