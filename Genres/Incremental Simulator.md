@@ -243,6 +243,15 @@ General hub rules are in [[World and Level Layout]]. For this genre:
   > an arcade cabinet) as not making sense: "just stand in it and it auto digs (have digging
   > animation so im not just awkwardly standing), each sandbox tier is fancier". Rebuilt as six Dig
   > Sandboxes in M8 ([[DinoDig]]).
+- **Mini games wear the game's own theme.** Reused mini games keep their gameplay (physics,
+  scoring, caps, server checks, save keys) but get the game's look: the player or vehicle, the
+  hazards, the pickups, the backdrop, the names and the card art. A drone and drills from a
+  mining game look wrong in a dinosaur game. StudStart keeps all of that in one data module per
+  game (`minigames/shared/MinigameSkin.luau`), and its doctor warns while a game still uses the
+  default skin.
+  > Example (DinoDig): the owner: the mini games "were tailored to Strength Excavator game ...
+  > theme, can you make the mini games theme dino related. like instead of drone that flying
+  > dinosaur ... make the mini game play the same just reskin it." Reskinned in M9 ([[DinoDig]]).
 - **Mini games open from a button that appears only inside that area,** never on the main HUD.
   A HUD button for something you can only do in one place is clutter everywhere else.
   > Example (DinoDig): the owner: the AFK area wasn't fitting the theme; a sifting or sandbox
