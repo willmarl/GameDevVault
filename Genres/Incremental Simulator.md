@@ -234,6 +234,15 @@ General hub rules are in [[World and Level Layout]]. For this genre:
 - **The AFK area fits the game's theme.** It is the game's own verb in a safe place (a sifting
   sandbox for a dig game, a practice field for a harvest game), not a generic AFK pit that
   could belong to any game.
+- **The AFK area is spots you stand in, and that's all.** Step into a spot and the gain runs by
+  itself, with the character playing the game's verb in a loop (a swing, puffs, "+N" pops), so a
+  parked player never stands there doing nothing. Each spot floats its name, multiplier and unlock.
+  Tiers get visibly fancier, and the Robux tiers glow most, the top one a showpiece (DigPower's
+  Practice Pit effects). No separate practice toy or arcade prop in the area.
+  > Example (DinoDig): the owner turned down the first Sifting Sandbox (screens, a practice dig bed,
+  > an arcade cabinet) as not making sense: "just stand in it and it auto digs (have digging
+  > animation so im not just awkwardly standing), each sandbox tier is fancier". Rebuilt as six Dig
+  > Sandboxes in M8 ([[DinoDig]]).
 - **Mini games open from a button that appears only inside that area,** never on the main HUD.
   A HUD button for something you can only do in one place is clutter everywhere else.
   > Example (DinoDig): the owner: the AFK area wasn't fitting the theme; a sifting or sandbox
