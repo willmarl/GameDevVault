@@ -20,7 +20,7 @@ removes it. Update it after every game.
 | Content rating Send | Binding answers | The answer sheet makes it a review, not a task ([[Content Rating]]) | Stays (one yes) |
 | Playtest for fun (gates A, B) | Taste | The AI playtester finds bugs first ([[AI Playtester]]), so the owner only judges fun | Stays |
 | Phone and multiplayer tests | A real phone, two accounts | Device Simulator and multi-client Studio tests by the agent; the owner's phone run becomes a check | Partly |
-| Write access to a shared repo (StudKit) | GitHub permissions | One-time access, or PRs from a fork | One-time |
+| Write access to a shared repo (StudKit) | GitHub permissions | The owner's account is a collaborator; accept the invite before the first push (a push before that gets 403) | Done (2026-12-03) |
 
 ## Code that makes the next game cheaper
 - The trailer director and assembler as a StudStart feature (today: port SpiritDrift's).
