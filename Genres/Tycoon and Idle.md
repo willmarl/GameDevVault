@@ -53,6 +53,13 @@ Store genre: Simulation -> Tycoon, or Simulation -> Idle ([[Game Details Form]])
 vehicle, a marble) passing over the track is what collects the money.
 - **Snap to the open end** rather than free grid placement: no aiming, so it works on phones,
   and the track always connects, so every piece pays.
+- **The player places the start piece** (the dispenser, spawn or start line) anywhere on their
+  plot as the first thing they do, and can move it with the run attached: a pre-placed start
+  makes the intro feel like someone else's track.
+- **Build mode never touches the camera:** the normal third-person camera stays and the
+  character keeps walking; the ghost sits on the open end. Actions in a bottom-centre bar
+  (Rotate R, Place C, Pick up, Exit), the owned pieces as a card list on the right, a "Go to
+  end" button for long runs, and a floating bank/rate tag over every placed piece.
 - **The runner follows a scripted path, not physics:** physics loops and jumps fail at random
   and lag on phones. The server schedules laps from path lengths; clients draw the runner along
   the same path. Contraption pieces animate by timing.
@@ -77,7 +84,9 @@ vehicle, a marble) passing over the track is what collects the money.
 > Example (BuildMarbleRun): a toy marble run in a giant bedroom; refill R$ 19 restores the
 > shown stock, restock every 2 min, bank cap 60 s, rebirth resets cash only. The first
 > prototype had only plastic track pieces and the owner said it missed the point: they expected
-> silly contraptions. 26 gadgets were then specced as beat timelines. See [[BuildMarbleRun]].
+> silly contraptions. 26 gadgets were then specced as beat timelines. At Gate B the owner
+> found the intro poor (the dispenser was pre-placed) and disliked build mode framing the mat
+> with a scripted camera: both rules above came from that. See [[BuildMarbleRun]].
 
 ## Systems checklist (MVP defaults)
 | System | MVP default |
