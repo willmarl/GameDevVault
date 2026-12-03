@@ -131,6 +131,15 @@ is Symptom / Cause / Rule / Example; the rule's full wording lives on the linked
   (`steadyMax`) so the measured roll-to-attack gap holds ([[Trailer]]).
 - **Example:** SpiritDrift S11-S13, 2026-12-03 (`TrailerShots`, `features/trailer/CARD.md`).
 
+### The CSV upload stopped at 50
+- **Symptom:** uploading a 295-entry localization CSV in Creator Hub ended with "upstream request
+  timeout"; only 50 entries were saved.
+- **Rule:** refresh and upload the same file again until the confirm dialog shows 0 added (each
+  try saves ~50). Then add every language Roblox auto-translates from English and turn on
+  automatic translation of strings and of the experience information (name + description) per
+  language, plus automatic text capture and "Enable translated text" in Settings.
+- **Example:** SpiritDrift, 2026-12-03 (6 tries; `docs/localization.md`).
+
 ## Data, ads and the first week
 
 ### The funnel's first step never fired
