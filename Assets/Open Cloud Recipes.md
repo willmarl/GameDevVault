@@ -32,8 +32,8 @@ Read the ids first: `execute_luau` -> `game.GameId` (universe `{u}`), `game.Plac
 
 ## With an owner-made API key (no Studio needed)
 The owner can make a **user** API key (Creator Hub > Open Cloud > API Keys; Roblox advises user
-keys over group keys). Agents read it from a file in the owner's home folder (e.g.
-`~\.opencloudpi-key.txt`), send it as the `x-api-key` header, and never print or commit it.
+keys over group keys). Agents read it from `~\.opencloud\api-key.txt` (the same key publishes
+places: "Publishing a place" below), send it as the `x-api-key` header, and never print or commit it.
 - **See what a key may do:** `POST /api-keys/v1/introspect` with body `{"apiKey": "<key>"}` returns
   the owner's `authorizedUserId`, `enabled`, `expired` and every scope with its operations and
   `universeIds` / `groupIds`. Run it first, then a read such as `GET /cloud/v2/universes/{u}`.
