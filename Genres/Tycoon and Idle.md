@@ -68,9 +68,22 @@ vehicle, a marble) passing over the track is what collects the money.
 - **Start on the ground; height is earned.** The run starts at floor level; pieces that drop (or
   whose toy falls, like a bowling ball onto a lever) need a minimum height, and lift pieces
   (elevator, screw lift, slingshot) gain it. The shop always stocks a lift so nobody is stuck.
-- **Shops are stalls in the world, not side buttons:** an NPC stall with a prompt opens the piece
-  shop; the left "Shop" button is Robux only. Top-centre teleport buttons (your plot, the shop,
-  the crates) keep the walk short.
+- **Shops are stalls in the world, not side buttons, one stall per shop:** a market row in the
+  plaza with a separate stall for each job (Sell, the piece shop, the runner/crate shop, the
+  booster shop), each with a big coloured title and a real Roblox avatar as its shopkeeper
+  (`Players:CreateHumanoidModelFromDescription` with Roblox-made catalog items, idle animation,
+  name tag), never a figure built from blocks. Leaderboards stand between the stalls. The left
+  "Shop" button is Robux only. Top-centre teleport buttons (your plot, the shops) keep the walk
+  short.
+- **Shop windows are scrolling lists with a side panel:** one full-width row per item (picture,
+  name, rarity, "Stock: N", a Robux and a Cash button side by side), the odds in a panel beside
+  the list (mutation odds with the luck pass button; for crates, every runner it can give with
+  its picture and percent, shown on "View"), and the restock countdown with the paid restock
+  under the list. A mutation roll is an event (a coloured reveal), not a silent result.
+- **A big map needs fast travel you can see:** toy trains (or a conveyor) running a loop past
+  every plot and the shops without stopping, several at once so the wait is a few seconds;
+  players jump on and off. Move them on every client from the server clock and carry the local
+  character with the car it stands on (no physics, no traffic).
 - **Floor pads in front of each plot** sell the plot upgrades: Expand Plot (a ladder of cheap
   repeat buys, +1 size each, ~10 steps), +5% cash forever (a ladder), 2x speed and x2 cash passes.
   Keep them small (about 5 studs), leave a clear aisle down the middle so the walk from the
@@ -106,7 +119,10 @@ vehicle, a marble) passing over the track is what collects the money.
 > found the intro poor (the dispenser was pre-placed) and disliked build mode framing the mat
 > with a scripted camera: both rules above came from that. In round 4 the owner asked for the
 > delete-the-last-piece button, the on-plot Build button and smaller pads, and walking in
-> through the pad row kept opening purchase prompts, hence the aisle. See [[BuildMarbleRun]].
+> through the pad row kept opening purchase prompts, hence the aisle. In round 7 the owner
+> asked for separate Sell / Toy / Marble / Booster stalls with avatar shopkeepers, list-style shop
+> windows with the odds beside them (from the reference's screenshots), and eight never-stopping
+> rideable toy trains to cross the big map. See [[BuildMarbleRun]].
 
 ## Systems checklist (MVP defaults)
 | System | MVP default |
