@@ -16,7 +16,7 @@ the number that decides whether a game continues ([[Post-launch Playbook]]).
 | Events | Something new | Themed events, limited stock, update tags |
 | Belonging | The studio | The community group, mail, the feedback mailbox |
 
-Where they sit on screen: live-ops buttons (Daily, Spin, events, free rewards) go **top right**,
+Where they sit on screen: live-ops buttons (Daily, Spin, events) go **top right** (free rewards are a hub station instead, below),
 never in the left nav ([[UI and HUD Rules]]).
 
 ## The standard set
@@ -54,7 +54,11 @@ by us).
 - **One community for the studio, not one per game.** Every game points at it, so announcements
   reach the fans of all of them. Creating one costs 100 Robux; keep its id with the owner's own setup ([[Environment]]).
 - Settings: anyone can join, no approval.
-- In game: a big **FREE REWARDS** chest in the hub. Its window has two rows:
+- In game: a big **FREE REWARDS** chest in the hub with a **pressure plate** in front of it, visible
+  from the spawn. Stepping on the plate opens the window and stepping off closes it; there is **no
+  HUD button** (owner, 2026-12-03). Once claimed, the chest dims for that player (glow, sparkles and
+  badge off, the plate says "Claimed") and stays as decoration. StudStart's `freerewards` builds it.
+  The window has two rows:
   - **Like the Game!**: just asks. Rewarding likes is engagement manipulation, and there is no API
     to see a like anyway ([[Policy and Safety]]).
   - **Join the Group!**: `GroupService:PromptJoinAsync(GroupId)` on the client; the claim is

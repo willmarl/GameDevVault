@@ -29,7 +29,7 @@ to build, StudKit's docs say how it looks. Feel (motion, pops, confetti, sound) 
 |---|---|
 | Top left | The main currency chips (icon + number + a small "+") above the nav |
 | Left | The nav: core menus only (shop, upgrades, inventory/pets, characters, unlocks). Keep it short: about 4, at most 6 per column |
-| Top right | **Live-ops**: Daily, Spin, events, free rewards as labelled icons with a red "!", then the small toggles (music note) and the settings gear |
+| Top right | **Live-ops**: Daily, Spin, events as labelled icons (free rewards are a hub station with a pressure plate, no button: [[Retention and Live-ops]]) with a red "!", then the small toggles (music note) and the settings gear |
 | Right centre | In a hub: the selected character, hat or loadout, so the hub doesn't look naked |
 | Bottom | In a run: the loadout (every weapon and passive slot, with levels) and the main bars |
 | Corners | Phone bottom corners stay empty (thumbstick, jump) |

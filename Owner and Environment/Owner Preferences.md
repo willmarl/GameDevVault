@@ -61,7 +61,9 @@ Each rule below is stated once, on its canonical page. Read that page when build
 
 **UI and HUD** ([[UI and HUD Rules]]):
 - UI is StudKit only, started from its blocks.
-- Live-ops (Daily, Spin, events, free rewards) go top right, never in the left nav.
+- Live-ops (Daily, Spin, events) go top right, never in the left nav.
+- Free rewards are a physical place in the hub, a chest with a pressure plate you step on, not a HUD
+  button (2026-12-03).
 - Settings is one coloured row per setting (big icon, bold title, one-line subtitle, ON/OFF
   switch), with Music and Sound effects toggles in every place.
 - No hotkeys on side menus; short labels players already know.
