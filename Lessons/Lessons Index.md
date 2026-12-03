@@ -157,6 +157,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Monetization and Policy Lessons#A Robux top-up that rolled an egg|A Robux top-up that rolled an egg]]
 - [[Monetization and Policy Lessons#The answer file and the sheet disagreed|The answer file and the sheet disagreed]]
 - [[Monetization and Policy Lessons#Answers written for a different game|Answers written for a different game]]
+- [[Monetization and Policy Lessons#Only the spins checked the paid-random policy|Only the spins checked the paid-random policy]]
 
 ## [[Launch and Marketing Lessons]]
 
@@ -173,6 +174,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Launch and Marketing Lessons#Cameras inside the weapons|Cameras inside the weapons]]
 - [[Launch and Marketing Lessons#A bare field in the wide shots|A bare field in the wide shots]]
 - [[Launch and Marketing Lessons#The clock ran before the shot|The clock ran before the shot]]
+- [[Launch and Marketing Lessons#Pets dug the floor out from under the shot|Pets dug the floor out from under the shot]]
 - [[Launch and Marketing Lessons#A caption the game couldn't back|A caption the game couldn't back]]
 - [[Launch and Marketing Lessons#Recording before the freeze|Recording before the freeze]]
 - [[Launch and Marketing Lessons#The upload was too big|The upload was too big]]
@@ -180,6 +182,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 
 **Data, ads and the first week**
 - [[Launch and Marketing Lessons#The funnel's first step never fired|The funnel's first step never fired]]
+- [[Launch and Marketing Lessons#Funnel steps logged out of order faked conversions|Funnel steps logged out of order faked conversions]]
 - [[Launch and Marketing Lessons#Cheap players, poor retention|Cheap players, poor retention]]
 - [[Launch and Marketing Lessons#A patch after the test cohorts|A patch after the test cohorts]]
 - [[Launch and Marketing Lessons#A riddle for kids|A riddle for kids]]

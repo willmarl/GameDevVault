@@ -129,3 +129,11 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 - **Rule:** write the answers from what is in the current build, and re-check them before launch
   ([[Content Rating]]).
 - **Example:** HarvestHex wave B, 2026-11-28.
+
+### Only the spins checked the paid-random policy
+- **Symptom:** the spin packs were hidden where paid random items are restricted, but Coin packs
+  (Coins buy random eggs), luck passes and luck boosts were sold everywhere.
+- **Rule:** flag every Robux item that sells odds or the currency that buys random items, and
+  gate them all from one policy lookup that fails closed, in the Shop, every top-up and every
+  pop-up ([[Policy and Safety]]).
+- **Example:** DinoDig M5, 2026-12-02 (`Core/Policy`, `paidRandom` flags).

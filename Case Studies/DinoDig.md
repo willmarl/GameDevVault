@@ -259,6 +259,15 @@ features. 20 store icons were made on the homelab (about 21 GPU minutes) and upl
 - a rebirth wiped 65K Coins with no hint to spend first, and the guide pointed at a rebirth the player couldn't afford.
 The sell card closing after about 6 s wasn't reproduced; the card now records why it closed for the next playtest.
 
+**M4 and M5 (2026-12-02):** five more builders in parallel: the trailer director (17 shots, red slates, a check that
+every caption is true and no shot shows a Robux item), an analytics audit (a save-backed funnel, one list of names, a
+check that every Coins change logs), the paid-random policy (one fail-closed lookup gating every flagged item), the
+launch docs (content rating, store page, a names drift check) and the store art (an icon and 4 thumbnails, free on the
+homelab, no text). The player-facing name is **Dino Dig Down** (`docs/m5/name.md`: "Dig for Dinos!" owns the niche,
+so names one word from it were out). On master 3,473 Lune checks pass and the Studio smoke passes 20/20 features. What
+is left is the owner's batched list: publish, listen to the sounds, a yes to create 28 store items off sale and to
+apply the store page, the rating clicks, recording the trailer, and launch.
+
 ## 8. What we'd do differently
 - Give every funnel event an on-screen moment in the same build. In M1 the egg was found and logged, but nobody
   could see it.
