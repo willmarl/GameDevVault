@@ -58,7 +58,7 @@ day (`"Day_" .. utcDay`) ([[Analytics and Data]]). Turn the access off again aft
 ## Publishing a place (an owner API key)
 Studio MCP can't send a `.rbxl`, but the Place Publishing API can, with an API key the owner makes
 once: Creator Hub > Open Cloud > API Keys, the experience's **universe-places: write** permission (no
-IP limit, or the PC's IP). The key lives in `~\.opencloudpi-key.txt`, never in a repo, never
+IP limit, or the PC's IP). The key lives in `~\.opencloud\api-key.txt`, never in a repo, never
 printed. Then the agent publishes each place itself, so the owner no longer has to after each round:
 ```
 POST https://apis.roblox.com/universes/v1/{u}/places/{p}/versions?versionType=Published

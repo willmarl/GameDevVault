@@ -187,7 +187,7 @@ After the one-time setup, agents do the rest through `open_cloud_invoke` (load
 `rbx-open-cloud-usage` and `rbx-permissions` first, and get the owner's yes for anything public
 or that can't be undone):
 - place files only with an owner API key: `open_cloud_invoke` can't send a `.rbxl` (asset types
-  only). With the key in `~\.opencloudpi-key.txt` the agent publishes each place itself (Place
+  only). With the key in `~\.opencloud\api-key.txt` the agent publishes each place itself (Place
   Publishing API, `Assets/Open Cloud Recipes.md#Publishing a place`); without it the owner publishes
   each place from Studio (File > Publish to Roblox As > the game > the place). Either way, batch
   every code change so each round publishes once;
