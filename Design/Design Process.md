@@ -55,6 +55,15 @@ Label options with letters and numbers so a short reply is unambiguous.
 > as "restricted" and "repetitive". Two quick feel prototypes of the verb came next. See
 > [[SailHome]].
 
+### Browser check before Gate A
+Before the owner plays a prototype, run it in a headless browser:
+`node Tools/proto-check/proto-check.mjs <Game>/prototype/index.html <steps>.json`
+(`Tools/proto-check/README.md`). The steps file plays the loop like a player: dev keys and the
+panel's buttons for the setup, real keys and mouse for the verb, asserts on `window.<Game>`,
+screenshots at desktop, phone and landscape sizes. The run fails on any page error, console error
+or failed assert. Look at the screenshots. The app's browser pane is for looking only: hidden, it
+drops to about 1 fps.
+
 ## Scope: MVP vs post-launch
 - The MVP is the gameplay loop with no Robux, but shape the code for the store from day one
   ([[Core Loop and Session Design]], [[Monetization and Pricing]]).

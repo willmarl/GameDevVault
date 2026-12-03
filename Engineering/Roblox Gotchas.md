@@ -80,3 +80,4 @@ fps, simulated mouse) are canonical in [[Studio MCP]] "Gotchas" and "Studio hygi
 | You see | Why | Do |
 |---|---|---|
 | No localStorage; the game keeps running between test scripts | the pane serves local files as `data:` URLs and keeps the `requestAnimationFrame` loop going | drive prototypes headlessly: expose `window.<Game>`, call `update(dt)` in a loop with a bot ([[Economy and Balance]]) |
+| The prototype runs at about 1 fps | the pane throttles the page while it is hidden | check prototypes with `Tools/proto-check` in headless Chromium ([[Design Process#Browser check before Gate A]]) |

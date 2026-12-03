@@ -1,0 +1,22 @@
+{
+  "name": "SailHome prototype smoke check (three.js view, served over a local server)",
+  "ready": "window.SailHome && SailHome.state && SailHome.state.phase === 'dock'",
+  "steps": [
+    { "//": "Space sails from the dock; A/D steer" },
+    { "key": " " },
+    { "assert": "SailHome.state.phase === 'sailing'", "timeout": 2000, "label": "sailing", "show": "SailHome.state.phase" },
+    { "key": "d", "hold": 1500 },
+    { "key": "a", "hold": 1500 },
+    { "screenshot": "sailing" },
+    { "viewport": "mobile" },
+    { "screenshot": "sailing-mobile" },
+    { "viewport": "landscape" },
+    { "screenshot": "sailing-landscape" },
+    { "viewport": "desktop" },
+    { "//": "Wait for the run to end (wash-up card or back at the dock)" },
+    { "wait": "['card', 'tumble', 'dock'].includes(SailHome.state.phase)", "timeout": 120000 },
+    { "eval": "({ phase: SailHome.state.phase, shells: SailHome.state.shells, result: SailHome.state.lastResult && Object.keys(SailHome.state.lastResult) })", "label": "run ended" },
+    { "wait": 1500 },
+    { "screenshot": "result" }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "name": "DinoDig M0 browser check",
+  "ready": "window.DinoDig && window.DinoDig.state && document.querySelector('#stats').textContent.length > 0",
+  "steps": [
+    { "//": "1. Give coins with dev key 1 (doubles coins, at least +1,000): 6 presses = 32,000" },
+    { "key": "1", "repeat": 6 },
+    { "eval": "DinoDig.state.coins", "label": "coins after dev key 1" },
+    { "assert": "DinoDig.state.coins >= 20840", "label": "enough coins for the shovels" },
+
+    { "//": "2. Hatch eggs: dev key 4 gives one egg of each tier, then the panel's Hatch buttons" },
+    { "key": "4" },
+    { "assert": "document.querySelectorAll('#nests button').length > 0 && [...document.querySelectorAll('#nests button')].some(b => b.textContent.startsWith('Hatch'))", "timeout": 2000, "label": "panel shows Hatch buttons" },
+    { "click": "#nests button:has-text('Hatch found egg')", "dispatch": true, "repeat": 3, "label": "click Hatch x3" },
+    { "assert": "DinoDig.state.pets.length === 3 && DinoDig.state.eq.length === 3", "label": "3 dinos hatched and equipped", "show": "DinoDig.state.pets.map(p => p.k + ':' + p.rar)" },
+    { "eval": "DinoDig.state.pets.map(p => p.k + ' ' + p.rar)", "label": "dinos" },
+    { "screenshot": "hatched" },
+
+    { "//": "3. Buy up to the Wide Shovel from the panel" },
+    { "click": "#shovels button:has-text('Buy Spade')", "dispatch": true },
+    { "click": "#shovels button:has-text('Buy Pickaxe')", "dispatch": true },
+    { "click": "#shovels button:has-text('Buy Wide Shovel')", "dispatch": true },
+    { "assert": "DinoDig.tool(DinoDig.state).name === 'Wide Shovel'", "label": "Wide Shovel owned", "show": "DinoDig.tool(DinoDig.state).name" },
+
+    { "//": "4. Dig 25 s. Walk to the left wall first: Surface (U) puts the player on column 7, and a shaft under that spot drops them straight back in" },
+    { "key": "a", "hold": 2500 },
+    { "assert": "DinoDig.state.px === 0 && DinoDig.atSurface(DinoDig.state)", "label": "at the left wall, still at the surface", "show": "({ px: DinoDig.state.px, py: DinoDig.state.py })" },
+    { "//": "Mouse hold on the block under the player (column 0; the camera keeps the player on screen row 6, so row 7 is the block below)" },
+    { "mouse": "hold", "cell": [0, 7], "cellSize": 40, "target": "#cv", "ms": 15000, "refresh": 150, "label": "mouse-dig down 15 s" },
+    { "eval": "({ depth: DinoDig.state.depth, bag: DinoDig.state.items.length, cap: DinoDig.cap(DinoDig.state) })", "label": "after mouse dig" },
+    { "assert": "DinoDig.state.depth >= 5", "label": "mouse digging went down", "show": "DinoDig.state.depth" },
+    { "screenshot": "digging" },
+    { "key": "d", "hold": 1500 },
+    { "key": "a", "hold": 1500 },
+    { "key": "w" },
+    { "key": "s", "hold": 7000 },
+    { "eval": "({ depth: DinoDig.state.depth, bag: DinoDig.state.items.length, fossils: DinoDig.state.fossils })", "label": "after 25 s of digging" },
+    { "assert": "DinoDig.state.fossils > 0", "label": "found fossils" },
+
+    { "//": "5. Surface (U) and sell (E)" },
+    { "eval": "window.__coinsBeforeSell = DinoDig.state.coins", "label": "coins before selling" },
+    { "key": "u" },
+    { "assert": "DinoDig.atSurface(DinoDig.state)", "timeout": 2000, "label": "at the surface" },
+    { "key": "e" },
+    { "assert": "DinoDig.state.items.length === 0 && DinoDig.state.coins > window.__coinsBeforeSell", "label": "sold the bag", "show": "DinoDig.state.card" },
+    { "eval": "DinoDig.state.card", "label": "sale card" },
+    { "screenshot": "sold" },
+
+    { "//": "6. Rebirth from the panel" },
+    { "click": "#reb button:has-text('Rebirth for')", "dispatch": true },
+    { "assert": "DinoDig.state.rebirths === 1 && DinoDig.state.coins === 0 && DinoDig.state.shovel === 3 && DinoDig.state.pets.length === 3", "label": "rebirth reset coins, kept shovel and dinos", "show": "({ r: DinoDig.state.rebirths, c: DinoDig.state.coins, sh: DinoDig.state.shovel })" },
+    { "assert": "document.querySelector('#stats').textContent.includes('Rebirths 1')", "timeout": 1000, "label": "panel shows Rebirths 1" },
+
+    { "//": "7. Screenshots: desktop, phone portrait, phone landscape" },
+    { "wait": 500 },
+    { "screenshot": "rebirth-desktop" },
+    { "viewport": "mobile" },
+    { "screenshot": "mobile", "fullPage": true },
+    { "viewport": "landscape" },
+    { "screenshot": "landscape" },
+    { "viewport": "desktop" },
+
+    { "//": "8. No errors: proto-check fails the run on any page error, console error or failed request" },
+    { "assert": "Number.isFinite(DinoDig.state.coins) && Number.isFinite(DinoDig.state.t)", "label": "state still sane" }
+  ]
+}

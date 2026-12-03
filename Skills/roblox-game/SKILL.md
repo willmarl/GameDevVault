@@ -87,7 +87,9 @@ handoff note.
 2. **HTML prototype**: one file in `<workspace>\<Game>\prototype\`, with `window.<X>` state,
    dev keys and a built-in headless sim (`Design/Economy and Balance.md`,
    `Design/Design Process.md`). Tune it with the sim at fresh, mid and high meta. Emoji are
-   fine here only. **Gate A.**
+   fine here only. Before Gate A, run the headless browser check with a steps file that plays
+   the loop (`node <vault>\Tools\proto-check\proto-check.mjs <path>\index.html <steps>.json`,
+   see its README) and look at its screenshots. **Gate A.**
 3. **Roblox build**, in the order in `Start a New Game.md` and the genre page's build order.
    **Start from StudStart** (`StudStart.md`; run in `<workspace>\StudStart`):
    `lune run new <Name> --preset base|simulator`, then `lune run add <feature> --into ..\<Name>`

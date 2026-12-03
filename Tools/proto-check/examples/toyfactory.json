@@ -1,0 +1,30 @@
+{
+  "name": "ToyFactory prototype smoke check",
+  "ready": "window.ToyFactory && ToyFactory.ui && ToyFactory.ui.S && ToyFactory.ui.S.mode === 'home'",
+  "steps": [
+    { "eval": "({ coins: ToyFactory.ui.S.coins, tick: ToyFactory.ui.S.tick, guide: ToyFactory.sim.guide(ToyFactory.ui.S).text })", "label": "start" },
+    { "//": "Dev key C: +1,000 coins" },
+    { "eval": "window.__c0 = ToyFactory.ui.S.coins", "label": "coins before C" },
+    { "key": "c" },
+    { "assert": "ToyFactory.ui.S.coins >= window.__c0 + 1000", "label": "C gave 1,000 coins", "show": "ToyFactory.ui.S.coins" },
+    { "//": "Dev key G does the guide's next step: build the first line" },
+    { "key": "g", "repeat": 10, "gap": 150 },
+    { "eval": "Object.keys(ToyFactory.ui.S.ents).length", "label": "machines placed" },
+    { "assert": "Object.keys(ToyFactory.ui.S.ents).length > 0", "label": "the guide built something" },
+    { "//": "Speed x20 for 5 s, then back to x1" },
+    { "key": "3" },
+    { "wait": 5000 },
+    { "key": "1" },
+    { "eval": "({ coins: Math.round(ToyFactory.ui.S.coins), sold: Math.round(ToyFactory.ui.S.stats.coins), tick: ToyFactory.ui.S.tick })", "label": "after 5 s at x20" },
+    { "assert": "ToyFactory.ui.S.stats.coins > 0", "label": "the line sold toys", "show": "ToyFactory.ui.S.stats" },
+    { "//": "Dev key M: skip 1 minute" },
+    { "eval": "window.__t0 = ToyFactory.ui.S.tick", "label": "tick before M" },
+    { "key": "m" },
+    { "assert": "ToyFactory.ui.S.tick > window.__t0", "label": "M advanced the sim" },
+    { "screenshot": "desktop" },
+    { "viewport": "mobile" },
+    { "screenshot": "mobile" },
+    { "viewport": "landscape" },
+    { "screenshot": "landscape" }
+  ]
+}

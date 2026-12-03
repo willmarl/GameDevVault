@@ -1,0 +1,12 @@
+{
+  "name": "proto-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Headless browser check for one-file HTML game prototypes",
+  "type": "module",
+  "bin": { "proto-check": "proto-check.mjs" },
+  "scripts": { "check": "node proto-check.mjs" },
+  "dependencies": {
+    "playwright-core": "^1.58.0"
+  }
+}
