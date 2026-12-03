@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: planned 2026-12-02; HTML prototype done, Gate A next
+status: Gate A passed 2026-12-02; M1 (core dig loop in Roblox) in progress
 ---
 # DinoDig
 
@@ -38,9 +38,9 @@ Working titles (final at Gate D): Dino Dig Simulator, Dig to the Dinos, Fossil F
 ## 2. IDs and repos
 | What | Value |
 |---|---|
-| Repo | local `<workspace>\DinoDig` (from StudStart; no remote yet) |
-| Plan | the approved `/plan-roblox` plan, `docs/plan.md` |
-| Prototype | `prototype/index.html` (one file, a side-view cut through your dig site, quick and ugly) |
+| Repo | local `H:\catwork\DinoDig` (from StudStart, simulator preset; no remote yet) |
+| Plan | the approved `/plan-roblox` plan, `docs/plan.md`; handoff `docs/handoff.md`; M1 contract `docs/m1/base.md` |
+| Prototype | `prototype/index.html` + `prototype/sim.js` (one file, a side-view cut through your dig site, quick and ugly) |
 | Universe / place | not created yet (Gate C) |
 | Store | all ids 0 until launch |
 
@@ -135,6 +135,12 @@ New rows this game added to the checklist: **Collection book** and **Depth bar**
 - About 2,500 live shell parts is the phone target to measure (a guess, not a documented limit).
   Server Authority is skipped for M1.
 
+**Roblox build (M1)**
+- DinoDig's own systems are game-owned StudStart features in `src/features/` (`dino` = the shared rules and the save field `Dino`; `digsite`, `museum`, `gear` = the builders' features), so parallel builders merge cleanly and each gets its own save fragment, remotes and checks.
+- The prototype's rules are ported 1:1 to Luau, and a parity check (`node prototype/parity-export.js` writes a fixture; a Lune check recomputes it) proves the block hash, the contents of ~77,000 cells, the HP curve, fossil values, shovels, bags and rebirth costs equal the prototype's exactly. The 3D site maps the prototype's 14 lanes to the 14 z-columns, so the fossil supply the sim tuned is the same.
+- The 15 dinos are StudStart `pets` (rarity fixed by species, boost = the prototype's bonus x the nest tier) and the 3 nests are StudStart `crates` (odds 60/25/10/4.5/0.5, pity 100); a found egg is the `crate` reward kind (a free egg of that nest).
+- The world: 12 dig sites (84 x 84 openings, 6-stud blocks, 350 deep = 2,100 studs, so `Workspace.FallenPartsDestroyHeight` is -2600) in two rows; the ground is cut into rectangles around the openings; each client builds only its own pit and others' sites get a lid.
+
 ## 5. Numbers
 Planned prices (R$, all ids 0 until launch; prices end in 9 from R$ 19):
 
@@ -177,7 +183,7 @@ Pacing targets (the test bots' asserts):
 | AFK sifting vs active | 50-70% |
 
 ## 6. Results
-Gate A pending.
+Gate A, 2026-12-02: passed. The owner played the HTML prototype and said "Yes, start M1". They didn't answer the side questions (bag trip feel, favourite dino powers, the GitHub repo), so those carry to Gate B.
 
 **Prototype sim (2026-12-02)** (5 seeds, 7 h each, test bots only; `prototype/sim.js` in the game
 repo):

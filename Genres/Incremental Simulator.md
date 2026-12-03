@@ -216,6 +216,8 @@ number that only grows.
   one tier early, digging slowly into it with the old tool.
 - **Make the last tool open the next world** (it cracks the bottom layer) as a clear final goal.
 
+- **Port a tuned prototype's rules 1:1 and prove it with a parity check.** The prototype exports a fixture (block hash, cell contents, costs) and a check in the game's test runner recomputes it, so the game plays the balance the sim tuned. Map the 2D prototype's lanes to the 3D site's extra axis to keep the fossil/ore supply equal.
+
 > Example (DinoDig): backfill a lift stop whose rock is mostly dug with fresh rock; the last
 > shovel (Mega Scoop) cracks the 350 m bedrock and opens the Lost Valley.
 
