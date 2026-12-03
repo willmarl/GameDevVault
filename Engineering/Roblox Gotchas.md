@@ -38,6 +38,7 @@ fps, simulated mouse) are canonical in [[Studio MCP]] "Gotchas" and "Studio hygi
 | You see | Why | Do |
 |---|---|---|
 | Big UnreliableRemoteEvent messages vanish | about 900 bytes per message | chunk under the limit ([[Architecture]]) |
+| Under Server Authority a client keeps a weld the server refused | a joint (`Enabled`, `Part1`) written in `BindToSimulation` on the client isn't rolled back when the server's value never changed; attributes are | every step, set the joint from a replicated attribute (`Enabled = attr ~= nil`); server-only refusals write an attribute the client reads, or it re-predicts every resim |
 | No way to get a player's rank | OrderedDataStore has no "rank of key" call; pages hold 100 | read pages within the request budget and count ([[Leaderboards]]) |
 | Teleport error **773** "restricted place" | the destination place isn't published (or not in this universe) | publish every place first ([[Multiplayer and Places]]) |
 | Teleports "fail" in Studio | teleports, reserved servers and MemoryStore work only in a published game | test at the publish gate; return a reason in Studio |
