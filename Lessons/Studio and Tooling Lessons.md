@@ -28,6 +28,8 @@ there, not here):
   (SpiritDrift, 2026-12-02).
 - Open Cloud: the universe PATCH ignores the name; an icon PATCH with JSON gives 404
   (DigPower, 2026-11-23; recipes on [[Open Cloud Recipes]]).
+- Open Cloud 401 "Missing API Key": a tool had copied a helper's key at import, and the helper
+  had gone lazy (DinoDig, 2026-12-03).
 
 ## Testing in Studio
 

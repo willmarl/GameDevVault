@@ -64,6 +64,7 @@ fps, simulated mouse) are canonical in [[Studio MCP]] "Gotchas" and "Studio hygi
 |---|---|---|
 | A glTF upload comes in rotated and dark | axis and colour-space differences | pre-rotate x,z -> -x,-z and write sRGB colours ([[3D Models and Meshes]]) |
 | Universe PATCH ignores the name; an icon PATCH with JSON gives 404 | the name lives on the start place; icon updates need multipart | name via the start place; multipart with a dummy `unused` file part ([[Open Cloud Recipes]]) |
+| Open Cloud answers 401 "Missing API Key" from a tool that worked before | the tool copied a helper module's `KEY` at import; the helper started reading its key lazily, so the copy was `""` | call the helper's key loader (`load_key()`); never copy a module's secret at import (DinoDig, 2026-12-03) |
 | An uploaded image stays blank in an ImageLabel | you have a decal id, not its image id | resolve the image id ([[Open Cloud Recipes]]) |
 | Publishing made a second game | "Publish" from a fresh file can create a new universe | Publish As -> the existing game ([[Publishing]]) |
 
