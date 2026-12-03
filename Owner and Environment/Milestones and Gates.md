@@ -66,7 +66,29 @@ publish once per round. Before going public, answer "what's left?" from the
 3. [[AI Playtester]]: a fresh subagent plays it and reports.
 4. Fix what they found; repeat 2-3 until clean.
 5. **Drift check** (below).
-6. Write `docs/handoff.md`, commit, start the next milestone.
+6. **Look review** (from the core-loop milestone on): a fresh subagent reviews screenshots of the
+   whole map and every window against the rubric below, and the build chat fixes what it finds.
+7. Write `docs/handoff.md`, ending with the **unverified assumptions** list (below), commit,
+   start the next milestone.
+
+## Look review (before Gate B and before "done")
+The AI playtester finds bugs, not ugliness: in DinoDig five AI playtests found only bugs, and the
+owner's first playtest was nine look and layout notes that took four milestones (two stands with
+one model, z-fighting, an empty world, an AFK area off theme, a poor layout, primitive models,
+look-alike menu colours, no first-minute help, a cramped shop). Review captures (top-down map,
+the spawn view, each area, each window) against:
+- every stand, station and NPC has its own model; no two read the same;
+- no empty horizon or bare ground in any camera view from where players stand;
+- travel time from spawn to the farthest plot or area, and nothing far that is visited often;
+- no z-fighting or overlapping parts; props fit the theme (and copied code is reskinned to it);
+- the first minute tells a new player what to do, by doing ([[Onboarding and First Minute]]);
+- menus and nav buttons have distinct colours; windows have room ([[UI and HUD Rules]]).
+
+## The unverified list
+Every handoff and every "done" report ends with what no one has checked, in plain words: fun, a
+real phone, real purchases, the sound mix, the art in game, multiplayer. Rating answers that rest
+on an unchecked thing (sounds nobody heard: "scary: No") are listed too. DinoDig's
+`docs/experiment.md` is the template.
 
 ## Drift check
 A fresh-context reviewer subagent (it hasn't seen the build chat) compares the build against:

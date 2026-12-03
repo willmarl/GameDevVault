@@ -22,7 +22,23 @@ removes it. Update it after every game.
 | Phone and multiplayer tests | A real phone, two accounts | Device Simulator and multi-client Studio tests by the agent; the owner's phone run becomes a check | Partly |
 | Write access to a shared repo (StudKit) | GitHub permissions | The owner's account is a collaborator; accept the invite before the first push (a push before that gets 403) | Done (2026-12-03) |
 
+## The baseline (owner messages per game)
+| Game | Owner messages | Of which: setup / yes / taste / status questions | Notes |
+|---|---|---|---|
+| DinoDig (2026-12-02/03) | 26 | 5 / 7 / 4 / 6 | The lowest. One pitch, then M1-M5 built alone overnight (no gates); the owner's one playtest (9 look notes) drove 4 more milestones |
+| SpiritDrift (2026-12-02/03 launch) | 46 | about 18 "yes" (push, send, fix), about 10 taste or bug lists | Trailer retakes and per-push asks were the big costs; both now have rules |
+
+What made DinoDig cheap: a one-line pitch into the skill pipeline; the agent decided alone and
+logged it; self-testing every milestone (checks, bots, AI playtests, the Studio smoke runner);
+parallel builders on StudStart's preset; the Open Cloud key early; every human step batched into
+one list; dashboard work done by the agent in the browser; pricing and the name delegated.
+What still cost prompts: the setup (5 messages), status questions (6: now answered in every
+report), look and layout taste (now a look review), and per-step yeses (now standing policies).
+
 ## Code that makes the next game cheaper
+- `lune run preflight`: one check of the one-time setup (the Open Cloud key and its scopes, the
+  Studio MCP reachable, the repo remote, the browser signed in to Creator Hub, the group role),
+  so the owner's setup is one sitting with a list, not five messages.
 - The trailer director and assembler as a StudStart feature (today: port SpiritDrift's).
 - ~~The `Loc` module, the loc check and the CSV export in StudStart~~: done 2026-12-03, in the
   template's core (every game), with the catalog's features keyed ([[Localization]]).

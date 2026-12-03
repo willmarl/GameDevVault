@@ -43,5 +43,6 @@ Treat "button did nothing" as unverified until reproduced through the instance p
 
 ## What it's good and bad at
 Good: dead time, confusing steps, UI overlaps and unreadable text, stuck AI, errors, phone layout.
-Bad: whether it's *boring* or *fun*. That stays the owner's call at the core-loop gate: with the
+Bad: whether it looks right (a separate look review against a rubric catches that:
+[[Milestones and Gates#Look review (before Gate B and before "done")]]), and whether it's *boring* or *fun*. That stays the owner's call at the core-loop gate: with the
 playtester run first, the owner's play is about taste, not bug-hunting.

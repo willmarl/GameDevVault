@@ -76,6 +76,14 @@ The owner talks only in the chat that started the work.
   > unsure what it meant.
 - After a playtest round, answer the owner's notes one by one: what changed, and whether a
   republish or a trailer re-record is needed.
+- **End every milestone report with where the game stands:** the [[Launch Checklist]] items done
+  and left, and the owner's remaining steps. The owner asked "is the game done?" four times in
+  DinoDig.
+- **Look at the owner's other games first.** When a system exists in a sibling game (an AFK area,
+  a free-reward station, mini games), read how it was done there and reskin it to this game's
+  theme, without being told. The case studies' "Reusable code" tables and the games' folders in
+  the workspace are the index. In DinoDig the owner had to say "look at DigPower for how AFK
+  area should be done", and the copied mini games kept DigPower's theme.
 
 ## Files and folders
 - Keep references, art, sound and builds in the game's project folder, not in Downloads. When
