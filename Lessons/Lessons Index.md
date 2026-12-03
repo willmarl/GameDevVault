@@ -168,6 +168,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Launch and Marketing Lessons#Ages 16+ after a Minimal rating|Ages 16+ after a Minimal rating]]
 - [[Launch and Marketing Lessons#A description with no emoji|A description with no emoji]]
 - [[Launch and Marketing Lessons#Thumbnails older than the art|Thumbnails older than the art]]
+- [[Launch and Marketing Lessons#Free thumbnails that didn't show the game|Free thumbnails that didn't show the game]]
 
 **The trailer**
 - [[Launch and Marketing Lessons#The first shot lost its start|The first shot lost its start]]

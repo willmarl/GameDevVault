@@ -38,11 +38,11 @@ Working titles (final at Gate D): Dino Dig Simulator, Dig to the Dinos, Fossil F
 ## 2. IDs and repos
 | What | Value |
 |---|---|
-| Repo | local `H:\catwork\DinoDig` (from StudStart, simulator preset; no remote yet) |
+| Repo | local `H:\catwork\DinoDig` (from StudStart, simulator preset); private remote github.com/willmarl/DinoDig. The AI-autonomous phase ends at tag `ai-autonomous-end` (2026-12-03); `docs/experiment.md` is the record |
 | Plan | the approved `/plan-roblox` plan, `docs/plan.md`; handoff `docs/handoff.md`; M1 contract `docs/m1/base.md` |
 | Prototype | `prototype/index.html` + `prototype/sim.js` (one file, a side-view cut through your dig site, quick and ugly) |
 | Universe / place | 10780640990 / 114568473181056 (private, group 1036171636; published by the owner 2026-12-02) |
-| Store | all ids 0 until launch |
+| Store | 28 passes and products created off sale on 2026-12-03 (`docs/robux-ids.tsv`) |
 
 ## 3. What we built vs the checklist
 Against [[Genre Feature Checklist]] (plan state, 2026-12-02; nothing built yet).
@@ -279,6 +279,12 @@ apply the store page, the rating clicks, recording the trailer, and launch.
   places it.
 - Give each store item its own icon when it enters the config: the M3 store shipped with generic StudKit icons until
   the playtest flagged it.
+- Make the store art from real Studio captures, even on the free route. Text-only prompts gave art that doesn't
+  show the game ([[Launch and Marketing Lessons#Free thumbnails that didn't show the game]]).
+- The one-shot experiment (2026-12-02 to 03): the AI built, tested, set up and published the whole private game
+  from a one-line prompt, with Gate A, the one-time setup and one batched yes from the owner. It could not judge
+  fun, the sound mix or the art, and couldn't do real purchases or a real phone: those are where the human comes
+  back in (DinoDig `docs/experiment.md`).
 
 ## 9. Reusable code
 | Code (DinoDig repo) | What it does |

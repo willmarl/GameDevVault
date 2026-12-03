@@ -46,6 +46,18 @@ is Symptom / Cause / Rule / Example; the rule's full wording lives on the linked
 - **Rule:** re-make thumbnails after any art change they show ([[Store Page and Art]]).
 - **Example:** HarvestHex, 2026-11-28.
 
+### Free thumbnails that didn't show the game
+- **Symptom:** the store icon and thumbnails looked polished, but they showed a safari-hat hero, a
+  marble museum and crystal caves that aren't in the game.
+- **Cause:** to stay free, the art was made text-to-image only on the homelab GPU, with detailed
+  prompts from the shot list. The method's two references were dropped (the approved hero image as
+  the style reference, real Studio captures as subject references), and so was the front-page study.
+- **Rule:** a free route may change the tool, not the method. Capture the real game in your own
+  Studio copy first and give the image model those captures. If the free tool can't take reference
+  images, use the paid one with the owner's yes ([[Store Page and Art]]).
+- **Example:** DinoDig, 2026-12-03 (applied with the owner's yes, then flagged when the owner asked how
+  the thumbnails were made).
+
 ## The trailer
 
 ### The first shot lost its start
