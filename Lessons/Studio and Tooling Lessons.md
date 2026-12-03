@@ -24,6 +24,8 @@ there, not here):
 - A React hook missed an attribute set between render and listen (HarvestHex M3, 2026-11-26).
 - A server `Humanoid:MoveTo` doesn't move a client-owned character (HarvestHex M3, 2026-11-26).
 - `task.cancel` on the running thread errors "cannot cancel thread" (RetailHideout M1, 2026-12-02).
+- A code-posed avatar never moved: live avatars' joints were AnimationConstraints, not Motor6D
+  (SpiritDrift, 2026-12-02).
 - Open Cloud: the universe PATCH ignores the name; an icon PATCH with JSON gives 404
   (DigPower, 2026-11-23; recipes on [[Open Cloud Recipes]]).
 
