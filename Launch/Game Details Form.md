@@ -17,7 +17,10 @@ page, so get the owner's yes first. What to write in each field: [[Store Page an
 | Genre | one of the list below | **Locked after a save.** The docs say 3 months; one save showed "Changes restricted" for about a month. Treat it as a one-time choice. Dashboard only |
 | Subgenre | depends on the genre | Optional: None is fine when nothing fits |
 
-Icon, thumbnails and the video come from the start place (their own pages).
+Icon, thumbnails and the video come from the start place (their own pages). Devices and voice
+chat aren't on this page: set them over Open Cloud ([[Open Cloud Recipes]]: a new game starts with
+Console and voice chat on). The Name counter counts UTF-16 units (an emoji counts as 2), and the
+genre lock showed "Changes restricted until" a date 30 days later (DinoDig, 2026-12-03).
 
 ## Genres and subgenres (Roblox's list, checked 2026-11)
 Roblox charts each genre in its own top and trending sorts, and may re-label a wrong pick (the

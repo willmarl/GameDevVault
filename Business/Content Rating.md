@@ -52,7 +52,18 @@ Moderate.
   humour, digital purchases, miscellaneous). A Yes opens follow-ups.
 - **Step 3:** Roblox's own questions `R1`-`R10` (social hangout, free-form drawing, sensitive
   issues, content from other experiences, generative AI, media sharing, autoplay feeds).
-- **Step 4:** a preview of the ratings. **Only the Send button submits.**
+- **Step 4:** a preview of the ratings. **Only the Send button submits.** Between step 3 and the
+  preview, a "Questionnaire versions" table shows that Roblox sends two versions (Paid Random Items
+  Off / On), so a region that restricts paid random items rates the Off version.
+- **Where:** the game > Content rating (`create.roblox.com/dashboard/creations/experiences/<universeId>/content-rating`)
+  > Start questionnaire.
+- **For an agent filling it:** each section is an accordion. Answering its last question closes it and
+  opens the next one, and a page reader lists only the open section, so a step can look missing.
+  Check every answer with a script that lists each `[role=radiogroup]`'s question and its
+  `aria-checked` option before Continue.
+  > Example (DinoDig, 2026-12-03): the Mini Games' dodged hazards were the only Yes on violence.
+  > The result was Roblox **Minimal** ("Violence (Occasional/Mild)", "Paid Random Items (Policy API
+  > Followed)"), ESRB Everyone and PEGI 3. Brazil's ClassInd rated the paid-random version 18 and the other 14.
 - With every answer No, the result is Roblox **Minimal**, ESRB Everyone, PEGI 3.
 - After submitting, a new game still shows "Ages 16+" until it passes the under-16 gate
   ([[Launch Checklist]]). That isn't the rating.
