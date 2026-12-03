@@ -6,6 +6,9 @@ tags: [launch, localization]
 How a game reaches players in other languages: write the text in English, key the sentences
 automatic translation can't handle, and let Roblox translate the rest. The procedure (the code pass
 and the Creator Hub setup) is the `/roblox-localize` skill (`Skills/roblox-localize/SKILL.md`).
+Every StudStart game starts with the code layer (`Loc`, a Text table per feature, the loc check,
+the CSV export; StudStart's `template/docs/localization.md`), and the catalog's features come
+keyed, so the code pass is only the game's own sentences.
 Do it before Gate D ([[Launch Checklist]]).
 
 ## How Roblox translates
@@ -31,6 +34,11 @@ Do it before Gate D ([[Launch Checklist]]).
 - **Names stay English:** creatures, bosses, zones, items, players and other proper nouns are
   parameters, never part of the source.
 - **Literal keys only** (`Loc.t("garage.bought")`, never a built key), so the check can find them.
+- **Translate once, at the edge.** A remote carries data (a level, a name, an amount, a reward
+  list, a key and its args), never a finished sentence. The side that shows the text translates
+  it: the client with `Loc.t`, the server with `Loc.forPlayer` only for text it shows as is (a
+  toast). A sentence translated on one side and wrapped in a keyed sentence on the other is
+  translated twice, or leaves English inside a translated sentence (the SpiritDrift example below).
 - **Translator context:** an entry can carry an example (`{ s = ..., ex = ... }`) that says what each
   parameter is and where the text shows.
 - **Keep out of keys:** dev-only text, analytics names, saved data, ids, the trailer's captions.
@@ -38,13 +46,15 @@ Do it before Gate D ([[Launch Checklist]]).
 
 > Example (SpiritDrift): 295 keys, 2026-12-03. A server message about who
 > wrecked you first sent "Lv 6 Porchbolt" already translated, and the client then keyed its own
-> sentence around it. The fix: the server sends the parts (`{ lv = "6", name = "Porchbolt" }`) and
-> one keyed sentence uses them.
+> sentence around it: a double translation. The fix: the server sends the parts
+> (`{ lv = "6", name = "Porchbolt" }`) and one keyed sentence uses them. The rule is in the header
+> of StudStart's `Loc` module, so every game starts with it.
 
 ## Fitting longer languages
 German and Portuguese run about 30% longer than English; Russian more.
 - A label showing a sentence in a fixed box needs `TextScaled` with a max size, or wrapping, or room
-  to spare. Never size a box to the English text's width.
+  to spare, or StudKit's `fitText`; `Loc.fitSize` / `Loc.fitLines` pick a size that fits, or two
+  lines rather than text under the floor. Never size a box to the English text's width.
 - Check it in Studio with a long language or a pseudo-locale (Test > emulation / localization tools).
 
 ## At runtime

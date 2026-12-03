@@ -1,6 +1,6 @@
 ---
 name: roblox-localize
-description: Localize one of the owner's Roblox games - the code pass that turns UI sentences with numbers or names into keyed strings (Loc module, Text tables, the loc check, the CSV export, ported from SpiritDrift), then the Creator Hub setup in the built-in browser (upload the CSV past Roblox's ~50-entries-per-try timeout, turn on text capture and translated text, add every language Roblox auto-translates, turn on automatic translation of strings and of the name and description). Use when the owner asks to localize or translate a game, add languages, upload a localization CSV, or invokes /roblox-localize; also the localization step of the launch checklist.
+description: Localize one of the owner's Roblox games - the code pass that turns UI sentences with numbers or names into keyed strings (Loc module, Text tables, the loc check, the CSV export: in every StudStart game from 2026-12-03, copied from StudStart's template into older games), then the Creator Hub setup in the built-in browser (upload the CSV past Roblox's ~50-entries-per-try timeout, turn on text capture and translated text, add every language Roblox auto-translates, turn on automatic translation of strings and of the name and description). Use when the owner asks to localize or translate a game, add languages, upload a localization CSV, or invokes /roblox-localize; also the localization step of the launch checklist.
 argument-hint: [game folder] [code | hub]
 ---
 
@@ -18,25 +18,38 @@ The game is the one named, or the current project. Its universe id is in its cas
 request means only that part.
 
 ## A. The code pass (an agent job; split it across builders by feature)
-The reference implementation is SpiritDrift (`<workspace>/SpiritDrift`, its `docs/localization.md`).
-1. **Base (one agent, commit it before the fan-out):** copy from SpiritDrift and rename
-   `SpiritDrift` to the game in paths and messages:
-   - `src/shared/Core/Loc.luau`: `Loc.t(key, args)` (client language; English on the server and in
-     Lune), `Loc.forPlayer(player, key, args)` (server text a player sees), `Loc.source`,
-     `Loc.format`; never errors, falls back to the English source;
-   - `src/shared/Config/Text.luau` (prefix `core`) and an empty `src/features/<id>/shared/Text.luau`
-     per feature that will need keys;
-   - `tools/lib/LocTables.luau`, `tools/checks/loc.luau` (tables load, `{param}` well formed, every
-     used key exists, every entry used, format tests, the CSV current), `tools/loc/export.luau`
-     (writes `docs/loc/<Game>-source.csv`: `Key, Context, Example, Source`, with the key in Context
-     because the cloud table refuses a duplicate Source + Context);
-   - wire `LocTables = require("./LocTables")` into `tools/lib/Checks.luau`'s ctx, and copy the
-     game's own `docs/localization.md` from SpiritDrift's, cut to this game.
+The reference implementation is StudStart's template (`<workspace>/StudStart/template`, its
+`docs/localization.md`); the catalog's features come keyed. SpiritDrift was the first (2026-12-03).
+1. **Base.**
+   - **A StudStart game made from 2026-12-03 already has it** (`src/shared/Core/Loc.luau` exists):
+     skip to step 2. Its catalog features are keyed; only the game's own code (`src/game`, the
+     features it wrote or changed) needs the pass.
+   - **An older game** (one agent, commit it before the fan-out): copy from StudStart's template:
+     - `src/shared/Core/Loc.luau`: `Loc.t(key, args)` (client language; English on the server and
+       in Lune), `Loc.forPlayer(player, key, args)` (server text a player sees as is), `Loc.source`,
+       `Loc.format`, `Loc.fitSize` / `Loc.fitLines` (longer languages); never errors, falls back to
+       the English source; its header holds the rules, translate-once included;
+     - `src/shared/Config/Text.luau` (prefix `core`) and the keyed `src/shared/Core/RewardMath.luau`
+       lines (`text(r, player?)`, `lines(list, player?)`, `name(r)`) if the game's RewardMath is
+       StudStart's;
+     - `tools/lib/LocTables.luau`, `tools/checks/loc.luau` (tables load, `{param}` well formed,
+       every used key exists, every entry used, format and fit tests, the CSV current),
+       `tools/loc/export.luau` (writes `docs/loc/<Game>-source.csv`: `Key, Context, Example,
+       Source`, with the key in Context because the cloud table refuses a duplicate Source +
+       Context; the name comes from `project.base.json`);
+     - wire `LocTables = require("./LocTables")` into `tools/lib/Checks.luau`'s ctx, and, if the
+       game has StudStart's `tools/lib/Gen.luau`, the CSV into `Gen.render` (StudStart's Gen shows
+       how: then `generate` keeps it current); copy `docs/localization.md` (fill `{{gameName}}`
+       and `{{currency}}`);
+     - a catalog feature the game still has unchanged: copy StudStart's keyed files over it
+       (diff first: the game owns its copy).
 2. **Fan out** (one builder per group of features, in worktrees, all in one message;
    `Owner and Environment/Parallel Agents.md`): each finds every player-facing sentence with a
    changing part in its features (`rg` for `..` string joins and backtick strings that reach UI or
    toasts), moves it into the feature's Text table, and calls `Loc.t` / `Loc.forPlayer`. Brief
-   them with the page's rules. Server code that builds a player's text passes the player.
+   them with the page's rules, above all **translate once, at the edge**: a remote carries data (a
+   level, a name, an amount, a reward list), never a finished sentence the other side wraps in its
+   own keyed sentence. Server code that builds text a player sees as is passes the player.
 3. **Merge**, then `lune run tools/loc/export` (re-run it to settle CSV merge conflicts), then
    `lune run check`, then the Studio smoke test: English output must look exactly as before.
 4. Commit by file name. Push only with the owner's yes.

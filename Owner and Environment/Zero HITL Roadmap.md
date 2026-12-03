@@ -24,7 +24,7 @@ removes it. Update it after every game.
 
 ## Code that makes the next game cheaper
 - The trailer director and assembler as a StudStart feature (today: port SpiritDrift's).
-- The `Loc` module, the loc check and the CSV export as a StudStart feature (today: port
-  SpiritDrift's; [[Localization]]).
+- ~~The `Loc` module, the loc check and the CSV export in StudStart~~: done 2026-12-03, in the
+  template's core (every game), with the catalog's features keyed ([[Localization]]).
 - `lune run doctor` checks for conflict markers, control characters, private IPs and places
   missing shared bootstraps ([[Multiplayer and Places#Every place runs the shared code]]).
