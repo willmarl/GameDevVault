@@ -36,6 +36,19 @@ mechanic shown once, then get out of the way.
 - **Tooltips say what a thing does in game words** ("+10% Strength per friend in this server,
   up to 5"), not just "+10%".
 - Returning players: open the daily reward window on join ([[Retention and Live-ops]]).
+- **A guide step that can always happen must not block the steps after it.** If the next step
+  is "recruit" and the player keeps failing it, the economy steps (bank, buy the first upgrade)
+  never show. Let urgent steps cut in: bank when carried loot is worth losing, the first
+  upgrade once it is affordable.
+- **Give new players a window to finish the core action.** Rules that punish speed or mistakes
+  (a fast touch that finishes the target, aggro from off-camera) cost a new player the very
+  thing the guide is teaching. Switch them off until the first success or for the first minutes,
+  then turn them back on.
+- **Calm first screen:** show only what the first minute needs; reveal each side button when the
+  player first needs it, with a short glow; hold pop-ups and invites (shop offers, events, races)
+  until the first loop is done ([[UI and HUD Rules]]).
+- **A loss must say why and what to do next:** a wreck screen that names the attacker and the
+  lesson ("bank carried scrap at a gas station") on the first few losses.
 
 ## How to find onboarding holes
 - **A naive test bot** that follows only the on-screen guidance and the most visible button logs
@@ -43,6 +56,12 @@ mechanic shown once, then get out of the way.
   hole ([[Economy and Balance]]).
 - Read the live funnel in the first days: each guided step is a funnel step
   ([[Analytics and Data]]).
+
+> Example (SpiritDrift): a naive AI player on a fresh save recruited nothing in 15 min (its
+> knockdowns were finished by its own car driving on), was wrecked 4 times by spirits it never
+> saw, and the guide sat on "talk" so it never learned to bank or buy gear. Fixes: no ram finish
+> and 12 s knockdowns until the first recruit, rookie grace from wild spirits, bank and gear
+> steps that cut in, a HUD that reveals itself, pop-ups held until the first bank ([[SpiritDrift]]).
 
 > Example (DigPower): the guide ended at the first vehicle upgrade. Live data showed 54% reached
 > zone 3 but only 9% did the cheap first rebirth. The fix was a banner step ("Get 10 wins to

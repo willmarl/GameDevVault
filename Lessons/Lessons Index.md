@@ -119,6 +119,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Design and Balance Lessons#Panels missing their stroke|Panels missing their stroke]]
 - [[Design and Balance Lessons#Pop-ups that overlapped, then sat too far apart|Pop-ups that overlapped, then sat too far apart]]
 - [[Design and Balance Lessons#Nobody knew what the gems were|Nobody knew what the gems were]]
+- [[Design and Balance Lessons#A naive player recruited nothing in 15 minutes|A naive player recruited nothing in 15 minutes]]
 - [[Design and Balance Lessons#A button that seemed dead|A button that seemed dead]]
 - [[Design and Balance Lessons#Lost on a big map|Lost on a big map]]
 - [[Design and Balance Lessons#A naked hub and an unclear toggle|A naked hub and an unclear toggle]]

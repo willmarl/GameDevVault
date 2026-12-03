@@ -278,6 +278,17 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 - **Rule:** a currency or pickup uses a cartoony icon players already know ([[UI and HUD Rules]]).
 - **Example:** HarvestHex, 2026-11-29.
 
+### A naive player recruited nothing in 15 minutes
+- **Symptom:** a fresh-save AI player knocked 3 spirits down and lost each before Talk, was
+  wrecked 4 times by spirits it never saw, and the guide never taught banking or the first buy.
+- **Cause:** a rule built for veterans (driving into a downed target finishes it) fired on every
+  new player who kept driving; off-camera aggro hit them before they knew the controls; the guide
+  sat on a step the player kept failing, which blocked every step after it.
+- **Rule:** until the first success, switch off rules that punish speed or mistakes; let urgent
+  economy steps cut in front of a stuck step; run the naive playtest after every onboarding change
+  ([[Onboarding and First Minute]], [[AI Playtester]]).
+- **Example:** SpiritDrift, 2026-12-03.
+
 ### A button that seemed dead
 - **Symptom:** To Hub seemed to do nothing; a second press said "moving you".
 - **Cause:** the busy state cleared when the teleport started, not when it finished.
