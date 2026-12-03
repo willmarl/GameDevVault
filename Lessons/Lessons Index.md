@@ -97,6 +97,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Design and Balance Lessons#The nearest prop scored nothing|The nearest prop scored nothing]]
 - [[Design and Balance Lessons#A locked base could be robbed from inside|A locked base could be robbed from inside]]
 - [[Design and Balance Lessons#Two friends farmed the bounty|Two friends farmed the bounty]]
+- [[Design and Balance Lessons#The guaranteed first egg was off the path|The guaranteed first egg was off the path]]
 
 **World and look**
 - [[Design and Balance Lessons#The camera collapsed in a narrow room|The camera collapsed in a narrow room]]
@@ -125,6 +126,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Design and Balance Lessons#A locked thing that looked usable|A locked thing that looked usable]]
 - [[Design and Balance Lessons#Names players didn't get|Names players didn't get]]
 - [[Design and Balance Lessons#A timer over the tooltips|A timer over the tooltips]]
+- [[Design and Balance Lessons#Holding on nothing did nothing|Holding on nothing did nothing]]
 
 ## [[Monetization and Policy Lessons]]
 
@@ -137,6 +139,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Monetization and Policy Lessons#A fresh save that owned a pass|A fresh save that owned a pass]]
 - [[Monetization and Policy Lessons#A display with no way to buy|A display with no way to buy]]
 - [[Monetization and Policy Lessons#An offer clock that would burn early|An offer clock that would burn early]]
+- [[Monetization and Policy Lessons#A pop-up that only said Owned|A pop-up that only said Owned]]
 
 **Prices**
 - [[Monetization and Policy Lessons#A boost that skipped the game|A boost that skipped the game]]

@@ -57,6 +57,14 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 - **Rule:** a timed offer starts only once its own item is buyable ([[Monetization and Pricing]]).
 - **Example:** HarvestHex pricing pass, 2026-11-29.
 
+### A pop-up that only said Owned
+- **Symptom:** the Starter Pack pop-up opened with its buy button reading "Owned".
+- **Cause:** the client held the offer until a calm moment (no window, bag not full, above
+  ground), and the pack was bought while it waited; at open time it checked only the calm.
+- **Rule:** a deferred offer re-checks that it is still for sale and still due at the moment it
+  opens, not only when it was queued ([[Monetization and Pricing]]).
+- **Example:** DinoDig M2 Studio pass, 2026-12-02.
+
 ## Prices
 
 ### A boost that skipped the game

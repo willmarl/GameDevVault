@@ -227,9 +227,30 @@ first shovel at 3:00. It found no Lua errors. It did find six problems:
 - nothing said "hold the mouse";
 - the bottom of the world ended in a silent stop.
 
+**M2 (2026-12-02):** builders for dinos and nests, powers, the guide and rebirth, and UI cues, then two more for the
+playtest fixes, all in parallel worktrees. On master, 2,196 Lune checks pass and the Studio smoke passes 18/18
+features. 46 item icons (homelab art) were uploaded as group-owned Images with the owner's Open Cloud user key and
+all load in Studio ([[Open Cloud Recipes#With an owner-made API key (no Studio needed)]]).
+
+**The M2 AI playtest** found no script errors; all four powers fired, and rebirth and the egg moment worked. Its
+findings, all fixed the same day:
+- holding the mouse on a dug cell did nothing (it now digs where you face);
+- the guaranteed first egg was one column off the straight-down path (moved onto it);
+- the hatch card showed only "+50% Coins", not the dino's power (the power line is the hook);
+- the sell card's Buy only opened the Shop (it now buys in one tap);
+- the Starter Pack popped up right after the first shovel (now about 10 minutes in, above ground, never right
+  after a buy);
+- the phone bag meter touched the jump button; toasts covered window headers; the guide went quiet at the egg step
+  underground.
+Not solved: the Lost Valley billboard under the bedrock never rendered in screenshots (a toast covers that moment).
+
 ## 8. What we'd do differently
 - Give every funnel event an on-screen moment in the same build. In M1 the egg was found and logged, but nobody
   could see it.
+- Put the guaranteed first find on the default path from the first 3D build, and test it against the spawn point
+  ([[Design and Balance Lessons#The guaranteed first egg was off the path]]).
+- Show a pet's power everywhere its coin bonus shows, from the first hatch card: when the power is the hook, a card
+  with only "+50% Coins" hides it.
 
 ## 9. Reusable code
 | Code (DinoDig repo) | What it does |

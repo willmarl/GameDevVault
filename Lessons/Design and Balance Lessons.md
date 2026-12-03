@@ -154,6 +154,17 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   round, without the victim's multipliers ([[Stealth and Hide]]).
 - **Example (RetailHideout):** M2, 2026-12-02.
 
+### The guaranteed first egg was off the path
+- **Symptom:** the AI playtester dug straight down from where they landed and passed the
+  guaranteed first egg, so the first dino came late.
+- **Cause:** the egg kept the 2D prototype's spot, one column over from the start column. In
+  the side view it was in plain sight; in 3D it was one block off the way down.
+- **Rule:** a guaranteed onboarding reward sits on the path a new player takes without
+  thinking (straight down from the drop point, the first corridor), and a check ties its
+  position to the spawn point. When a 2D prototype's spot moves for 3D, keep the old one in
+  the sim for parity and log the change.
+- **Example:** DinoDig M2, 2026-12-02 (`DigConfig.FIRST_EGG` moved onto the drop column).
+
 ## World and look
 
 ### Rocks that seemed not to respawn
@@ -313,3 +324,13 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 - **Rule:** park persistent HUD widgets where tooltips don't open; test with a tooltip up
   ([[UI and HUD Rules]]).
 - **Example:** DigPower, 2026-11-22.
+
+### Holding on nothing did nothing
+- **Symptom:** holding the mouse on an already-dug cell did nothing and showed nothing; the
+  playtester thought digging had broken.
+- **Cause:** the hold dug only the block under the cursor, and a dug cell or a block out of
+  reach is no target.
+- **Rule:** a held action aimed at no valid target falls back to a sensible default (the block
+  you face) and the target highlight moves there, so the player sees what will happen
+  ([[Camera and Controls]]).
+- **Example:** DinoDig M2, 2026-12-02.
