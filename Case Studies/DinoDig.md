@@ -1,0 +1,177 @@
+---
+tags: [case-study, game]
+status: planned 2026-12-02; HTML prototype in progress (Gate A next)
+---
+# DinoDig
+
+## 1. Summary
+An [[Incremental Simulator]] of the dig-and-sell kind (see
+[[Incremental Simulator#Dig-and-sell simulators]]): dig down through the ages, sell your fossils
+to the museum, and hatch the dinosaur eggs you find. Your dinos dig with you, and every species
+has its own power. Planned 2026-12-02 from the owner's one-line pitch: "a simulator where you dig
+for fossils, sell them, buy bigger shovels, and hatch dinosaur pets".
+
+**The hook a kid retells:** "My Raptor sniffs out fossils, my Pterodactyl flies my finds to the
+museum, and my T-Rex roars the rock apart."
+
+**Deeper is older:** Ice Age topsoil, then Cretaceous, Jurassic, Triassic, Permian, deep granite
+and the magma crust (7 eras, 350 m). At the bottom a glowing crack leads to the Lost Valley,
+where dinosaurs are still alive. It ships as World 2, the first big update.
+
+**What shaped the plan:**
+- [[SailHome]] was parked because it had no hook of its own, so this game starts from a
+  one-sentence twist.
+- A tier ladder of pure multipliers was rejected there, so each shovel tier changes how you dig.
+- The fantasy is the verb: you choose where to dig and tunnel toward a fossil you can see.
+
+Mechanics are referenced from popular dig and mining sims only. No names, art or content are
+copied from any game.
+
+Working titles (final at Gate D): Dino Dig Simulator, Dig to the Dinos, Fossil Frenzy.
+
+### Owner decisions (2026-12-02)
+| Question | Answer |
+|---|---|
+| Dino hook | **H1:** dinos dig with you, and each species has one power |
+| Dig site | **S1:** your own dig site beside the others; rebirth refills it |
+
+## 2. IDs and repos
+| What | Value |
+|---|---|
+| Repo | local `<workspace>\DinoDig` (from StudStart; no remote yet) |
+| Plan | the approved `/plan-roblox` plan, `docs/plan.md` |
+| Prototype | `prototype/index.html` (one file, a side-view cut through your dig site, quick and ugly) |
+| Universe / place | not created yet (Gate C) |
+| Store | all ids 0 until launch |
+
+## 3. What we built vs the checklist
+Against [[Genre Feature Checklist]] (plan state, 2026-12-02; nothing built yet).
+
+**MVP rows:**
+- Social: like and group reward, friend boost (+10% coins per friend, max 5), favourite prompt,
+  gifting, leaderboards (Top Spenders, Best Depth, Fossils Found), feedback mailbox (a museum
+  suggestion box).
+- Feel: +N pop-ups, confetti, pitch ramping, purchase effect and thank-you line, hit feedback
+  (as dig feedback: crack stages, chips, a thud).
+- Progression: rebirth, sub upgrades (shovels, bags, dinos), checkpoints (as the lift), plot
+  ownership (as your own dig site), owner dev skip (jump to any depth), story collectibles (as the
+  Fossil Book), pity.
+- HUD: depth bar (the vertical journey bar), sell result card, TP buttons (Surface / Back down).
+- Monetization: stat ladder passes (x2 to x64 Coins), top-up, starter pack (free from StudStart).
+- Retention: free spin, free x2 after 10 min, daily (day 7 is a Golden Raptor), playtime gifts,
+  quests, AFK area (Sifting Pans) with minigames.
+
+**Post-launch:** achievements, earns offline (the Pterodactyl carries while away, capped), co-op
+build permission ("let friends dig in my site"), limited stock and limited OP item, cosmetics
+(shovel skins, trails), events (the Lost Valley update first).
+
+**N/A:** parties, tech tree, account level, roster, evolutions, unlock goals, run modes, minimap,
+death screen, clock, zone score, build mode, steal, physics props, pay to speed up time (hatching
+is instant on purpose), sell shop (we sell fossils, not owned items).
+
+New rows this game added to the checklist: **Collection book** and **Depth bar**.
+
+## 4. Decisions and why
+**The dig verb**
+- Digging is hands-on: hold on a block, and an exposed fossil glints in its rarity colour. The
+  player picks which way to tunnel, which makes the verb a choice and not a tap.
+- Each shovel tier changes the dig shape (1 block, 2 wide, a 3-deep column, 3x3, 4x4), not only
+  the speed, so a new tool plays differently ([[Progression Systems]]).
+- Depth is the frontier and **Best Depth** is the number that only grows. It sits on the HUD and
+  the board, so a rebirth never feels like lost progress.
+
+**The trip**
+- The bag fills, and the trip to sell must be cheap: a free, instant lift (Surface) and "Back
+  down" to your dig spot, with at most 6 s of overhead. Sell Anywhere is sold, as in the genre's
+  top games.
+- The sell moment gets a result card: coins counting up, "NEW!" for each fossil added to the Fossil
+  Book, and the next buy in one tap.
+
+**Dinos**
+- Dinos dig with you, and each species has one plain power (Sniff, Carry, Smash, Ram, Pack,
+  Honk, Roar). A power that changes how you dig beats a flat multiplier, and one plain effect per
+  species suits a young audience.
+- 15 dinos in the MVP, 5 per egg tier. Three slots, plus 2 with a pass. Equip Best.
+- Eggs are found while digging (a rare egg block per era, a guaranteed one in the first 10 m) or
+  bought with coins at the nests. Nothing random is sold for Robux, and the odds are shown.
+- Hatching is instant: we do not make players wait on purpose.
+
+**Your own dig site**
+- Each player claims a free 14 x 14 site in a row near the hub, 350 blocks deep. Other players
+  cannot dig it, so veterans cannot strip the shallow layers and nobody takes your finds.
+- Rebirth refills the site with fresh fossils. It resets coins, shovel, bag and site, and keeps
+  dinos, eggs, the Fossil Book and Best Depth.
+- Blocks are 6 studs, so one block is one tunnel's height and the camera works. Only blocks that
+  touch air exist as Parts. A block's contents come from a pure hash of (seed, x, y, z), so the
+  client shows glints and the server rolls the same answer.
+- A rejoin gives a fresh site plus a small camp at your deepest depth this rebirth, not a
+  block-by-block pit save.
+
+**Other**
+- One currency (Coins), so kids track one number.
+- One place, server size 12. UI from StudKit only. The camera is free 3D, with Invisicam in the
+  pit so blocks between the camera and the player fade.
+- Prices are set with reasons and confirmed at Gate D.
+- The prototype is a side-view cross-section, the cheapest honest feel for digging; it is not
+  binding on the Roblox build.
+
+## 5. Numbers
+Planned prices (R$, all ids 0 until launch; prices end in 9 from R$ 19):
+
+| Item | R$ |
+|---|---|
+| x2 / x4 / x8 / x16 / x32 / x64 Coins (each needs the last) | 4 / 9 / 17 / 39 / 79 / 149 |
+| Sell Anywhere | 149 |
+| Mega Bag (x2 bag size) | 79 |
+| Lucky Digger (x2 egg and rare-find chance) | 199 |
+| +2 Dino Slots / +50 Dino Storage | 99 / 49 |
+| Golden Drill (exclusive tool, the anchor) | 749 |
+| 15-min boosts: x2 Coins, x2 Luck, x2 Dig Speed | 29 each |
+| T-Rex Stampede (10 s: break everything near you) | 19 |
+| Coin packs | 29 / 129 / 449 |
+| Spins | 19 / 49 / 79 / 149 |
+| Skip Rebirth | 49 |
+| Starter pack | 99 |
+
+Ladders: 8 shovel tiers, 7 bag tiers (capacity 10, 25, 60, 150, 400, 1,000, 2,500), 3 egg tiers
+(Sand, Jungle, Lava). Rebirth gives +0.5x coins each time.
+
+Pacing targets (the test bots' asserts):
+
+| Target | Window |
+|---|---|
+| First fossil | <= 5 s |
+| A reward every | ~2 s early |
+| First sell | <= 45 s |
+| First shovel | 30 s - 2 min |
+| First egg found / first dino | <= 90 s / <= 2 min |
+| First rebirth (cheap) | 2 - 5 min |
+| First kept power spike | 4 - 9 min |
+| Jurassic (era 3) | 10 - 20 min |
+| Second rebirth | 25 - 45 min |
+| A new era | every 1-2 sessions of 30 min |
+| The bottom (350 m) | 4 - 6 h active |
+| Dig stint per bag | 20-60 s fresh, 60-120 s mid |
+| Sell trip overhead (up + back) | <= 6 s |
+| Coins per minute | rise with every era |
+| AFK sifting vs active | 50-70% |
+
+## 6. Results
+None yet: Gate A pending.
+
+## 7. Risks
+| Risk | Early test |
+|---|---|
+| Is the dig verb fun? | Gate A plays the feel first (glints, choosing tunnels, dinos digging) |
+| 12 sites of block Parts lag phones | An M1 spike with a part-budget check per site; fallback: only your own site's deep blocks are drawn, others see a fenced shaft; phone test at Gate C |
+| Bag trips feel like chores | Free instant lift (<= 6 s overhead asserted), the Pterodactyl's Carry, the Sell Anywhere pass |
+| Camera in tunnels | 6-stud blocks, a 14-block-wide site, Invisicam |
+| Dino powers break balance | Every power is config, and the bots simulate them |
+| Too close to another digging game or a dino dig game | A different loop (sell and collect), dinos with powers; the drift check reviews names |
+| Nobody finds the rebirth | A guide step plus a pulse until the first rebirth; the naive bot |
+
+## 8. What we'd do differently
+Nothing yet.
+
+## 9. Reusable code
+None yet.

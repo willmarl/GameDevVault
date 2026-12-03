@@ -59,6 +59,7 @@ Genres: **Sim** = [[Incremental Simulator]], **Rogue** = [[Roguelite Survivors]]
 | **Owner dev skip** | Owner-only hidden menu: jump to the end game with max gear, god mode | o | M | o | o | M | o | M | M | When a run passes ~10 min or has a boss. [[Testing]] |
 | **Physics props you grab** | Players move unanchored props with a tool; weight sets how fast a prop follows and how hard it hits; the server checks speed and range; a prop budget for phones | - | - | - | o | o | o | - | o | M for objective shooters ([[Shooter and Combat#Objective shooters (aim isn't the skill)]], [[HaulBrawl]]); network ownership vs Server Authority is unproven by us. [[Security and Exploits]], [[Performance and Mobile]] |
 | **Story collectibles** | A collect-all set that tells the game's story in pieces (e.g. messages in bottles), with an album showing found and missing | o | P | P | P | P | - | o | o | Rare free finds, never Robux-only; M when the story is the pitch. [[Progression Systems]] |
+| **Collection book** | A book of every find per area, found vs missing, with a one-time set reward | o | o | - | o | o | - | o | o | M for dig-and-sell sims. [[Incremental Simulator#Dig-and-sell simulators]] |
 
 ## HUD
 | Feature | How | Sim | Rogue | Obby | Tyc | TD | Shoot | ARPG | Stealth | Notes |
@@ -70,6 +71,7 @@ Genres: **Sim** = [[Incremental Simulator]], **Rogue** = [[Roguelite Survivors]]
 | **Phase clock** | One server-wide day/night or round clock from server time, a shared countdown on the HUD | - | - | o | o | - | o | o | M | Never sell the clock. [[Stealth and Hide]] |
 | **Zone score at the whistle** | The score is what sits in a zone when the clock ends, shown live per team; for objective modes | - | - | - | o | o | o | - | - | M for objective shooters, so a miss still scores. [[Shooter and Combat#Objective shooters (aim isn't the skill)]], [[HaulBrawl]] |
 | **Journey progress bar** | Distance and run games: a strip at the top while a run is on, showing you, your best, the next landmark and the goal | o | - | o | - | - | - | - | - | M for distance runs (sail, fly, launch); Sim is o because plain zone games have no run. [[Incremental Simulator#Distance runs]] |
+| **Depth bar** | A vertical bar on the HUD showing you, your best depth, the next layer and the bottom | o | - | - | - | - | - | - | - | M for dig-and-sell sims; the vertical variant of the journey progress bar. [[Incremental Simulator#Dig-and-sell simulators]] |
 
 ## Monetization
 | Feature | How | Sim | Rogue | Obby | Tyc | TD | Shoot | ARPG | Stealth | Notes |

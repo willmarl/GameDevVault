@@ -182,6 +182,35 @@ this page.
 > Speed Required, boats whose tricks open shortcut lanes, and free respawns. The first design (a
 > wave-smashing run with one steering axis) failed at Gate A. See [[SailHome]].
 
+## Dig-and-sell simulators
+*Researched from teardowns of popular dig and mining sims (2026-12-02), not yet shipped.*
+Dig blocks, fill a bag, sell, buy a better tool. Depth is the frontier, and the best depth is the
+number that only grows.
+- **The loop:** the player digs blocks whose HP rises with depth. A bag fills, a trip up sells
+  the load, and the coins buy the next tool or bag. Show the best depth on the HUD and the board.
+- **Tool tiers change the dig shape,** not just the speed: 1 block, wider, a column, 3x3. Each
+  tier plays differently ([[Progression Systems]]).
+- **Cost steps of about 2-3x per tier,** as in the genre's top games.
+- **The trip back must be cheap.** A free surface lift and a "back down" button, with at most
+  6 s of overhead (assert it in the bot). **Sell Anywhere** is the genre's standard pass.
+- **Eggs come from two places:** found while digging (a rare egg block, one guaranteed early)
+  and bought with coins at nests. Never sell eggs for Robux.
+- **Pets that change how you dig** (a power per species: show hidden finds, carry a load to the
+  shop, break a wider area) beat pure multipliers. One plain power each.
+- **A collection book of finds** (see [[Genre Feature Checklist]]): found and missing per area,
+  and a one-time reward for a full set.
+- **The sell moment gets a result card,** like the run card in
+  [[Incremental Simulator#Distance runs]]: coins counting up, "NEW!" on first finds, and the
+  next buy in one tap.
+- **Give each player their own dig site** in a shared world, so veterans cannot strip the
+  shallow layers and nobody takes your finds. Rebirth refills it.
+- **Only blocks touching air exist as parts** (the exposed shell). Hold the rest as data (a seed
+  and the set of dug cells) and roll block contents from a hash of the seed and position, so the
+  client and server agree. Check the part count per site on phones ([[Performance and Mobile]]).
+
+> Example (DinoDig): fossils are the finds, a museum counter is the shop, and dinos with powers
+> (Sniff, Carry, Smash) dig beside you. See [[DinoDig]].
+
 ## Hub and track layout
 General hub rules are in [[World and Level Layout]]. For this genre:
 - **Compact hub:** every station 2-5 s of travel from spawn (measure it with a script).
