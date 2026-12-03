@@ -60,6 +60,16 @@ vehicle, a marble) passing over the track is what collects the money.
   character keeps walking; the ghost sits on the open end. Actions in a bottom-centre bar
   (Rotate R, Place C, Pick up, Exit), the owned pieces as a card list on the right, a "Go to
   end" button for long runs, and a floating bank/rate tag over every placed piece.
+- **Start on the ground; height is earned.** The run starts at floor level; pieces that drop (or
+  whose toy falls, like a bowling ball onto a lever) need a minimum height, and lift pieces
+  (elevator, screw lift, slingshot) gain it. The shop always stocks a lift so nobody is stuck.
+- **Shops are stalls in the world, not side buttons:** an NPC stall with a prompt opens the piece
+  shop; the left "Shop" button is Robux only. Top-centre teleport buttons (your plot, the shop,
+  the crates) keep the walk short.
+- **Floor pads in front of each plot** sell the plot upgrades: Expand Plot (a ladder of cheap
+  repeat buys, +1 size each, ~10 steps), +5% cash forever (a ladder), 2x speed and x2 cash passes.
+- **The rebirth window** lists what you unlock (bigger plot, more pieces, new pieces with their
+  pictures), the cash goal as a bar, and the required placed pieces as tiles with have/need.
 - **The runner follows a scripted path, not physics:** physics loops and jumps fail at random
   and lag on phones. The server schedules laps from path lengths; clients draw the runner along
   the same path. Contraption pieces animate by timing.
