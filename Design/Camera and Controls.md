@@ -53,6 +53,15 @@ a touch thumbstick and a gamepad.
   "walk to" action cancels the moment the player steers.
 - **Mouse-locked games:** a `Modal` button inside a ScrollingFrame frees the first-person cursor
   even while hidden. Bisect cursor-lock bugs in real play ([[Roblox Gotchas]]).
+- **First-person shooters need a cursor key.** Players expect C or V (Roblox FPS habit) to
+  toggle a free cursor for menus and HUD buttons: a press frees it, the next locks it, a key
+  typed into chat or a text box never toggles, and a respawn locks it again. Free it the way the
+  rule above allows (one tiny invisible `Modal` button shown only while free, in its own
+  ScreenGui). While it is free, mouse buttons go to the UI, never to the gun. Hold-to-free keys
+  (Left Alt) stay holds: as a toggle, Alt+Tab flips them and the player returns to a cursor that
+  no longer turns the view.
+  > Example (HaulBrawl): the owner asked for C / V like other Roblox FPS games (2026-12-03);
+  > Left Alt stayed a hold after the Alt+Tab bug ([[HaulBrawl]]).
 - **Gamepad:** default movement works for free with the built-in character controller; every
   window action needs a button, not only a click.
 
