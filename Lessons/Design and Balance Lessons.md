@@ -334,3 +334,29 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   you face) and the target highlight moves there, so the player sees what will happen
   ([[Camera and Controls]]).
 - **Example:** DinoDig M2, 2026-12-02.
+
+### Labels sized from afar were giant up close
+- **Symptom:** at a nest its title was bigger than the screen and ran under the HUD; a site's name
+  filled 80% of the width at its edge; one area's label sat on its neighbours' labels; in a pit's
+  bottom room the player landed inside the sign.
+- **Cause:** the labels were placed and checked from the spawn and the pads at a distance, never
+  from where you stand next to them, and a sign stood in the column players drop into.
+- **Rule:** project every world label from its close-up spots too (on each pad and walking up to
+  it): no overlaps, at most half the screen wide and a quarter high, wholly on screen and under the
+  top HUD from its own spot. Keep signs out of the columns players fall, lift or teleport into
+  ([[World and Level Layout]]; extends [[#World labels on top of each other]]).
+- **Example:** DinoDig M3, 2026-12-02 (a close-up check from 368 views).
+
+### A timer row showed only as many as fit
+- **Symptom:** with four boosts running, the HUD's timer row showed two; the others were invisible.
+- **Rule:** a row of running timers shows every one: shrink each to icon and clock, wrap to a
+  second line where the HUD has room, and test with all of them running at phone size
+  ([[UI and HUD Rules]]).
+- **Example:** DinoDig M3, 2026-12-02.
+
+### A reset wiped a big balance without a word
+- **Symptom:** a playtester rebirthed with 65,000 Coins against a 500 cost and lost them all.
+- **Rule:** when a reset will wipe spare currency, its window names the best buy that survives
+  the reset (gear that's kept, pets) and points the way there, with the reset still one tap away
+  ([[Incremental Simulator]]).
+- **Example:** DinoDig M3, 2026-12-02.

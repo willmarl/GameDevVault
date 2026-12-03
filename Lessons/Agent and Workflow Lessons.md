@@ -177,3 +177,10 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 - **Rule:** roll back to the last good build in a worktree and bisect; reproduce on a fresh save
   before theorising ([[Testing]]).
 - **Example:** DigPower, 2026-11-23.
+
+### A brief stated a game rule from memory
+- **Symptom:** the orchestrator's brief said a rebirth resets the shovel and bag; the game keeps
+  them. The builder checked the code, built to it and flagged the error.
+- **Rule:** take the game rules a brief states from the config or code (name the function), not
+  from memory; builders treat a brief's game facts as claims to check ([[Parallel Agents]]).
+- **Example:** DinoDig M3, 2026-12-02.

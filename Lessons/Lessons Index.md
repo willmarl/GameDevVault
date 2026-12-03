@@ -49,6 +49,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Agent and Workflow Lessons#Answering from memory|Answering from memory]]
 - [[Agent and Workflow Lessons#Asking for paths already approved|Asking for paths already approved]]
 - [[Agent and Workflow Lessons#A regression theorised instead of bisected|A regression theorised instead of bisected]]
+- [[Agent and Workflow Lessons#A brief stated a game rule from memory|A brief stated a game rule from memory]]
 
 ## [[Studio and Tooling Lessons]]
 
@@ -127,6 +128,9 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Design and Balance Lessons#Names players didn't get|Names players didn't get]]
 - [[Design and Balance Lessons#A timer over the tooltips|A timer over the tooltips]]
 - [[Design and Balance Lessons#Holding on nothing did nothing|Holding on nothing did nothing]]
+- [[Design and Balance Lessons#Labels sized from afar were giant up close|Labels sized from afar were giant up close]]
+- [[Design and Balance Lessons#A timer row showed only as many as fit|A timer row showed only as many as fit]]
+- [[Design and Balance Lessons#A reset wiped a big balance without a word|A reset wiped a big balance without a word]]
 
 ## [[Monetization and Policy Lessons]]
 

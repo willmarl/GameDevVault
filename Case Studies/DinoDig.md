@@ -244,6 +244,21 @@ findings, all fixed the same day:
   underground.
 Not solved: the Lost Valley billboard under the bedrock never rendered in screenshots (a toast covers that moment).
 
+**M3 (2026-12-02):** builders for the compass hub layout, the store pulled forward from M4 (the x2..x64 pass ladder,
+Sell Anywhere, Mega Bag, Lucky Digger, the Golden Drill, three 15-minute boosts, the T-Rex Stampede, coin packs scaled
+to progress) and a polish pass (Dev panel, the Lost Valley sign as a WorldSign, rack labels), then four more for the
+playtest fixes, all in parallel worktrees. On master, 2,916 Lune checks pass and the Studio smoke passes 19/19
+features. 20 store icons were made on the homelab (about 21 GPU minutes) and uploaded with the owner's key.
+
+**The M3 AI playtest** found no script errors. Its findings, all fixed the same day and seen in Studio:
+- only 2 of 4 running boost timers showed;
+- close-up world labels were giant or overlapping (a nest title bigger than the screen, a sign in the pit's drop
+  column) ([[Design and Balance Lessons#Labels sized from afar were giant up close]]);
+- Shop passes didn't say what they do, tags clipped names, and a tap on a locked ladder rung did nothing;
+- "+60000 Coins" was unformatted, and toasts covered the Surface button while the Shop was open;
+- a rebirth wiped 65K Coins with no hint to spend first, and the guide pointed at a rebirth the player couldn't afford.
+The sell card closing after about 6 s wasn't reproduced; the card now records why it closed for the next playtest.
+
 ## 8. What we'd do differently
 - Give every funnel event an on-screen moment in the same build. In M1 the egg was found and logged, but nobody
   could see it.
@@ -251,6 +266,10 @@ Not solved: the Lost Valley billboard under the bedrock never rendered in screen
   ([[Design and Balance Lessons#The guaranteed first egg was off the path]]).
 - Show a pet's power everywhere its coin bonus shows, from the first hatch card: when the power is the hook, a card
   with only "+50% Coins" hides it.
+- Check every world label from where the player stands next to it, not only from the spawn, in the same build that
+  places it.
+- Give each store item its own icon when it enters the config: the M3 store shipped with generic StudKit icons until
+  the playtest flagged it.
 
 ## 9. Reusable code
 | Code (DinoDig repo) | What it does |
