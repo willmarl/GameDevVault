@@ -33,8 +33,12 @@ Not for EngineerLab: that lab ignores this vault's rules (see the `engineer-lab`
 | StudKit stays its own repo and game-agnostic; update its STYLE/MENUS docs when the owner teaches a UI rule | [[Working with the Owner#Keeping the vault and StudKit current]] |
 
 ## Money and spending
-- **Prices: decide them yourself, with reasons.** Use mobile-game microtransaction psychology;
-  the owner does not want to set prices ([[Monetization and Pricing]]).
+- **Prices: decide them yourself, with reasons, and never ask.** Use mobile-game
+  microtransaction psychology; the owner does not set, pick or confirm prices, at any gate
+  (2026-12-02: "idk anything about pricing i'll leave it up to you, can do all the mobile game
+  microtransaction psychology strats"; 2026-12-03: "each game im making AI ask me to set pricing but i dont know anything about pricing"). Show the table as information;
+  the only money questions are the yes to go live and the exact amount of any spend
+  ([[Monetization and Pricing]]).
 - **Anything that spends the owner's money gets the exact amount confirmed first:** ads, Robux,
   and paid generation credits (a paid image or 3D service like [[ForgeGUI]]). The owner answers
   with the number ("i confirm $25").

@@ -38,7 +38,7 @@ built on, and costs more each milestone it survives. Four things catch it withou
 | A: Prototype | After the HTML prototype and its headless sim | Plays 2-3 runs: is the loop fun? Feel notes |
 | B: Core loop | The core loop is complete in Roblox and the AI playtest is clean | Plays ~15 min: taste only, the bugs are already found |
 | C: Publish | When something only works published (teleports to reserved servers, phone checks, real purchases on the alt) | Publishes; grants MCP permissions; plays on the phone |
-| D: Launch | Before naming, the game page, money or ads | Picks the name (or leaves it to the agent), confirms prices and any spend, makes the game public |
+| D: Launch | Before naming, the game page, money or ads | Picks the name (or leaves it to the agent), says yes to going live (store on sale, game public), confirms the exact amount of any spend. Never asked about prices: the agent sets them ([[Monetization and Pricing]]) |
 
 Between gates the agent doesn't ask "should I continue?". It decides with the vault's rules and
 writes the decision in the handoff note. Questions that can wait are collected for the next gate,

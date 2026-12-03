@@ -17,7 +17,13 @@ What to sell in each genre: [[Monetization by Genre]]. What Roblox forbids: [[Po
 
 ## Who sets prices
 - Rule: **the agent sets every price, with a reason per item**, using mobile-game
-  microtransaction psychology. The owner confirms the table at Gate D ([[Launch Checklist]]).
+  microtransaction psychology. **Never ask the owner to set, pick or confirm a price**, not at
+  planning, not at Gate D, not for a change (the owner, 2026-12-03: "each game im making AI ask me to set pricing but i dont know anything about pricing"). The agent's
+  table is final when written; at Gate D it is shown for information only. The owner's one money
+  question is the yes to go live (everything on sale, the game public), plus any real spend.
+- Price changes after launch follow the same rule: the agent decides from the data
+  ([[Post-launch Playbook]]), PATCHes Roblox and the config together, and logs the reason in the
+  game's price ledger.
 - Pricing psychology is a solved problem: apply the rules below; don't copy another game's
   numbers from screenshots.
 

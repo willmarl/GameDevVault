@@ -46,7 +46,7 @@ The owner talks only in the chat that started the work.
 | Making the game public; anything that can't be undone | Create private GitHub repos with the authed `gh` |
 | Uploads and public store changes (one yes per batch, at a gate: "Granted, upload") | Work anywhere under `Documents\roblox` (pre-approved, every sub-folder) |
 | Going against an [[Owner Preferences]] default | Use Studio MCP on your own Studio copy ([[Studio MCP]]) |
-| Fixing another game's repo when told it's read-only | Decide prices, names of internal things, and config numbers |
+| Fixing another game's repo when told it's read-only | Decide prices (never ask), names of internal things, and config numbers |
 
 - When the owner says another game's repo is **read-only**, only read it.
 - Answer "does this have to be done now?" with what can wait and until when (for example the

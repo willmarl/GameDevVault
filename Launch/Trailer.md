@@ -71,6 +71,29 @@ starter weapon, then the full build mowing a crowd ([[Roguelite Survivors]]).
   `workspace:SetAttribute("TrailerPlay", id)` from a `task.spawn` (a long MCP call drops), then
   `--trim` and contact sheets per shot.
 
+## Who records, and keeping takes good
+- Rule: **the agent records the shots** with the capture recipe above, and reviews them on
+  contact sheets. The owner records only when the agent's capture can't (and says why). In
+  SpiritDrift the owner recorded 18 shots plus three rounds of retakes: the biggest owner time
+  sink of the launch.
+- If the owner records on another PC: **commit and push first**, name the commit, and give the
+  steps: pull, rebuild the place file, close every Studio, open the fresh file. A stale build
+  shows on the contact sheet as the old behaviour (SpiritDrift, 2026-12-03: an S10 retake ran
+  the pre-fix shot because the fix was committed but not pushed).
+- **Pin the world.** A procedural world moves ramps and props between takes. Give the director a
+  seed it can pin (SpiritDrift: `workspace:SetAttribute("SD_WorldSeed", 12345)` in the Edit
+  datamodel before Play), or bake it into the recording build so no one types it.
+- **Check each take where it can fail:** a contact sheet of the first second after the slate drop
+  says whether the lead-in ran and the move started on time; one around the shot's beat says
+  whether it landed inside the cut.
+- **One "trailer active" flag that every timed pop-up honours** (invites, offers, toasts), not a
+  list of names: a name list missed SpiritDrift's race-invite card, which sat under a caption.
+- The assembler puts a caption **below the HUD's top buttons** in a shot that shows the HUD
+  (by the shot's UI mode), and higher in a clean shot.
+- The most complete director to port is SpiritDrift's `src/features/trailer` (deterministic
+  baseline save, pinned seeds, a pilot with a lead-in under the slate, `steadyMax`, UI modes,
+  music held) with its `tools/trailer/assemble.luau`.
+
 ## When to record
 - Rule: **freeze the HUD and visuals before footage.** Tell the owner plainly when it is safe to
   record; until then, record nothing.
@@ -91,7 +114,8 @@ starter weapon, then the full build mowing a crowd ([[Roguelite Survivors]]).
    (or x264), **CQP 16-18** (x264 CRF 16), keyframe 1 s; Audio 48 kHz, desktop audio on; Source
    **Window Capture** of the Studio client window, Capture Cursor off, cropped to the game view
    (Alt-drag off Studio's own toolbars and panels, not the game's top bar); hotkeys for start
-   and stop.
+   and stop. Close Studio's Command Bar (View > Command Bar) and any device-emulator bar first:
+   they showed in a take.
 3. Each shot: **Test > Clients and Servers, 1 player, Start** (not Play: the test player has no
    Premium bonus and no passes). In the client window: DEV > Trailer > record > the shot's button.
    Backslash stops a shot early.

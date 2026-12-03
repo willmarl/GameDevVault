@@ -85,6 +85,10 @@ Genre variants:
 - Prep the art early: thumbnails can be made as soon as the core look is approved, and redone
   after the art pass.
 
+- AI art of a vehicle game drew a Roblox-avatar driver that read as off-model: say "a driver in
+  a full helmet" (or no driver visible). When a provider's content filter refuses a prompt,
+  reword it (no weapons, no "crash"), don't retry it as is.
+
 ## The video slot
 The game page's video is the trailer's **brand-only cut with the game's own music**, under
 100 MB, uploaded on the dashboard by the owner ([[Trailer]]).

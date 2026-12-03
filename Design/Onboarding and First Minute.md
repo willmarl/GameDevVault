@@ -50,6 +50,10 @@ mechanic shown once, then get out of the way.
 - **A loss must say why and what to do next:** a wreck screen that names the attacker and the
   lesson ("bank carried scrap at a gas station") on the first few losses.
 
+- **Teach the title verb first, then the keys.** The guide's first steps are the thing the game
+  is named for (SpiritDrift: drift) and the power keys, each completed only by really doing it (a
+  burnout doesn't count as a drift). A naive playtest of SpiritDrift never learned to drift.
+
 ## How to find onboarding holes
 - **A naive test bot** that follows only the on-screen guidance and the most visible button logs
   every place it stalls for over 60 s. A scripted bot that "knows" to use a mechanic hides the

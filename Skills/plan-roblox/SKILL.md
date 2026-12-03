@@ -60,7 +60,8 @@ levels up from this skill (`<vault>/Skills/plan-roblox/`; resolve the junction t
    - the top-up on every darkened buy;
    - gifting;
    - store IDs at 0 / SOON until launch.
-   Decide prices yourself, with reasons (owner rule).
+   Decide prices yourself, with reasons (owner rule): never ask the owner to set, pick or
+   confirm a price, and don't list prices among the owner's questions.
 7. **Retention:** the checklist's MVP retention rows, with numbers (spin interval, daily
    calendar, friend boost %, favourite prompt timing).
 8. **The Roblox shape:**
@@ -80,7 +81,7 @@ levels up from this skill (`<vault>/Skills/plan-roblox/`; resolve the junction t
     - builders (Opus), checks writer (Opus) and Sonnet reviewers;
     - the AI playtest, the drift check, and the pacing bots.
     Mark gates A (prototype), B (core loop in Roblox), C (publish + MCP permissions) and
-    D (name, prices, public, ads).
+    D (name, going live: on sale + public, ads; never prices).
 11. **The owner's steps**, listed up front: playtests, the one-time publish, permission toggles,
     trailer shots, Gate D decisions. Everything else is agents.
 12. **Risks** and how the plan tests each one early.

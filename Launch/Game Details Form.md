@@ -53,6 +53,10 @@ Source: create.roblox.com/docs/production/publishing/experience-genres (the desc
 genre and subgenre are there).
 
 ## Agent recipe
+- The Dashboard's own endpoints called with a cookie can be blocked by Roblox's web firewall
+  (a description PATCH got 403). Don't retry or work around it: fill the form in the built-in
+  browser. The pages are `.../experiences/<universeId>/game-details` and `.../content-rating`
+  (`/configure` and `/audience` were 404 in 2026-12).
 1. Pick the genre and subgenre from the table, and the name, promo text and description.
 2. Ask the owner once, naming the lock: "Genre X / Y (locked for weeks after saving), title ...,
    promo ...; save?"

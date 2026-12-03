@@ -25,6 +25,12 @@ the app's built-in browser, logged in there by the owner; the owner only checks 
 ([[Content Rating]]).
 
 ## Studio hygiene
+- Code you run through `execute_luau` has its own `require` cache: it can't patch the running
+  game's modules. Edit the source, rebuild, restart Studio.
+- A Studio subagent writes its Studio's pid to a file right after launch and results to disk as
+  it goes; the orchestrator kills that pid when the agent ends, finished or not.
+- An upload through the MCP reads only from folders the owner approved for uploads (MCP
+  settings); the Open Cloud key route needs no Studio and no approval ([[Open Cloud Recipes]]).
 - **Your own Studio on your own copy.** Build your check copy into the session scratchpad (never
   the game's `build/` folder, which holds only the owner's place files:
   [[Working with the Owner#Files and folders]]) and open your own Studio on it.

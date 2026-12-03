@@ -122,6 +122,13 @@ place: the match gets the lobby's maximum, the hub its own (via Open Cloud, [[Op
 - **Client-owned characters:** the client moves its own character; the server checks it
   ([[Security and Exploits]] "Movement").
 
+## Every place runs the shared code
+- Rule: every place's Rojo project includes every shared bootstrap the players notice (sound and
+  music, cosmetics data, settings, the trailer director, analytics), not just the place's own
+  feature. A check compares the project files, and the Studio smoke runs in every place.
+- Example (SpiritDrift, 2026-12-02): the race place didn't start the sound code ("i cant hear
+  audio either during race") and lacked the cosmetics data; the owner found it in a playtest.
+
 ## Testing multiplayer
 - Studio **Test > Clients and Servers** with 2-3 players: test players have no account (negative
   ids, no Premium), so numbers match the formulas.

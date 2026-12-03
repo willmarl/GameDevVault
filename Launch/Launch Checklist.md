@@ -138,10 +138,11 @@ first. Exact calls: [[Open Cloud Recipes]]. Split the lists across parallel agen
 
 ## Phase 7: Gate D, going public (OWNER decides)
 Give the owner one readiness summary, short, in this shape:
-> Ready to go public: name "X" (final), prices below (confirm), rating Mild, thumbnails and video
+> Ready to go public: name "X" (final), prices below (set, for information), rating Mild, thumbnails and video
 > ready, store on sale after your yes. Left: (nothing / item). Your steps: republish, Release.
 
-- [ ] **OWNER:** confirms the prices (the ledger table) and the final name.
+- [ ] **OWNER:** picks the final name (or leaves it to the agent). Prices are the agent's: never
+      ask the owner to set or confirm them ([[Monetization and Pricing]]).
 - [ ] Price changes, if any: `PATCH` each pass or product `price`. The Shop's number and Roblox's
       price must agree before anything goes on sale (a mismatch is a launch blocker).
 - [ ] Every pass and product `PATCH isForSale=true`; set `Store.onSale = true`; flip the
@@ -192,7 +193,7 @@ When the owner asks "does X need doing now?", answer from this table.
 Answer with this list, each line ticked or with the one thing missing:
 - [ ] Final name in `Config/Game`, title, description and promo text set
 - [ ] Icon and thumbnails current with the final art
-- [ ] Every pass and product created; prices confirmed by the owner and matching Roblox
+- [ ] Every pass and product created; prices set by the agent (ledger) and matching Roblox
 - [ ] Content rating sent, Roblox label Minimal or Mild
 - [ ] Trailer assembled after the final name; video-slot cut under 100 MB
 - [ ] Gate C playtest passed (PC, phone, alt)

@@ -77,6 +77,10 @@ Commit and identity rules (never `git commit -a`, commit as the owner, push only
 [[Parallel Agents#Git rules]].
 
 ## Windows gotchas
+- ffmpeg `drawtext` crashes with no fontconfig: give the font file,
+  `fontfile='C\:/Windows/Fonts/arialbd.ttf'` (escaped colon).
+- Chain a commit after a script only on its success (`script && git add ...`), and look at
+  `git diff --stat` first ([[Studio and Tooling Lessons#A failed script still got committed]]).
 - New PC: install the Studio save watchdog once ([[Studio Save Watchdog]]).
 - Never write source files with PowerShell 5.1 `Set-Content`: it adds a BOM that breaks Lune. Use
   the editor tools or Python ([[Roblox Gotchas]]).

@@ -129,6 +129,7 @@ Who the owner is, how they like to work, and the tools.
 - [[Owner Preferences]]: taste and standing rules
 - [[Working with the Owner]]: one main chat, how to ask, what needs a yes, reporting
 - [[Milestones and Gates]]: keep going without asking; the four gates
+- [[Zero HITL Roadmap]]: every step a human still does, and how to remove it
 - [[Parallel Agents]]: subagents, forks, worktrees, models, the RAM gate, usage limits
 - [[Studio MCP]]: what agents can do in Studio, and what not to touch
 - [[Studio Save Watchdog]]: closes Studios stuck on "Save changes?"

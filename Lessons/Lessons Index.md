@@ -75,6 +75,10 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 **Assets**
 - [[Studio and Tooling Lessons#glTF came in rotated and dark|glTF came in rotated and dark]]
 - [[Studio and Tooling Lessons#Owner-uploaded music stayed silent|Owner-uploaded music stayed silent]]
+- [[Studio and Tooling Lessons#A live patch through execute_luau didn't change the game|A live patch through execute_luau didn't change the game]]
+- [[Studio and Tooling Lessons#Studio QA forks ran out of turns with Studio open|Studio QA forks ran out of turns with Studio open]]
+- [[Studio and Tooling Lessons#A failed script still got committed|A failed script still got committed]]
+- [[Studio and Tooling Lessons#Publishing a place said "Server is busy"|Publishing a place said "Server is busy"]]
 
 ## [[Design and Balance Lessons]]
 

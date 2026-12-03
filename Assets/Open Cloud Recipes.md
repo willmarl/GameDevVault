@@ -32,6 +32,12 @@ Read the ids first: `execute_luau` -> `game.GameId` (universe `{u}`), `game.Plac
 | Analytics | `POST /analytics-query-api/v1/universes/{u}/metrics` with `x-api-key` | Not through Studio MCP (no analytics scope there): an owner-made API key ([[Analytics and Data]]) |
 
 ## With an owner-made API key (no Studio needed)
+**Ask for the key at the first owner gate, before any upload:** it replaces the Studio MCP
+permission round trips (in SpiritDrift the owner reopened the place and granted permissions about
+5 times). Scopes for a whole game: `asset` read/write, `universe` and `universe.place` write
+(publishing), `game-pass` and `developer-product` read/write, `universe.analytics` read, `ad.campaign`
+read/write and `ad.billing` read if an ad test is planned. Check it with `introspect` (below).
+A place publish that answers `409 Server is busy` goes through on a retry every 45 s.
 The owner can make a **user** API key (Creator Hub > Open Cloud > API Keys; Roblox advises user
 keys over group keys). Agents read it from `~\.opencloud\api-key.txt` (the same key publishes
 places: "Publishing a place" below), send it as the `x-api-key` header, and never print or commit it.

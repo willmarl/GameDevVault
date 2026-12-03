@@ -28,7 +28,8 @@ If the game already has a case study under `Case Studies/`, read it and the proj
 `docs/handoff.md`, then continue from where that left off.
 
 Explain Roblox things at the owner's level (their background is in `Personal/Environment.md`).
-Give options with a recommendation; decide prices yourself, with reasons.
+Give options with a recommendation; decide prices yourself, with reasons, and never ask the
+owner to set or confirm them (`Business/Monetization and Pricing.md`).
 
 ## HARD RULE: lots of subagents, in parallel
 The canonical page is `Owner and Environment/Parallel Agents.md` (the hard rule, read once then
@@ -178,7 +179,10 @@ permission toggles, and recording the trailer shots (one Dev panel button each).
   as a new game, add the other places in Asset Manager, publish each into its slot. Name extra
   places "<Game>: <Role>" (e.g. "Harvest Hex: Match"; an agent can rename them over the API,
   `PATCH .../places/{p}?updateMask=displayName`, scope `universe.place:write`);
-- **grant the MCP permissions** in Studio (Assistant > Manage MCP Servers > MCP Permissions);
+- **make an Open Cloud user API key** at the first owner gate (scopes in
+  `Assets/Open Cloud Recipes.md`), so agents upload, publish and sell without Studio; grant the
+  Studio MCP permissions (Assistant > Manage MCP Servers > MCP Permissions) only for what needs
+  Studio. Every remaining owner step and how to remove it: `Owner and Environment/Zero HITL Roadmap.md`;
 - record the trailer shots: in Studio (Test > Clients and Servers, 1 player, Studio API
   access off), press each shot button with OBS running; the red slates mark the cuts;
 - make real purchases on the alt;

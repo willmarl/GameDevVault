@@ -128,3 +128,40 @@ there, not here):
 - **Rule:** grant every uploaded sound to the experience as part of the upload step
   ([[Sound and Music]]).
 - **Example:** DigPower, 2026-11-22.
+
+### A live patch through execute_luau didn't change the game
+- **Symptom:** a module edited or re-required through the Studio MCP's `execute_luau` changed
+  nothing in the running game; a window opened that way didn't appear.
+- **Cause:** the MCP's code runs with its own `require` cache: the game's scripts keep the
+  module they already loaded.
+- **Rule:** to change game code, edit the source, rebuild the place and restart Studio; drive the
+  UI with real input (clicks by `instance_path`, keys), not by calling the game's modules
+  ([[Studio MCP]]).
+- **Example:** SpiritDrift, 2026-12-03 (a trailer shot's lead-in "didn't run" until a rebuild).
+
+### Studio QA forks ran out of turns with Studio open
+- **Symptom:** two Studio QA subagents hit their turn limit mid-test and left their Studios
+  running (the orchestrator killed them by pid).
+- **Cause:** a broad brief; the close step was last and never reached.
+- **Rule:** a Studio subagent gets one narrow test, writes its Studio's pid to a file right after
+  launch, writes results to disk as it goes, and the orchestrator reaps the pid when the agent
+  ends ([[Studio MCP#Studio hygiene]]).
+- **Example:** SpiritDrift, 2026-12-02.
+
+### A failed script still got committed
+- **Symptom:** conflict markers were committed; another time 4 files gained a BEL character, and
+  one replace inserted 450,000 lines.
+- **Cause:** `script; git add ...; git commit` ran the commit after the script failed (a
+  PowerShell `>` wrote a BOM the script choked on); `\a` inside a heredoc'd Python string became
+  BEL; a Python `replace` with an empty search string matched between every character.
+- **Rule:** commit only after the script's exit code is 0 and `git diff --stat` looks right; never
+  `replace("", ...)`; keep backslashes out of heredoc'd code or use raw strings
+  ([[Toolchain#Windows gotchas]]).
+- **Example:** SpiritDrift, 2026-12-02.
+
+### Publishing a place said "Server is busy"
+- **Symptom:** the Place Publishing API answered `409 Conflict: Save failed. Server is busy`.
+- **Cause:** Roblox's side, transient.
+- **Rule:** retry every 45 s in the background; it went through within a few minutes
+  ([[Open Cloud Recipes]]).
+- **Example:** SpiritDrift, 2026-12-03 (main v21).

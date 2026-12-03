@@ -108,7 +108,7 @@ soon") until launch. Read: [[Monetization and Pricing]], [[Retention and Live-op
 ### 6. Launch
 Work through [[Launch Checklist]] top to bottom: create the game once (the owner, **Gate C**),
 the upload list by API, the store page, the content rating, then **Gate D** (the final name,
-prices, going public, the ad test). Name the game before any marketing.
+going live: store on sale + public, the ad test; prices are the agent's, never asked). Name the game before any marketing.
 Read: [[Publishing]], [[Open Cloud Recipes]], [[Game Details Form]], [[Store Page and Art]],
 [[Content Rating]], [[Policy and Safety]], [[Ads]]. After public: [[Post-launch Playbook]],
 [[Benchmarks]].
