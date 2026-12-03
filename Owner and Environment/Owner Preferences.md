@@ -32,6 +32,11 @@ Not for EngineerLab: that lab ignores this vault's rules (see the `engineer-lab`
 | Studio: your own copy, never the owner's; `Stop-Process` when done; the RAM gate; the build folder holds only the owner's place files | [[Studio MCP]], [[Parallel Agents]] |
 | StudKit stays its own repo and game-agnostic; update its STYLE/MENUS docs when the owner teaches a UI rule | [[Working with the Owner#Keeping the vault and StudKit current]] |
 
+## Git
+- **Push freely** to the owner's private repos (games, the vault) once the checks pass; never ask
+  "push?" (2026-12-03: "Yes, push freely", after eleven per-push asks in one game). Mention in the
+  report what was pushed, including other chats' commits that went with it.
+
 ## Money and spending
 - **Prices: decide them yourself, with reasons, and never ask.** Use mobile-game
   microtransaction psychology; the owner does not set, pick or confirm prices, at any gate

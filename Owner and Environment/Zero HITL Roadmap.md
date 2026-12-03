@@ -13,7 +13,7 @@ removes it. Update it after every game.
 | Set or confirm prices | It never needed one | The agent sets every price ([[Monetization and Pricing]]) | Done (2026-12-03) |
 | Record trailer shots, then retakes | The old recipe | The agent drives each shot and records the Studio window ([[Trailer#Who records, and keeping takes good]]); deterministic shots (pinned seeds, `steadyMax`, lead-in) so one take is enough | Recipe exists; make it the default |
 | Studio MCP permission grants, reopening the place | Uploads went through Studio | The Open Cloud user key at the first gate ([[Open Cloud Recipes]]) | Do at every new game |
-| "Yes, push" each time | A per-push ask | A standing push policy for the owner's private repos (ask the owner once) | Open |
+| "Yes, push" each time | A per-push ask | Standing policy: push freely to private repos once checks pass ([[Owner Preferences#Git]]) | Done (2026-12-03) |
 | Create the game once (publish, add places) | No API makes a universe | Batch it with the key and the group setup into one sitting | Stays (one sitting) |
 | Store on sale + make public | Public and money | One "go live" yes at Gate D | Stays (one yes) |
 | Ad spend | Real money | The exact amount once; the agent runs and reads it ([[Ads]]) | Stays (one amount) |

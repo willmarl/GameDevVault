@@ -164,7 +164,9 @@ handoff note.
   - Load Roblox's own skills (`list_roblox_skills`) before Roblox work.
   - Use your own Studio on your own build. Never Play in, or change, the owner's Studio.
   - Never use the owner's browser cookies or saved credentials.
-- **Git:** add files by name, **never `git commit -a`**. Push only to the owner's private repos.
+- **Git:** add files by name, **never `git commit -a`**. Push only to the owner's private repos,
+  and **push freely** there once the checks pass: don't ask (the owner, 2026-12-03: "Yes, push
+  freely"). A push also carries other chats' commits on that branch: say so in the report.
   No secrets in repos.
 - **Assets:**
   - Sound and music come from the owner's sound generator (`Personal/Environment.md`; earshot's
