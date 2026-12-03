@@ -281,6 +281,10 @@ apply the store page, the rating clicks, recording the trailer, and launch.
   the playtest flagged it.
 - Make the store art from real Studio captures, even on the free route. Text-only prompts gave art that doesn't
   show the game ([[Launch and Marketing Lessons#Free thumbnails that didn't show the game]]).
+- Add the `Store.onSale` switch ([[Launch Checklist]], Phase 1) before writing real store ids. StudStart's template
+  treats any real id as sellable, so once the off-sale items got their ids, place v6 showed live buy buttons whose
+  prompts would fail. v7 added the switch: one rule, `StoreMath.live` (a real id AND on sale), with a check that
+  fails if it flips before launch.
 - The one-shot experiment (2026-12-02 to 03): the AI built, tested, set up and published the whole private game
   from a one-line prompt, with Gate A, the one-time setup and one batched yes from the owner. It could not judge
   fun, the sound mix or the art, and couldn't do real purchases or a real phone: those are where the human comes
