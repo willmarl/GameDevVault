@@ -58,8 +58,13 @@ vehicle, a marble) passing over the track is what collects the money.
   makes the intro feel like someone else's track.
 - **Build mode never touches the camera:** the normal third-person camera stays and the
   character keeps walking; the ghost sits on the open end. Actions in a bottom-centre bar
-  (Rotate R, Place C, Pick up, Exit), the owned pieces as a card list on the right, a "Go to
+  (Rotate R, Place C, Delete, Exit), the owned pieces as a card list on the right, a "Go to
   end" button for long runs, and a floating bank/rate tag over every placed piece.
+- **Delete removes the last piece:** the run only grows from its end, so it is a stack; one
+  Delete button (no confirm) takes the newest piece back. Clicking placed pieces does nothing.
+- **Build is not a side-menu button:** a big Build button appears at the bottom centre only while
+  the player stands on their own plot, and walking off the plot (a few studs of margin) ends
+  build mode by itself.
 - **Start on the ground; height is earned.** The run starts at floor level; pieces that drop (or
   whose toy falls, like a bowling ball onto a lever) need a minimum height, and lift pieces
   (elevator, screw lift, slingshot) gain it. The shop always stocks a lift so nobody is stuck.
@@ -68,6 +73,9 @@ vehicle, a marble) passing over the track is what collects the money.
   the crates) keep the walk short.
 - **Floor pads in front of each plot** sell the plot upgrades: Expand Plot (a ladder of cheap
   repeat buys, +1 size each, ~10 steps), +5% cash forever (a ladder), 2x speed and x2 cash passes.
+  Keep them small (about 5 studs), leave a clear aisle down the middle so the walk from the
+  plaza to the plot never crosses one, and prompt only after the player stands on a pad for a
+  moment: a purchase prompt from walking past feels like a trap.
 - **The rebirth window** lists what you unlock (bigger plot, more pieces, new pieces with their
   pictures), the cash goal as a bar, and the required placed pieces as tiles with have/need.
 - **The runner follows a scripted path, not physics:** physics loops and jumps fail at random
@@ -96,7 +104,9 @@ vehicle, a marble) passing over the track is what collects the money.
 > prototype had only plastic track pieces and the owner said it missed the point: they expected
 > silly contraptions. 26 gadgets were then specced as beat timelines. At Gate B the owner
 > found the intro poor (the dispenser was pre-placed) and disliked build mode framing the mat
-> with a scripted camera: both rules above came from that. See [[BuildMarbleRun]].
+> with a scripted camera: both rules above came from that. In round 4 the owner asked for the
+> delete-the-last-piece button, the on-plot Build button and smaller pads, and walking in
+> through the pad row kept opening purchase prompts, hence the aisle. See [[BuildMarbleRun]].
 
 ## Systems checklist (MVP defaults)
 | System | MVP default |
