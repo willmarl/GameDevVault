@@ -27,6 +27,7 @@ fps, simulated mouse) are canonical in [[Studio MCP]] "Gotchas" and "Studio hygi
 |---|---|---|
 | A world board shows a scroll bar but never scrolls | wheel and touch input reach SurfaceGuis only in PlayerGui | build the face per client in PlayerGui with `Adornee` = the part ([[Leaderboards]]) |
 | The first-person cursor is free though no menu is open | a `Modal = true` GuiButton inside a ScrollingFrame frees the cursor even while hidden; `MouseBehavior` still reads LockCenter | keep Modal buttons outside ScrollingFrames (a Close button in a non-scrolling header); bisect cursor bugs with real-play builds ([[Studio MCP]]) |
+| The first-person cursor stays free after switching windows | a "free the cursor" key bound as a toggle on Left Alt: Alt+Tab presses it | free the cursor only while the key is held, and re-lock on `WindowFocused` / `WindowFocusReleased` |
 | A UI value stays empty after a slow load | a hook read an attribute, and the first value landed between the first render and the listener | a React hook that reads an attribute and then listens reads it again right after connecting |
 | One key press fires two actions | the UI kit's pressables bind keys globally; two features picked the same key, or a dialog's key matched the button under it | reserve hotkeys per screen in the shared base before parallel work; a dialog over a window takes its own key or mutes the window's ([[UI and HUD Rules]]) |
 | A panel's stroke looks missing | fractional offsets get truncated | measure against a reference screenshot ([[UI and HUD Rules]]) |
