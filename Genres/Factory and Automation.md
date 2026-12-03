@@ -182,8 +182,13 @@ Start from the tycoon stack, because that is what the big games sell (research):
 - Codes and events ([[Retention and Live-ops]]).
 
 ## Camera and controls
-Building wants a **top-down or steep-tilt camera** with a grid cursor ([[Camera and Controls]]).
-- **Build mode toggle:** walk in the normal camera, tap Build to switch to a top-down view.
+The owner wants the **free 3D camera while building too** (ToyFactory, 2026-12-02; a fixed
+top-down build view was built and dropped): the ghost snaps to the grid tile under the mouse or
+finger, translucent blue where it can go and red where it can't ([[Camera and Controls]]).
+- **Build mode toggle:** tap Build to show the hotbar, ghost and grid; the camera and walking stay
+  as they were.
+- **Touch with a free camera:** tap places, a quick drag turns the camera, hold then drag lays a
+  belt line.
 - **Phone:** tap a cell to place, tap and drag to lay a belt line, a big rotate button, an undo
   button. Don't rely on right click, hover or keys. Show a ghost of the piece before it is placed.
 - **PC:** hover ghost, R to rotate, drag to lay belts, right click to remove.
