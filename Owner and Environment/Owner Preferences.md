@@ -79,6 +79,11 @@ only when the game is built for one, stated in the plan. **Building too:** no fi
 build view; keep the free camera, snap to the grid, and show the ghost translucent blue where it
 can go and red where it can't. The owner (ToyFactory, 2026-12-02): "i dont like how when building
 it fixed top down view, i want it be free form camera".
+**Facing is the player's:** never force a piece's direction. Show clearly which way a ghost and a
+placed piece face, and let rotate always win; auto-facing may only suggest. The owner
+(ToyFactory Gate B, 2026-12-03): "it kept forcing my belt to point to shop, i should be able to
+point belt any direction". **Tool modes must look different:** remove mode gets hazard tape and a
+red pulsing vignette (like Cities: Skylines' bulldozer), upgrade mode its own look.
 
 **Feel** ([[Juice and Feel]]): floating world text with gradients, fancier VFX on paid items,
 distinct weapon looks, animate only with a target in front.

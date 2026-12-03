@@ -196,10 +196,11 @@ finger, translucent blue where it can go and red where it can't ([[Camera and Co
 - Keep touch targets large and hide the world UI that blocks the grid ([[UI and HUD Rules]]).
 - **Facing rules, decided up front** (ToyFactory M1 spent three fix waves on them):
   - each belt in a drag faces the next tile;
-  - a drag's last belt turns into an accepting box or machine beside it;
-  - a machine that feeds nothing yet turns toward a belt laid beside it;
-  - a new Miner faces an adjacent belt or machine.
-  - Players don't think about rotation on a phone, so the game must.
+  - show every ghost's and placed piece's facing clearly (an arrow on the output side);
+  - the player's rotation always wins: never turn a piece by itself after it's placed or force a
+    drag's last belt into a box. ToyFactory's M1 auto-facing (last belt into a box, Miners toward
+    machines) was reversed at Gate B: the owner was fighting it ([[Owner Preferences]]). At most,
+    suggest a facing on the ghost before the first rotate.
 - **Draw the resource patches and a first-loop guide in the first build,** not after a playtest
   ([[ToyFactory]]).
 
