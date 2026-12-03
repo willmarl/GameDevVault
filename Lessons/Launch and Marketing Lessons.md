@@ -77,6 +77,14 @@ is Symptom / Cause / Rule / Example; the rule's full wording lives on the linked
 - **Rule:** the stage holds the world until the first rolling frame ([[Trailer]]).
 - **Example:** HarvestHex, 2026-11-29.
 
+### Pets dug the floor out from under the shot
+- **Symptom:** in four trailer takes the player dropped out of frame about 0.7 s in.
+- **Cause:** the pets' own timers (dig a block near you, else the one under you) started at
+  staging, and a held dig key dug the floor once the target block was gone.
+- **Rule:** a shot stages pets at rest and fires their powers on cue; a pilot presses once per
+  block and lets go ([[Trailer]]).
+- **Example:** DinoDig M4, 2026-12-02.
+
 ### A caption the game couldn't back
 - **Symptom (caught in review):** "UNLOCK 16 WEAPONS", though only 10 weapons have goals.
 - **Rule:** every caption is checked against the configs ([[Trailer]]).
@@ -108,6 +116,15 @@ is Symptom / Cause / Rule / Example; the rule's full wording lives on the linked
 - **Rule:** check analytics wiring against Roblox's rbx-instrument-analytics guide before launch
   ([[Analytics and Data]]).
 - **Example:** DigPower, 2026-11-23.
+
+### Funnel steps logged out of order faked conversions
+- **Symptom:** the first egg usually came before the first shovel, so most players would have
+  counted as converting at FirstShovel before they bought one.
+- **Cause:** each funnel step was logged the moment it happened; Roblox counts a step logged early
+  as if every step before it was done.
+- **Rule:** keep the funnel's progress in the save and log a step only right after the one
+  before it (a step that happens early waits), once per account ([[Analytics and Data]]).
+- **Example:** DinoDig M5, 2026-12-02 (`Core/FunnelMath`).
 
 ### Cheap players, poor retention
 - **Symptom:** the $25 test brought ~744 new players at ~$0.03 each, but D1 was 3-6% and sessions
