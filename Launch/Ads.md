@@ -40,6 +40,8 @@ start and the end.
 - Expect cheap players (about $0.03 a new player in our tests). Judge the test by **D1 and
   session length**, not by cost.
 - Rule: **scale only a game whose retention is good.** Ads can't fix a game players leave.
+- **Ads don't open the under-16 gate.** DigPower's $25 test (~744 new players) gave 1 highly engaged
+  player of the 100 needed ([[Ads Tests]]). Run a test for retention numbers, not for the age gate.
 - A $25 test is a small sample: it separates "clearly fun" from "clearly broken", not the middle.
 - One forum report (unverified) says ad traffic can drag down the engagement numbers that
   discovery uses.

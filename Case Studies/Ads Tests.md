@@ -53,3 +53,6 @@ buying Robux.
 - Ads can't fix a game players leave: scale only after retention is good
   ([[Launch and Marketing Lessons]]).
 - An alt account that made a real test purchase can stay; quitting doesn't hurt the algorithm.
+- **A $25 test does not unlock under-16 players.** DigPower's ~744 ad players left its highly engaged
+  counter at **1** of the 100 needed (the owner, 2026-12-03): with D1 at 3-6%, almost nobody plays long
+  enough to count. Don't sell an ad test on the age gate; that needs players who stay.
