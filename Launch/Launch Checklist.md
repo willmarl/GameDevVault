@@ -79,7 +79,9 @@ first. Exact calls: [[Open Cloud Recipes]]. Split the lists across parallel agen
       (audio has a 30-day cap: [[Sound and Music]]).
 - [ ] Load the first uploaded icon in an ImageLabel. Blank means the id is a decal id: resolve the
       image id and store that ([[Open Cloud Recipes]]).
-- [ ] Page icon (512) and 3-5+ thumbnails (1920x1080) uploaded as Open Use Images, then set on the
+- [ ] Page icon (512) and 3-5+ thumbnails (1920x1080), **made from real Studio captures** as subject
+      references (a free tool changes the tool, never this: [[Store Page and Art#Making the art]]),
+      uploaded as Open Use Images, then set on the
       start place (`updateMask=icon`, `updateMask=previews`, multipart with the dummy `unused`
       file) ([[Store Page and Art]]).
 - [ ] Every game pass and developer product **created off sale** (`isForSale=false`). List what
