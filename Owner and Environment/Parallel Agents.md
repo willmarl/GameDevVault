@@ -77,7 +77,8 @@ that needs deep reasoning (a tricky bug hunt) can still get Opus.
 
 If `isolation: "worktree"` fails (the cwd isn't a git repo), make the worktree by hand:
 `git worktree add -b <branch> .claude/worktrees/<name> master`. Copy `Packages/` (the
-gitignored Wally output) into each worktree, or run `wally install` there.
+gitignored Wally output) into each worktree, or run `wally install` there. Never junction or symlink
+it: `git worktree remove` follows the link and empties the main checkout's copy.
 
 ## What every agent brief says
 - The task, the repo and files it owns, and what done looks like.

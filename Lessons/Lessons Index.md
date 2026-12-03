@@ -34,6 +34,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 
 **Git and files**
 - [[Agent and Workflow Lessons#Committing with -a published a private file|Committing with -a published a private file]]
+- [[Agent and Workflow Lessons#Removing a worktree emptied the main Packages folder|Removing a worktree emptied the main Packages folder]]
 
 **Studio and machines**
 - [[Agent and Workflow Lessons#Using the owner's Studio|Using the owner's Studio]]

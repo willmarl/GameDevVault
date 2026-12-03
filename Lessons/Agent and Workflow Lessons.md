@@ -104,6 +104,18 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 - **Rule:** never `git commit -a`; add files by name ([[Parallel Agents]]).
 - **Example:** DigPower, 2026-11-23.
 
+### Removing a worktree emptied the main Packages folder
+- **Symptom:** after a round's merge, the rebuilt place had no UI at all (PlayerGui empty,
+  `Infinite yield ... WaitForChild("React")`); the main checkout's `Packages/` was empty.
+- **Cause:** builders linked `Packages/` into their worktrees as a directory junction instead of
+  copying it. `git worktree remove` deletes a worktree's untracked files and followed the
+  junction into the main checkout's folder.
+- **Rule:** copy `Packages/` into a worktree or run `wally install` there; never junction or
+  symlink it. Before `git worktree remove`, delete any link inside first (`cmd /c rmdir <link>`
+  removes only the link). After removing worktrees, check `Packages/` before building
+  ([[Parallel Agents]]).
+- **Example:** BuildMarbleRun round 6, 2026-12-03.
+
 ## Studio and machines
 
 ### Using the owner's Studio
