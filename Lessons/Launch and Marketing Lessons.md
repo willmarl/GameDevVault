@@ -120,6 +120,17 @@ is Symptom / Cause / Rule / Example; the rule's full wording lives on the linked
   cut with the game's music for the video slot ([[Trailer]]).
 - **Example:** DigPower, 2026-11-23.
 
+### Boss shots that filmed the back
+- **Symptom:** the owner said the three boss shots were too close to tell what was going on; the
+  camera sat behind each boss, and the attack started before the shot rolled.
+- **Cause:** the orbit angle assumed every boss model faces its pivot's LookVector (one faced its
+  RightVector), and the client's steady-frame wait (up to 4 s on a busy PC) pushed a timed attack
+  out of the shot.
+- **Rule:** frame bosses far (r 140-250) at the face, with the face angle checked per model in a
+  still from the shot's pose; time the attack to the roll and cap the steady wait per shot
+  (`steadyMax`) so the measured roll-to-attack gap holds ([[Trailer]]).
+- **Example:** SpiritDrift S11-S13, 2026-12-03 (`TrailerShots`, `features/trailer/CARD.md`).
+
 ## Data, ads and the first week
 
 ### The funnel's first step never fired

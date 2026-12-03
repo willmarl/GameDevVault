@@ -184,6 +184,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Launch and Marketing Lessons#Recording before the freeze|Recording before the freeze]]
 - [[Launch and Marketing Lessons#The upload was too big|The upload was too big]]
 - [[Launch and Marketing Lessons#Music the video slot wouldn't take|Music the video slot wouldn't take]]
+- [[Launch and Marketing Lessons#Boss shots that filmed the back|Boss shots that filmed the back]]
 
 **Data, ads and the first week**
 - [[Launch and Marketing Lessons#The funnel's first step never fired|The funnel's first step never fired]]
