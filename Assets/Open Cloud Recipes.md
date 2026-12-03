@@ -30,6 +30,28 @@ Read the ids first: `execute_luau` -> `game.GameId` (universe `{u}`), `game.Plac
 | Ads | `/ads-management/v1/...`: campaign options, billing accounts, `campaigns:validate`, then create | Exact amount confirmed by the owner first ([[Ads]]) |
 | Analytics | `POST /analytics-query-api/v1/universes/{u}/metrics` with `x-api-key` | Not through Studio MCP (no analytics scope there): an owner-made API key ([[Analytics and Data]]) |
 
+## With an owner-made API key (no Studio needed)
+The owner can make a **user** API key (Creator Hub > Open Cloud > API Keys; Roblox advises user
+keys over group keys). Agents read it from a file in the owner's home folder (e.g.
+`~\.opencloudpi-key.txt`), send it as the `x-api-key` header, and never print or commit it.
+- **See what a key may do:** `POST /api-keys/v1/introspect` with body `{"apiKey": "<key>"}` returns
+  the owner's `authorizedUserId`, `enabled`, `expired` and every scope with its operations and
+  `universeIds` / `groupIds`. Run it first, then a read such as `GET /cloud/v2/universes/{u}`.
+- **A user key works on a group-owned game** when its scopes allow that universe or group (the
+  key's `asset` scope listed `groupIds: ["*"]`).
+- **Images for a group game:** upload with `assetType "Image"` and `creationContext.creator.groupId`.
+  The asset is the group's, so the game needs no permission grant, and the returned `assetId` is
+  the image id (no decal step).
+- **Keep a ledger** of uploads (file hash -> asset id) and skip a file already in it: audio
+  uploads are limited per month.
+- **Least privilege:** suggest a key with only the scopes the job needs, the one universe, an
+  expiry date and the PC's IP. A "select everything" key can delete data stores, ban players,
+  run ads and spend Robux on badges.
+
+> Example (DinoDig, 2026-12-02): 46 item icons uploaded as group Images with a user key, all
+> Approved within about a minute; `tools/upload/upload.py` (upload, ledger, moderation check, and
+> a generator for the Luau icon table).
+
 ## Decal id vs image id
 An ImageLabel needs the **image** id (`rbxassetid://<id>`).
 - **Where the image id is (Decal uploads, 2026-11):** the decal operation's `response.assetId` is the
