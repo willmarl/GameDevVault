@@ -132,6 +132,8 @@ handoff note.
    `python "<vault>/Reference/Content Rating/answer_sheet.py" docs/content-rating.json --out docs/content-rating.md`
    until it exits 0 (every question the form will show is answered). Hand the owner
    `docs/content-rating.md` at Gate D: it's click-by-click in the form's order.
+   Also before Gate D, **localize** with the `/roblox-localize` skill (`Launch/Localization.md`):
+   the keyed-text code pass, then the Creator Hub upload and languages in the built-in browser.
 
 ## 2. Rules that are easy to miss
 - **Icons: never emoji in a Roblox build**, not even as placeholders. Use a StudKit icon if one

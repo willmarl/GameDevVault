@@ -31,6 +31,22 @@ The procedure is the `/roblox-game` skill (`Skills/roblox-game/SKILL.md`); plann
 
 When a page and a skill disagree, the page is newer: follow it and fix the skill.
 
+# Skills
+Procedures an agent runs end to end. Each lives in `Skills/<name>/SKILL.md` (with any scripts it
+needs beside it) and is installed for Claude Code as a junction
+`~\.claude\skills\<name>` -> `<vault>\Skills\<name>` (`cmd /c mklink /J <link> <target>`), so
+editing the vault edits the skill. A new skill goes in `Skills/<name>/`, gets its junction and a
+line here. Rules stay on their topic page; the skill links to it.
+
+| Skill | What it does |
+|---|---|
+| `/roblox-game` | Builds a whole game the owner's way, from the plan and HTML prototype through launch, stopping only at the gates |
+| `/plan-roblox` | The owner's plan mode for a new game or big milestone: the plan from the vault, only the real decisions asked |
+| `/roblox-localize` | Localizes a game: the keyed-text code pass, then the Creator Hub CSV upload and languages in the built-in browser ([[Localization]]) |
+
+Not in the vault yet: `roblox-invite-testers` (invite or remove early testers on a private game)
+lives only in the local `~\.claude\skills` folder.
+
 # Compendium (look things up)
 Everything below is reference: read a page when the step you're on needs it.
 
@@ -96,6 +112,7 @@ From a finished build to a public game with players.
 - [[Game Details Form]]: every dashboard field, genre and subgenre, field limits
 - [[Store Page and Art]]: name, description, promo text, icon, thumbnails
 - [[Trailer]]: a trailer the game records itself and an agent cuts
+- [[Localization]]: keyed sentences, automatic translation, the Creator Hub upload and languages
 - [[Ads]]: running an ad test
 - [[Post-launch Playbook]]: what to read on D1 and D7, verdicts, update cadence
 - [[Benchmarks]]: dated KPI numbers to compare against

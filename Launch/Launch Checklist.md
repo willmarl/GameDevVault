@@ -117,6 +117,10 @@ first. Exact calls: [[Open Cloud Recipes]]. Split the lists across parallel agen
 - [ ] The drafted name, description and promo text saved in the repo (`Config/Game` plus the case
       study), so the next update starts from them.
 - [ ] Thumbnails re-checked against the final art (regenerate any that show old art).
+- [ ] **Localization** with `/roblox-localize` ([[Localization]]): sentences with numbers or names
+      keyed (`Loc`, the loc check, the CSV export), then in the built-in browser the CSV uploaded,
+      text capture and translated text on, every auto-translated language added with automatic
+      translation of the strings and of the name and description.
 - [ ] **OWNER** records the trailer shots once the HUD and visuals are frozen; the agent says
       when it is safe to record and whether a later change needs a re-record ([[Trailer]]).
 - [ ] The agent assembles after the final name: the 40 s and 15 s cuts, the 9:16 versions, and the
