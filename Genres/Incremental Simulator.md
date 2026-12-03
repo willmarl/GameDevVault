@@ -207,6 +207,17 @@ number that only grows.
 - **Only blocks touching air exist as parts** (the exposed shell). Hold the rest as data (a seed
   and the set of dug cells) and roll block contents from a hash of the seed and position, so the
   client and server agree. Check the part count per site on phones ([[Performance and Mobile]]).
+- **Rebirth keeps tools and resets coins and the pit.** Resetting tools makes every cycle re-buy
+  the whole ladder and the late game stalls.
+- **Never let a player run out of rock they can dig.** A small site holds only so much value, and
+  a bot that empties every layer its tool can dig stalls for hours. Backfill dug-out areas, or
+  keep the next rebirth reachable from what the pit can still pay. Check it with a long bot run.
+- **Pace by tool purchases, not the first touch of a layer.** Players reach the next layer about
+  one tier early, digging slowly into it with the old tool.
+- **Make the last tool open the next world** (it cracks the bottom layer) as a clear final goal.
+
+> Example (DinoDig): backfill a lift stop whose rock is mostly dug with fresh rock; the last
+> shovel (Mega Scoop) cracks the 350 m bedrock and opens the Lost Valley.
 
 > Example (DinoDig): fossils are the finds, a museum counter is the shop, and dinos with powers
 > (Sniff, Carry, Smash) dig beside you. See [[DinoDig]].

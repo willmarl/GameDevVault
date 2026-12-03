@@ -75,6 +75,16 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 - **Example (HaulBrawl):** 2026-12-02. The grab builder was told to use 600, and the parity
   checks writer caught the gap independently.
 
+### A dug-out pit stranded the bot
+- **Symptom:** the sim's bot emptied every era its shovel could dig, then stalled for hours
+  before it could afford the next rebirth or shovel.
+- **Cause:** a 14 x 14-block site holds only about 30M coins of fossils at x1, less than the
+  next rebirth or shovel cost once the shallow eras were dug out.
+- **Rule:** in a dig-and-sell sim a player must never run out of rock they can dig: backfill
+  dug-out areas or keep the next rebirth reachable, and check it with a long bot run
+  ([[Incremental Simulator#Dig-and-sell simulators]]).
+- **Example:** DinoDig prototype, 2026-12-02. Lift stops with mostly dug rock now backfill.
+
 ## Genre design
 
 ### Bots passed, the loop wasn't fun

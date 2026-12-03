@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: planned 2026-12-02; HTML prototype in progress (Gate A next)
+status: planned 2026-12-02; HTML prototype done, Gate A next
 ---
 # DinoDig
 
@@ -99,8 +99,21 @@ New rows this game added to the checklist: **Collection book** and **Depth bar**
 **Your own dig site**
 - Each player claims a free 14 x 14 site in a row near the hub, 350 blocks deep. Other players
   cannot dig it, so veterans cannot strip the shallow layers and nobody takes your finds.
-- Rebirth refills the site with fresh fossils. It resets coins, shovel, bag and site, and keeps
-  dinos, eggs, the Fossil Book and Best Depth.
+- Rebirth refills the site with fresh fossils. It resets coins and the pit (fresh fossils, depth
+  back to 0) and **keeps shovels, bags**, dinos, eggs, the Fossil Book and Best Depth. The plan
+  reset tools too, but in the sim every cycle re-bought the whole ladder and the late game stalled;
+  the genre rule already says rebirth keeps tiers.
+- **A dug-out pit can strand a player.** A 14 x 14 site holds only about 30M coins of fossils at
+  x1, and the sim's bot emptied every era its shovel could dig before it could afford the next
+  rebirth or shovel, then stalled for hours. A lift stop whose rock is mostly dug is backfilled
+  with fresh rock, so a player never runs out of rock they can dig.
+- **The 2D prototype models the real site's supply.** A side view shows one 14-block slice, about
+  14x fewer blocks per layer than the 14 x 14 site, so the pit has 14 "lanes" (one slice each) and
+  lift stops pick the freshest lane. That makes the sim's supply match the 3D game.
+- **Pace by shovel purchases, not the first touch of an era.** With HP-gated eras, players reach
+  the next era about one shovel tier early (they dig slowly into it with the old shovel).
+- **A final goal at the bottom:** the bedrock at 350 m only cracks with the last shovel (Mega
+  Scoop), and cracking it opens the Lost Valley (World 2, the first update).
 - Blocks are 6 studs, so one block is one tunnel's height and the camera works. Only blocks that
   touch air exist as Parts. A block's contents come from a pure hash of (seed, x, y, z), so the
   client shows glints and the server rolls the same answer.
@@ -114,6 +127,13 @@ New rows this game added to the checklist: **Collection book** and **Depth bar**
 - Prices are set with reasons and confirmed at Gate D.
 - The prototype is a side-view cross-section, the cheapest honest feel for digging; it is not
   binding on the Roblox build.
+
+**Engine (M1)** (`docs/m1/dig-engine-research.md` in the game repo)
+- Anchored Parts, not Terrain or EditableMesh. The server holds only the seed, the dug set and
+  validation; each client builds its own pit locally as the exposed shell in a window around the
+  player. Pooling, CanTouch off, CastShadow off.
+- About 2,500 live shell parts is the phone target to measure (a guess, not a documented limit).
+  Server Authority is skipped for M1.
 
 ## 5. Numbers
 Planned prices (R$, all ids 0 until launch; prices end in 9 from R$ 19):
@@ -157,7 +177,20 @@ Pacing targets (the test bots' asserts):
 | AFK sifting vs active | 50-70% |
 
 ## 6. Results
-None yet: Gate A pending.
+Gate A pending.
+
+**Prototype sim (2026-12-02)** (5 seeds, 7 h each, test bots only; `prototype/sim.js` in the game
+repo):
+- First fossil 1 s, a find every ~2 s early, first sell 1-21 s, first shovel 48-84 s, first egg
+  found 13-78 s, first dino 21-91 s.
+- First rebirth 2.3-5.4 min, the kept spike after it 5-7 min, Jurassic reached 2-5.5 min.
+- Wide Shovel 11-18 min, Jackhammer 42-62 min, Big Scoop 65-109 min, Drill 100-198 min, the Lost
+  Valley crack 4.1-5.7 h, second rebirth 22-47 min.
+- Bag stints ~45-72 s fresh and ~95-154 s mid.
+- Coins per minute rise with every era (x1, the era's own shovel and bag): 110 / 240 / 900 /
+  3,700 / 19,000 / 130,000 / 450,000.
+- Three near misses: one seed's Jackhammer at 62 min (target <= 60), one lucky-pet seed's Drill
+  at 100 min (target >= 120), one seed's mid stint at 154 s (target <= 150).
 
 ## 7. Risks
 | Risk | Early test |

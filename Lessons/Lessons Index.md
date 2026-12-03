@@ -86,6 +86,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Design and Balance Lessons#A higher tier paid less|A higher tier paid less]]
 - [[Design and Balance Lessons#A spike's tuning number replaced the prototype's|A spike's tuning number replaced the prototype's]]
 - [[Design and Balance Lessons#A short mode with no evolutions|A short mode with no evolutions]]
+- [[Design and Balance Lessons#A dug-out pit stranded the bot|A dug-out pit stranded the bot]]
 
 **Genre design**
 - [[Design and Balance Lessons#Bots passed, the loop wasn't fun|Bots passed, the loop wasn't fun]]
