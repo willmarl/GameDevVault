@@ -78,6 +78,9 @@ Two flat faces in the same plane flicker, and it gets worse while the camera mov
 square on a path, a ring on a floor, a flare on a portal).
 - **Never overlap coplanar faces.** Lift one (0.05+ studs) or merge them into one part.
 - Split a crossing into pieces instead of laying one strip over another.
+- **A plot's rim or border against the world ground is the classic case:** a frame laid flush on
+  the ground flickers all along its edge. Lift the rim above the ground, or cut the ground to
+  the rim's outer edge, so only one face is ever at that height.
 - A coplanar check (any two block faces within 0.05 studs that overlap) runs on every builder in
   the check harness ([[Testing]]).
 - Fix it in shared art modules so every place gets the fix.
@@ -89,6 +92,9 @@ when it is visual only: the hitbox and the rules stay the same, so it adds no ne
 
 > Example (DigPower): arms swing in a wave and gain is per bucket hit; tread marks fade; the
 > purchase flash is a 0.9 s rainbow (0.35 s with reduced motion). See [[DigPower]].
+>
+> Example (DinoDig): the owner's first playtest: "z fighting on dig perimeter and ground of world".
+> The rim of each dig site lay flush on the ground ([[Design and Balance Lessons#Plot rims flickered on the ground]]).
 >
 > Example (HarvestHex): Scythe, Sickle and Thresher first read as identical white rectangles and
 > each got its own shape and colour; a spawn ring flush with the path flickered until it was

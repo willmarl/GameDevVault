@@ -209,6 +209,23 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   with a thin solid strip on the far side; never lock the camera ([[Camera and Controls]]).
 - **Example (RetailHideout):** M2 playtest round, 2026-12-02 (8.6 -> 12.5 studs at the spawn).
 
+### Plot rims flickered on the ground
+- **Symptom:** in the first owner playtest the rim around each dig site flickered against the
+  world ground, worse while the camera moved.
+- **Cause:** the rim's faces lay in the same plane as the ground (coplanar).
+- **Rule:** never overlap flat faces: lift the rim or cut the ground to its edge, and run the
+  coplanar check on the ground and the plot builders, not only on props
+  ([[Juice and Feel#No z-fighting]]).
+- **Example (DinoDig):** place version 7, 2026-12-03.
+
+### Two stands built as one model
+- **Symptom:** the shovel stand and the bag stand looked the same; the owner couldn't tell which
+  sold what.
+- **Cause:** one stand model was reused for both kinds of station.
+- **Rule:** stations of different kinds never share one model; each gets its own silhouette,
+  colour and sign ([[World and Level Layout#The hub]]).
+- **Example (DinoDig):** place version 7, 2026-12-03.
+
 ### Old primitives on display models
 - **Symptom:** the Yard's display excavators still had the old blocky bucket.
 - **Rule:** display and shop models use the same builder as the equipped one

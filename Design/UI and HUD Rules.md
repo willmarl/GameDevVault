@@ -35,6 +35,13 @@ to build, StudKit's docs say how it looks. Feel (motion, pops, confetti, sound) 
 | Corners | Phone bottom corners stay empty (thumbstick, jump) |
 
 Rules:
+- **Every left-nav button gets its own hue family,** not only "neighbours differ". Two oranges
+  and a gold read as one colour at a glance, so check the whole column: no two buttons in the
+  same family (red / orange / gold / green / aqua / blue / purple / magenta). Pick the hue from
+  the button's meaning, and keep that meaning's hue the same in its window header
+  (StudKit `docs/STYLE.md` 4.1).
+  > Example (DinoDig): the Fossil Book, Menu and Shop buttons shared similar backgrounds; the
+  > owner asked for more diverse colours ([[DinoDig]]).
 - **Live-ops never go in the left nav.**
 - **The Shop button opens the Robux shop,** as in reference games.
 - **Every currency chip has a small "+"** that opens the shop on that currency. The whole chip
@@ -85,6 +92,11 @@ Rules:
   header's size (48 pt+ on touch), not only the far corner.
 - **Cards behind any list** shown over the 3D world (odds, rewards): text on raw gameplay is
   unreadable. Panels over the world use the kit's card style.
+- **Shop menus for tiered upgrades are roomy,** not a tight list. Show the next tier as a hero
+  with a compare against the current one (before -> after), keep the whole ladder visible
+  (owned, next, locked), and give the buy button its own space with the reason under it when
+  disabled (StudKit `docs/MENUS.md` 1.24).
+  > Example (DinoDig): the owner: the menu for buying a bag and a shovel is tight.
 - **Inventories** are a scrollable cell grid with a header (3/3 equipped, storage left), buyable
   slots, and the combined multiplier of what's equipped.
 - **Crate and roll windows:** crates themed by tier (for example wooden, steel, golden), an Auto button that opens one at a time until the currency runs

@@ -15,6 +15,11 @@ mechanic shown once, then get out of the way.
 4. The guide stops once the core loop has been done once. Don't keep guiding after that.
 
 ## Rules
+- **Hand-hold from the very first second,** not only with hints once the player is already at
+  the activity. A new player who doesn't know what to do leaves. From spawn: a path to the first
+  action, one step at a time (each step names one thing to do), and an objective tracker that
+  always shows the current step. Nothing is assumed known. The tracker is a small panel, not
+  the banned top-centre "next goal" text below.
 - **Guide each core mechanic once,** including the ones that come later (a prestige reset, a
   meta shop, a mode picker). A mechanic the guide skips is one most players never find.
 - For a mechanic players miss, add a guide step plus a pulse (a glow ring on its button) until
@@ -43,6 +48,11 @@ mechanic shown once, then get out of the way.
 > zone 3 but only 9% did the cheap first rebirth. The fix was a banner step ("Get 10 wins to
 > Rebirth: x2 Strength! n/10", then "Rebirth now") and a pulsing Rebirth button until the first
 > rebirth ([[DigPower]], [[Design and Balance Lessons]]).
+>
+> Example (DinoDig): at the first playtest the owner found the onboarding poor: no hand-holding at
+> the very beginning of the game about what to do. The guide only hinted once the player was
+> already digging; the fix starts it at spawn with a path to the first dig, one step at a time,
+> and an objective tracker ([[DinoDig]]).
 >
 > Example (HarvestHex): ground arrows lead from the Hub spawn to the match pads on a first visit;
 > a top-centre Play button walks you to the nearest free pad ([[HarvestHex]]).

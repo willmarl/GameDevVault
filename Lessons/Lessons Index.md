@@ -107,6 +107,8 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Design and Balance Lessons#Flicker on flat ground, twice|Flicker on flat ground, twice]]
 - [[Design and Balance Lessons#World labels on top of each other|World labels on top of each other]]
 - [[Design and Balance Lessons#The machine sound slowed as power grew|The machine sound slowed as power grew]]
+- [[Design and Balance Lessons#Plot rims flickered on the ground|Plot rims flickered on the ground]]
+- [[Design and Balance Lessons#Two stands built as one model|Two stands built as one model]]
 - [[Design and Balance Lessons#Old primitives on display models|Old primitives on display models]]
 - [[Design and Balance Lessons#Three egg tiers in one menu|Three egg tiers in one menu]]
 

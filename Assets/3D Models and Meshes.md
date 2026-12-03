@@ -7,7 +7,8 @@ From primitives in code to uploaded meshes, and the animation rules that make th
 
 ## Primitives first
 - MVP models are built from Parts in code (a vehicle body of 60-120 parts, foes with moving legs
-  and tails). Good enough through launch.
+  and tails). Good enough for the prototype and for small props, but **hero models get real
+  detail before the first owner playtest** (see below).
 - Give every part a mesh may replace later a **named attachment** (e.g. `TurretPivot`,
   `BoomBase`, `BucketTip` on a machine), so a mesh swaps in without code changes.
 - Rule: **one builder per model.** Shop displays, yard displays and the equipped version all come
@@ -15,6 +16,23 @@ From primitives in code to uploaded meshes, and the animation rules that make th
   a display.
 - Shop and product viewports show the **real model with an outline** and its quality details,
   never a primitive stand-in.
+
+## Hero models need detail early
+"Primitives are good enough through launch" is too strong for the models the player looks at
+most. A hero model is a building or station on the hub's main sight line (the shop, the museum, a
+tool stand, a nest). Bare boxes read as unfinished at the first owner playtest.
+- Build hero models in code with real detail: a silhouette (roof, trim, awning), a few layered
+  parts per feature, a sign and props around them, still from one builder per model.
+- Minor props and far scenery can stay simple.
+- **Organic props** (shrubs, cacti, rocks, a skeleton) can come from Roblox's own AI mesh
+  generation in Studio. *Trial status: being trialled on one prop first, with Parts as the
+  fallback if it doesn't hold up; no results yet, so don't plan around it.* A trial prop still
+  gets the named attachments and the checks below.
+
+> Example (DinoDig): at the first playtest the owner judged the museum and the stands that hold
+> the shovels and bags primitive and asked for more model detail. Detailed Part builds for those
+> and an AI-mesh trial for the organic scenery were the fix ([[DinoDig]],
+> [[Design and Balance Lessons#Old primitives on display models]]).
 
 ## Generated meshes -> uploaded Models
 For shapes made in code (rocks, a tool head) that must work on phones ([[Performance and Mobile]]):

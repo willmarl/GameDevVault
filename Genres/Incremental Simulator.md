@@ -231,6 +231,14 @@ General hub rules are in [[World and Level Layout]]. For this genre:
   east, misc (pets, spin wheel, free-rewards chest, leaderboards) south, the event plaza in the
   middle. Leave empty plots for later features.
 - **The AFK area is always there,** not a first-session extra.
+- **The AFK area fits the game's theme.** It is the game's own verb in a safe place (a sifting
+  sandbox for a dig game, a practice field for a harvest game), not a generic AFK pit that
+  could belong to any game.
+- **Mini games open from a button that appears only inside that area,** never on the main HUD.
+  A HUD button for something you can only do in one place is clutter everywhere else.
+  > Example (DinoDig): the owner: the AFK area wasn't fitting the theme; a sifting or sandbox
+  > area to practise digging would, with the mini games only a button that shows inside it.
+  > Built as the Sifting Sandbox ([[DinoDig]]).
 - **Track zones as strips with consistent buffers:** [6 empty, 4 win pad, 6 empty] floor squares,
   the same at every tier, with room for two vehicles side by side.
 - Floating zone labels (name + HP) ahead of the player, never clipped by the ceiling.

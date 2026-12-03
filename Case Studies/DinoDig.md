@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: Gate A passed 2026-12-02; M1 merged; M2 (dinos, powers, guide) in progress
+status: Gate A passed 2026-12-02; M1-M5 merged; M6 (the owner's playtest fixes) in progress
 ---
 # DinoDig
 
@@ -267,6 +267,27 @@ homelab, no text). The player-facing name is **Dino Dig Down** (`docs/m5/name.md
 so names one word from it were out). On master 3,473 Lune checks pass and the Studio smoke passes 20/20 features. What
 is left is the owner's batched list: publish, listen to the sounds, a yes to create 28 store items off sale and to
 apply the store page, the rating clicks, recording the trailer, and launch.
+
+**M6: the owner's playtest (2026-12-03):** the first human playtest of the Roblox build (place version 7). The
+critique, one line each:
+- The shovel stand and the bag stand share one model, so they can't be told apart.
+- Z-fighting where the dig-site rims meet the ground.
+- The world is empty: no shrubs, buildings or backdrop.
+- The AFK area doesn't fit the theme; wanted a sifting sandbox to practise digging, with the mini games
+  only a button inside it.
+- The map layout is poor: the nests are spaced apart and a corner site is a long walk from the hub; a Shop
+  teleport would help.
+- The museum and the stands are primitive models.
+- The left-nav buttons (Fossil Book, Menu, Shop) share similar colours.
+- No hand-holding at the very start of the game.
+- The shovel and bag shop menu is tight.
+
+Decisions: **art route** = detailed Part builds in code for the museum, stands and nests, plus organic props
+(shrubs, cacti, rocks, a skeleton) from Roblox's AI mesh generation, trialled on one prop first, with Parts as
+the fallback; **layout** = the 12 sites in a horseshoe round a compact hub, a top-bar Shop teleport, and the
+three nests side by side. The fixes are being built now, one lane per branch (`m6-*`). The rules are on
+[[World and Level Layout]], [[Juice and Feel#No z-fighting]], [[3D Models and Meshes#Hero models need detail early]],
+[[UI and HUD Rules]], [[Onboarding and First Minute]] and [[Incremental Simulator]].
 
 ## 8. What we'd do differently
 - Give every funnel event an on-screen moment in the same build. In M1 the egg was found and logged, but nobody
