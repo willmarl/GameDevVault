@@ -65,6 +65,16 @@ Not for EngineerLab: that lab ignores this vault's rules (see the `engineer-lab`
 - **Game hats or gear on the head replace avatar hats only** and keep the avatar's hair. Hair
   clipping through the hat is fine. ([[HarvestHex]] uses hats as characters.)
 
+## Taste: what makes a game worth making
+- **The fantasy is the hands-on verb.** If the pitch is "hide in a store", the game is choosing a
+  spot and building it, not an assigned base ([[Design Process#Before the plan: the cheap checks]]).
+- **A hook a kid would retell,** not a competent copy of a common Roblox loop: the owner parks a
+  game that "works but is generic".
+- **One game per genre across the workspace:** don't steer a new game into a genre another game
+  owns (SpiritDrift is the open-world RPG).
+- **Challenge means harsh:** guards, hazards and timers start strict.
+- **Big maps:** a real-place theme at real scale or bigger.
+
 ## Standing rules that live on other pages
 Each rule below is stated once, on its canonical page. Read that page when building the system.
 

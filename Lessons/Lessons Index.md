@@ -140,6 +140,9 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Design and Balance Lessons#A timer row showed only as many as fit|A timer row showed only as many as fit]]
 - [[Design and Balance Lessons#A reset wiped a big balance without a word|A reset wiped a big balance without a word]]
 
+- [[Design and Balance Lessons#A hiding game abstracted its hiding|A hiding game abstracted its hiding]]
+- [[Design and Balance Lessons#A working prototype with no hook|A working prototype with no hook]]
+
 ## [[Monetization and Policy Lessons]]
 
 **Leaderboards**

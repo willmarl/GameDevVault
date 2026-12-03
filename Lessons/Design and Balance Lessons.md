@@ -388,3 +388,23 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   the reset (gear that's kept, pets) and points the way there, with the reset still one tap away
   ([[Incremental Simulator]]).
 - **Example:** DinoDig M3, 2026-12-02.
+
+### A hiding game abstracted its hiding
+- **Symptom:** RetailHideout passed Gate A and two milestones (solo loop, PvP stealing) were built;
+  at Gate B the owner said the map was small, the guards too lenient, and "the fun part of hiding
+  in a store is thinking where is a good hiding space, needing to boxes around and hide behind it
+  ... im starting to have doubts of the game loop now". The game was scrapped.
+- **Cause:** the plan turned the fantasy's verbs (pick a spot, move boxes, climb shelves) into
+  auto-assigned hideouts and saved loot; the 2D prototype couldn't show the spatial verb anyway.
+- **Rule:** list the fantasy's hands-on verbs before planning and keep them as verbs; prototype a
+  spatial verb in a Studio gray-box ([[Design Process#Before the plan: the cheap checks]]).
+- **Example:** RetailHideout, 2026-12-02 to 12-03.
+
+### A working prototype with no hook
+- **Symptom:** SailHome went through three Gate A rounds in about 5.5 hours; the third prototype
+  worked and the owner said "the demo works but this is generic game", and parked it.
+- **Cause:** the pitch had a theme and an upgrade ladder but no twist; the hook was asked for only
+  after the owner's doubt.
+- **Rule:** the hook test comes before any prototype; no hook, no prototype
+  ([[Design Process#Before the plan: the cheap checks]]).
+- **Example:** SailHome, 2026-12-02.

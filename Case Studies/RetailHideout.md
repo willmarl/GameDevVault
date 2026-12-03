@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: in progress; Gate A passed 2026-12-02, M1 and M2 built, waiting at Gate B
+status: scrapped 2026-12-03 after Gate B (the hiding was abstracted into assigned hideouts; map too small; the owner doubted the loop). Lessons: Design Process, "Before the plan"
 ---
 # RetailHideout
 

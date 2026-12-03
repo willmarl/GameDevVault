@@ -32,6 +32,11 @@ teleports, reserved servers) is on [[Multiplayer and Places]]; rendering budgets
 > were spaced apart. The fix: the 12 sites round a compact hub, the nests side by side, and a
 > top-bar Shop teleport beside "Dig site". See [[DinoDig]].
 
+- **A real place is sized from the real thing.** When the theme is a real place (a supercenter,
+  a school, a mall), take the plan's dimensions from a real floor plan (a big supercenter is
+  about 460 x 460 studs), then stylize. RetailHideout's 240 x 184 stud store read as "way too
+  small" next to the owner's picture of a Walmart.
+
 ## The hub
 - Small and basic. It holds the stations, not a second game.
 - **Reserve the centre** for one big moment: an event plaza, a boss portal, a PVP arena. Nothing

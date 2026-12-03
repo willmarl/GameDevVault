@@ -40,6 +40,9 @@ levels up from this skill (`<vault>/Skills/plan-roblox/`; resolve the junction t
 1. **Pitch:** one line, the fantasy, the genre, the reference games by *mechanic*. Original: no
    names, art, characters or levels copied from a specific game, and no one else's IP (`Genres/Genre Index.md`, "Picking a genre").
    Propose 3 working titles; the final name waits for Gate D.
+   **First pass the cheap checks** in `Design/Design Process.md` ("Before the plan"): the
+   one-sentence hook a kid would retell, the fantasy's hands-on verbs kept as verbs, the genre
+   free in the workspace. No hook: offer 2-3 twists or park it; don't plan around it.
 2. **Core loop:** what the player does every 10 s, every minute, every session; the number or
    goal that always goes up (the genre page names it: the stat in a simulator, the run timer
    and level in a roguelite, the stage in an obby).

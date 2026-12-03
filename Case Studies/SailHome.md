@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: parked 2026-12-02 after three Gate A rounds (v3 water speed obby worked but felt generic: no hook)
+status: scrapped (parked 2026-12-02 after three Gate A rounds: v3 water speed obby worked but felt generic, no hook)
 ---
 # SailHome
 

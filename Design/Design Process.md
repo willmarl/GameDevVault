@@ -38,6 +38,25 @@ Label options with letters and numbers so a short reply is unambiguous.
 - Look for an owner-supplied kit, model or `.rbxl` first (a downloaded UI pack, a mockup)
   before making one from scratch.
 
+## Before the plan: the cheap checks
+Two games were scrapped after hours of agent work for reasons a one-paragraph pitch would have
+shown ([[RetailHideout]], [[SailHome]]). Run these, in order, before the plan file:
+1. **The hook test.** Write the pitch as one paragraph and answer: what would a kid retell in one
+   sentence (the twist on a familiar loop)? What is the thumbnail moment? Which familiar loop
+   carries it? Is the genre free in the workspace (one game per genre: don't steer into a genre
+   another game owns)? Can the content be built? **No hook, no prototype:** offer 2-3 twists or
+   park the idea. SailHome's water obby worked and was parked as "generic game".
+2. **The fantasy's verbs.** List what the source fantasy shows a player doing with their hands
+   (the YouTube video, the toy, the movie scene). Those actions are the core verbs. Flag any plan
+   row that turns one into a menu, an auto-assigned slot, a timer or a number: RetailHideout's
+   "hide in a store overnight" became auto-assigned hideouts with saved loot, and the owner said
+   the fun part was choosing a spot, moving boxes, climbing shelves and bringing pillows.
+3. **Reference games by what you do every second**, two of them, so the owner can say "not that".
+4. **The owner's picture of the tension** in a challenge game, in one question ("point blank
+   means caught at once?"); default to harsh. RetailHideout's guards were made stricter three
+   times.
+5. Then the feel prototype (below), then the plan.
+
 ## Prototype cheaply
 1. **HTML prototype** for the core idea: one file, a proof of concept. Drive it headlessly (a
    `window.<Game>` state object and an `update(dt)` loop) so a bot can check its balance
@@ -50,6 +69,9 @@ Label options with letters and numbers so a short reply is unambiguous.
    does every second) and have the owner play it before writing the economy sim or tuning
    numbers. Bots check pacing; they can't tell whether the verb is fun. If the verb is one
    steering axis plus a passive number check, there are no choices to feel.
+5. **A spatial verb gets a Studio gray-box, not a 2D HTML page.** Climbing, stacking, hiding
+   behind things, building a spot: a top-down HTML prototype can't show whether they're fun.
+   Gray parts in Studio with the real character controller are the 10-minute prototype there.
 
 > Example (SailHome): the first prototype passed all 19 pacing targets and was rejected at Gate A
 > as "restricted" and "repetitive". Two quick feel prototypes of the verb came next. See
