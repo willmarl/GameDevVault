@@ -55,8 +55,24 @@ image to 1024 px.
 `execute_luau` in Edit with Studio API access on. Example: a feedback store with one key per UTC
 day (`"Day_" .. utcDay`) ([[Analytics and Data]]). Turn the access off again after.
 
+## Publishing a place (an owner API key)
+Studio MCP can't send a `.rbxl`, but the Place Publishing API can, with an API key the owner makes
+once: Creator Hub > Open Cloud > API Keys, the experience's **universe-places: write** permission (no
+IP limit, or the PC's IP). The key lives in `~\.opencloudpi-key.txt`, never in a repo, never
+printed. Then the agent publishes each place itself, so the owner no longer has to after each round:
+```
+POST https://apis.roblox.com/universes/v1/{u}/places/{p}/versions?versionType=Published
+x-api-key: <the key>      Content-Type: application/octet-stream      body: the .rbxl file
+```
+Reply `{"versionNumber": N}`. `versionType=Saved` makes a version without publishing it. A bad publish
+is undone in the Creator Hub (the place > Version History > Restore). Rebuild from the committed
+branch right before publishing, and publish every place of the game in the same round.
+> Example (SpiritDrift, 2026-12-02): the owner added the key; main place version 16 and race place version
+> 8 were published from `build/` with curl, the key read from the file into a shell variable.
+
 ## Not in Open Cloud (dashboard or owner only)
-Creating a universe or adding places, publishing a `.rbxl`, genre and subgenre, promo text, the
+Creating a universe or adding places, publishing a `.rbxl` through Studio MCP (an owner API key can:
+above), genre and subgenre, promo text, the
 video upload (3 a month), the maturity questionnaire, making the game public, earnings,
 moderation, collaborators. Dashboard pages can be filled by the agent in the built-in browser with
 the owner signed in and the owner's yes ([[Game Details Form]], [[Content Rating]]).

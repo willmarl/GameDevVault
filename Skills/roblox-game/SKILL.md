@@ -186,9 +186,11 @@ permission toggles, and recording the trailer shots (one Dev panel button each).
 After the one-time setup, agents do the rest through `open_cloud_invoke` (load
 `rbx-open-cloud-usage` and `rbx-permissions` first, and get the owner's yes for anything public
 or that can't be undone):
-- NOT place files: `open_cloud_invoke` can't send a `.rbxl` (asset types only), so the owner
-  publishes each place from Studio (File > Publish to Roblox As > the game > the place). Batch
-  every code change before asking, so they publish once per round;
+- place files only with an owner API key: `open_cloud_invoke` can't send a `.rbxl` (asset types
+  only). With the key in `~\.opencloudpi-key.txt` the agent publishes each place itself (Place
+  Publishing API, `Assets/Open Cloud Recipes.md#Publishing a place`); without it the owner publishes
+  each place from Studio (File > Publish to Roblox As > the game > the place). Either way, batch
+  every code change so each round publishes once;
 - the title and description (Universes), the server size (Places);
 - the icon and page thumbnails (Assets `updateMask=icon` / `previews`), homepage thumbnails
   (Thumbnail Personalization);
