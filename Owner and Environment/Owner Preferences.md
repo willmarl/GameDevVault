@@ -75,7 +75,10 @@ DigPower's, never a flat placeholder graphic. The owner: "why does the gift logo
 like something you made. should use icon just like excavator game has".
 
 **Camera and controls** ([[Camera and Controls]]): a free 3D camera by default, a fixed view
-only when the game is built for one, stated in the plan.
+only when the game is built for one, stated in the plan. **Building too:** no fixed top-down
+build view; keep the free camera, snap to the grid, and show the ghost translucent blue where it
+can go and red where it can't. The owner (ToyFactory, 2026-12-02): "i dont like how when building
+it fixed top down view, i want it be free form camera".
 
 **Feel** ([[Juice and Feel]]): floating world text with gradients, fancier VFX on paid items,
 distinct weapon looks, animate only with a target in front.

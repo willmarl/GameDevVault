@@ -19,7 +19,7 @@ Working titles (final at Gate D): Toy Factory Tycoon, Playroom Factory, Wind-Up 
 | Question | Answer |
 |---|---|
 | Wipes | **W1**: home factories never wipe; 2-week seasons reset the Build-Off ladder, rotate challenges and carry a season pass |
-| Camera | **C1**: free 3D walking; build mode tilts to a top-down grid over the plot |
+| Camera | **C1**: free 3D walking; build mode tilts to a top-down grid over the plot. **Changed 2026-12-02 (before Gate B), owner:** "i dont like how when building it fixed top down view, i want it be free form camera". Build mode now keeps the free camera, snaps to the grid, and shows a translucent blue (can place) or red (can't) ghost |
 | First version | **V1**: home factory and Build-Off together (one shared build system) |
 | Fantasy | **F1**: a tiny wind-up toy in a giant playroom |
 | Theme overlap | **T2** (asked because [[BuildMarbleRun]] is also tiny toys on a play mat in a giant bedroom): keep the playroom and treat both games as one "toy world" brand: shared art and props where they fit, cross-promotion through the studio group. Accepted cost: the two store pages look alike, so the thumbnails lead with what differs (belts and machines here, marble runs there) |

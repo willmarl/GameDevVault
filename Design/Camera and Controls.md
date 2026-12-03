@@ -22,6 +22,7 @@ a touch thumbstick and a gamepad.
 | Tycoon / idle | Free 3D third person | Walk to buttons and pads | research, not yet tested by us ([[Tycoon and Idle]]) |
 | Tower defense | Fixed or orbit camera from above the map | Tap to place and upgrade | research, not yet tested by us ([[Tower Defense]]) |
 | Shooter | First person or over-the-shoulder with mouse lock | Aim with the mouse or right thumb, fire button on touch | research, not yet tested by us ([[Shooter and Combat]]) |
+| Factory / grid builder | **Free 3D camera, also while building** (owner pick) | Walk and build at once; the ghost snaps to the grid tile under the mouse or finger, translucent blue = can place, red = can't; touch: tap places, quick drag turns the camera, hold then drag lays a belt line | ToyFactory, 2026-12-02: built with a fixed top-down build view; the owner dropped it for the free camera before Gate B |
 | Physics-gun objective shooter | **First person only** (owner pick) | Mouse aim; the wheel is the hold distance, so no camera zoom | HaulBrawl, Gate B 2026-12-02: built with both views, the owner scrapped third person |
 
 ## Rules
