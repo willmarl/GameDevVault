@@ -62,12 +62,18 @@ N/A: rebirth (nothing wipes), pity and paid random items, big roster, run length
 - **One place, 6 plots a server,** the arenas at the plaza edge.
 - **Items are data on a ~5 Hz server tick,** drawn by clients near the camera; one pure
   `FactorySim` module shared by the server, the scorer, the offline estimate and the bots.
-- **Offline production:** 50% of the saved steady rate, up to 8 h.
+- **Offline production:** 50% of the saved steady rate, up to 8 h. M3 retune (balance review): one
+  absence is also capped at about the next big buy (the next ring, else the next Mk tier), kept
+  between 15 and 45 min of income; the free pay stops at half the cap and the paid x2 pays it
+  again, so the x2 is always a real double and a night away never beats an hour of play. The
+  saved rate counts passes only (no timed x2 or friend boost).
+- **Late Coin sink = Gold (Mk4) machine tier,** not cosmetics: it is the only sink that turns Coins
+  back into Order progress, so x2 still matters at Tier 4, and it needed no save change.
 
 ## 5. Numbers
 Planned prices (R$, all ids 0 until launch): Starter Pack 49; x2 Coins 149; x4 Coins (needs x2)
 249; VIP 349; bundle anchor 749; Speedy Wind-Up 129; +3 blueprint slots 79; Coin packs
-29 / 99 / 399; x2 Coins 30 min 39; Offline x2 25; Toy Box Pass (2-week season) 149; Robux skins
+29 / 99 / 399; x2 Coins 30 min 39; Offline x2 29; Toy Box Pass (2-week season) 149; Robux skins
 49-199; private server 49 a month.
 
 Pacing targets: first machine under 10 s, first sale under 60 s, first tech 3-5 min, tier 2 at
@@ -87,6 +93,18 @@ Pacing targets: first machine under 10 s, first sale under 60 s, first tech 3-5 
 - It took four AI playtests and four fix waves before a new player could reach the first tech by
   sight alone (see section 7).
 
+**M2 Build-Off, built 2026-12-02:** 2934 checks, 82 mutants; weekly rotating challenges with
+star thresholds from a calibration bot; a live match needs 2+ players who each earned a star.
+
+**M3 home progression, built 2026-12-02** (run alongside Gate B at the owner's word):
+- Plan size reached: 12 pieces, 20 recipes, 11 Orders; Mk2 / Mk3 / Gold tiers with an Upgrade
+  tool; Orders window and plaza board; x4 pass, income-sized packs, the offline cap; TP buttons,
+  toy train, feedback mailbox.
+- 4143 checks, 140+ mutants, parity exact. Pacing on every target: Tier 2 23:28 (x2 Coins 23.6%
+  sooner), Tier 3 2h04, Tier 4 9h45 (x2 23% sooner); the guide bot's longest wait 2:58.
+- The AI playtest found no blockers and no script errors; 3 should-fixes (chips off the window,
+  board text behind its own part, a stale hint) and 8 nits, fixed in one wave.
+
 ## 7. What we'd do differently
 - **Write the first-loop guide and draw the resource patches in the first wave, not after the
   playtest.** The first AI playtest sat at 0 Coins for 4 minutes: nothing showed where to mine or
@@ -99,6 +117,15 @@ Pacing targets: first machine under 10 s, first sale under 60 s, first tech 3-5 
 - **Test the guide with a bot that uses the real input rules.** The guide bot first planned
   ideal routes and passed while the AI player rerouted; it now releases drags through build mode's
   own `release` function.
+- **Run the balance review before the late-content builder starts.** In M3 it ran alongside, so
+  the sink and offline notes had to be sent to builders mid-run and a separate builder fixed the
+  offline rules.
+- **A content builder told to stay out of other features leaves the integration broken.** Two new
+  machines made the hotbar 11 slots and broke 7 checks in buildmode, guide and plots; a follow-up
+  builder did the UI. Plan the integration step (or give the content builder those files) up front.
+- **The mutant tool had blind spots:** checks that loaded UI modules from `src/` instead of the
+  mutant's copy could never fail, and a check that crashed counted as a catch. Both fixed in M3;
+  worth checking in any StudStart game's mutant runs.
 - **The playtester's "button did nothing" was the click offset again** (also HarvestHex): it cost a
   fix round. The rule is now in the [[AI Playtester]] page.
 
