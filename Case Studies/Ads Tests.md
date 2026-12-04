@@ -13,18 +13,18 @@ the Ads API (Open Cloud `ads-management/v1`: `campaigns:validate`, then create) 
 confirmed the amount. The ad account is billed to a card, separate from
 buying Robux.
 
-| | [[DigPower]] | [[HarvestHex]] | [[SpiritDrift]] |
-|---|---|---|---|
-| Runs | 2026-11-23 11:24 to 11-27 23:59 Pacific (ended 11-28 07:59 UTC) | 2026-11-29 21:00 to 12-04 07:59 UTC | 2026-12-03 22:52 to 12-05 07:59 UTC ($5/day x 2: **$10**) |
-| Bid | default | automated | automated |
-| Creatives | hero, +1 numbers, crate | hero, level-up cards, the Reaper | hero drift, recruit spirits, boss |
-| Spent | $22.64 | running | running |
-| Impressions / clicks | ~53.6K / ~1.27K (2.4% CTR) | | |
-| New players | ~744 (~$0.03 each) | | |
-| D1 retention | 3-6% | | |
-| Session length | 6-8 min | | |
-| Revenue | R$ 392 | | |
-| Ledger in the repo | `docs/ads.md` | `docs/ads.md` | `docs/ads.md` |
+| | [[DigPower]] | [[HarvestHex]] | [[SpiritDrift]] | [[DinoDig]] |
+|---|---|---|---|---|
+| Runs | 2026-11-23 11:24 to 11-27 23:59 Pacific (ended 11-28 07:59 UTC) | 2026-11-29 21:00 to 12-04 07:59 UTC | 2026-12-03 22:52 to 12-05 07:59 UTC ($5/day x 2: **$10**) | 2026-12-04 15:51 to 12-09 07:59 UTC ($1/day x 5: **$5**) |
+| Bid | default | automated | automated | automated |
+| Creatives | hero, +1 numbers, crate | hero, level-up cards, the Reaper | hero drift, recruit spirits, boss | the dig, the hatch, the Magma Crust |
+| Spent | $22.64 | running | running | running |
+| Impressions / clicks | ~53.6K / ~1.27K (2.4% CTR) | | |  |
+| New players | ~744 (~$0.03 each) | | |  |
+| D1 retention | 3-6% | | |  |
+| Session length | 6-8 min | | |  |
+| Revenue | R$ 392 | | |  |
+| Ledger in the repo | `docs/ads.md` | `docs/ads.md` | `docs/ads.md` |  |
 
 ## DigPower (2026-11-23 to 11-27)
 - **Why:** seed real players for Roblox's recommender, reach the 100 highly engaged players that
