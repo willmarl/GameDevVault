@@ -35,6 +35,17 @@ one list; dashboard work done by the agent in the browser; pricing and the name 
 What still cost prompts: the setup (5 messages), status questions (6: now answered in every
 report), look and layout taste (now a look review), and per-step yeses (now standing policies).
 
+## The forecast (2026-12-03)
+- **Next game, with today's rules:** about 8-12 owner messages (the pitch, one setup message, the
+  hook check, a playtest list or two, go live, the ad amount).
+- **Once preflight, agent-recorded trailers and the look review are proven:** about 4-5 touches:
+  the pitch, a 2-minute "does this hook grab you?", one setup sitting, one playtest list, go live
+  with the ad amount.
+- **Not zero, on purpose:** Roblox has no API to create a game; going public and spending money
+  stay the owner's; and fun is the owner's call (two of four recent games were scrapped for
+  reasons only the owner caught). Cutting the hook check or the playtest saves one message and
+  can cost hours on a game that gets scrapped.
+
 ## Code that makes the next game cheaper
 - `lune run preflight`: one check of the one-time setup (the Open Cloud key and its scopes, the
   Studio MCP reachable, the repo remote, the browser signed in to Creator Hub, the group role),
