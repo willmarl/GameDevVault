@@ -87,7 +87,11 @@ it: `git worktree remove` follows the link and empties the main checkout's copy.
 - Never `git commit -a`; add files by name. Never prune, clean or stash worktrees.
 - Commit a WIP checkpoint early and after each finished file.
 - Run `lune run tools/check` until it passes with 0 failures, and `rojo build` each project.
-- Pass the RAM gate before opening Studio; end your own Studio with `Stop-Process`.
+- Pass the RAM gate before opening Studio. Close your own Studio with `Stop-Process` the moment
+  you aren't looking at it: while you edit code between rounds, before notes and commits, and when
+  done; never leave it sitting in Play. The orchestrator checks for idle Studios at each merge.
+  > Example (GemMine, 2026-12-05): with three builders' Studios open, the owner said "make sure
+  > youre closing windows that arent being used".
 - Questions come back to the orchestrator, never to the owner ([[Working with the Owner]]).
 - The report: the commit hash, the files changed, the check counts, what a Studio check should
   look at (with the dev commands that set up each state), **what is not verified**, and anything
