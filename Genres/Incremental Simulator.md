@@ -70,6 +70,9 @@ General ladder, prestige and level rules are in [[Progression Systems]]. For thi
 - A HUD button that opens a Before -> After window, never a place in the world.
 - Resets the main stat and the level; **keeps wins,** tiers, pets and the current world (the
   player lands in that world's hub).
+  > Example (GemMine): its rebirth closes the zone gates. Paid again in full, the re-climb took
+  > 29-89% of each life in the pacing model; a gate opened in an earlier life now reopens in one
+  > buy at 8% of its price. If a rebirth takes ground back, make the old ground cheap. See [[GemMine]].
 - The first rebirth is cheap so everyone learns it in minutes (about 10 wins, from a level cap
   of 10). The second costs much more (DigPower: ~300 wins), then a formula, rounded
   ([[Economy and Balance]]).
