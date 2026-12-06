@@ -37,7 +37,9 @@ permission round trips (in SpiritDrift the owner reopened the place and granted 
 5 times). Scopes for a whole game: `asset` read/write, `universe` and `universe.place` write
 (publishing), `game-pass` and `developer-product` read/write, `universe.analytics` read, `ad.campaign`
 read/write and `ad.billing` read if an ad test is planned. Check it with `introspect` (below).
-A place publish that answers `409 Server is busy` goes through on a retry every 45 s.
+A place publish that answers `409 Server is busy` goes through on a retry every 45 s, unless the place
+has Team Create on and is open in Studio: then turn Team Create off first
+(`PATCH /legacy-develop/v1/universes/{u}/teamcreate`, `{"isEnabled": false}`).
 The owner can make a **user** API key (Creator Hub > Open Cloud > API Keys; Roblox advises user
 keys over group keys). Agents read it from `~\.opencloud\api-key.txt` (the same key publishes
 places: "Publishing a place" below), send it as the `x-api-key` header, and never print or commit it.
@@ -51,6 +53,12 @@ places: "Publishing a place" below), send it as the `x-api-key` header, and neve
   the image id (no decal step).
 - **Keep a ledger** of uploads (file hash -> asset id) and skip a file already in it: audio
   uploads are limited per month.
+- **Badges for free:** each universe gets a free badge quota (5 a UTC day in 2026); read it at
+  `GET https://badges.roblox.com/v1/universes/{u}/free-badges-quota` (public, no key). Create with
+  `POST /legacy-badges/v1/universes/{u}/badges`, multipart `name`, `description`,
+  `paymentSourceType` 1, `expectedCost` 0, `isActive` true and the PNG as `files` (scope
+  `legacy-universe.badge` write). With `expectedCost` 0, Roblox refuses rather than charges once
+  the day's quota is spent. Example: GemMine's `tools/art/make_badges.py` ([[GemMine]]).
 - **Least privilege:** suggest a key with only the scopes the job needs, the one universe, an
   expiry date and the PC's IP. A "select everything" key can delete data stores, ban players,
   run ads and spend Robux on badges.

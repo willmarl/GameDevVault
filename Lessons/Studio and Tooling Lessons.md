@@ -177,7 +177,12 @@ there, not here):
 
 ### Publishing a place said "Server is busy"
 - **Symptom:** the Place Publishing API answered `409 Conflict: Save failed. Server is busy`.
-- **Cause:** Roblox's side, transient.
+- **Cause:** usually Roblox's side, transient. But if the place has collaborative editing (Team
+  Create) on and is open in Studio, the 409 never clears: the edit session holds the place.
 - **Rule:** retry every 45 s in the background; it went through within a few minutes
-  ([[Open Cloud Recipes]]).
-- **Example:** SpiritDrift, 2026-12-03 (main v21).
+  ([[Open Cloud Recipes]]). If it still fails and Team Create is on, turn Team Create off over the API
+  (`PATCH /legacy-develop/v1/universes/{u}/teamcreate` with `{"isEnabled": false}`, scope
+  `legacy-team-collaboration:manage`); that closes Studio's collaborative session, and later API publishes
+  work with Studio open.
+- **Example:** SpiritDrift, 2026-12-03 (main v21), transient. GemMine, 2026-12-04: Team Create on, no
+  retry helped; `tools/dev.py collab off` fixed it ([[GemMine]]).

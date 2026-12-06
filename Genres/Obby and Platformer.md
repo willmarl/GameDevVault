@@ -59,7 +59,7 @@ bottom, the first to the top wins, the timer resets the round.
 | Stage selector (go back to any cleared stage) | Post-launch |
 | Skip Stage product | MVP (below) |
 | Leaderboard | MVP: highest stage (or completions, or best time for a runner) |
-| Badges | Every 5-10 stages plus completion (research; badge uploads cost Robux, check the limit) |
+| Badges | Every 5-10 stages plus completion (a few badges a UTC day are free per game, 5 in 2026, then they cost Robux: [[Open Cloud Recipes]]) |
 | Coins per checkpoint | Optional (research: ~10 per checkpoint), spent on cosmetics |
 | Win room / finish reward | MVP |
 | Daily reward, spin | Post-launch ([[Retention and Live-ops]]) |
