@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: private test build; version 9 published 2026-12-05, waiting for the owner's playtest
+status: private test build; version 11 published 2026-12-06, waiting for the owner's phone playtest
 ---
 # GemMine
 
@@ -12,7 +12,9 @@ the gems to the Ore Bin, the Smelter melts 5 gems into a bar, and bars carried t
 are the only pay. Cash buys upgrades, bigger pushers, Miners who carry bars, and gates to deeper
 zones (20 zones, 21 gems). A free Lucky Drum pays permanent charm levels. Speed levels (+10% each,
 on a big counter at the bottom of the HUD) are capped by rebirth; past zone 20 the Deep Shaft goes
-on without end. Designed 2026-11-29 to 11-30, the full game and a second round built 2026-12-05.
+on without end. Designed 2026-11-29 to 11-30, the full game and a second round built 2026-12-05,
+a third round (the owner's phone playtest notes) 2026-12-06: every miner digs or hauls, six cave
+worlds, zones opened from anywhere, a cleaner phone HUD.
 Not built on [[StudStart]]: it has its own Rojo project, UI kit and dev toolkit.
 
 ### Owner decisions
@@ -24,18 +26,19 @@ Not built on [[StudStart]]: it has its own Rojo project, UI kit and dev toolkit.
 | Gem physics (2026-12-01) | "writing our own gem physics", run on every device, the best quality picked per device |
 | Full game (2026-12-05) | "just complete the whole game and I will test it at the end." |
 | Round 2 (after v8) | belts on every side, both flowing home; ball-like gems; upgrade pictures that match world models that grow; art uploads yes. Skipped: Mine Pass, Workshop automation |
+| Round 3 (after the v9 phone test) | a clear middle of the screen (teleport top right, gift timer on Daily, cash boost a purple circle, station counters at the bottom, a pulsing FULL tape); every owned miner works, the player picks haulers and the rest dig; Garage inside Upgrades; a Rebirth rail button; fire in the smelter and bars you can follow; a new rebirth monument; cave concept 5 of 5, **"Deeper and Stranger"** (the cave changes world every few zones) |
 
 ## 2. IDs and repos
 | What | Value |
 |---|---|
 | Repo | local `H:\Programs\Roblox\GemMine` (git, `master`, no remote) |
 | Universe / place | 10781099172 / 115337751099949, **private**, on the owner's account (created by the owner in Studio: Open Cloud can't create an experience) |
-| Versions | **v9 (2026-12-05)** via `python tools/dev.py publish` (Open Cloud Place Publishing API), visibility untouched; the owner-only Dev menu is on for the test |
+| Versions | v9 (2026-12-05), v10 (2026-12-06, phone fixes), **v11 (2026-12-06, round 3)** via `python tools/dev.py publish` (Open Cloud Place Publishing API), visibility untouched; the owner-only Dev menu is on for the test |
 | Docs | `docs/handoff.md` (the live note, newest first), builder notes `docs/full-game/*.md`, `docs/game-design.md`, `reports/Efficient pushable gem physics.md` |
 | Checks | `python tools/dev.py check` (luau-lsp); pace models `lune run tools/fullgame-pace`, `tools/ladder`, `tools/miners` |
 | Store | 10 passes, 15 products, every id 0 until launch |
 | Badges | 12; 5 made 2026-12-05, 7 on later UTC days |
-| Art and sound | 51 uploads (gem and cave meshes, textures, normal maps) in `tools/art/uploads.json`; 32 sound picks (23 synthesized takes uploaded) |
+| Art and sound | 59 uploads (46 meshes: gems, cave, monument, world props; textures, normal maps) in `tools/art/uploads.json`, all read `Completed` before v11; 32 sound picks (23 synthesized takes uploaded) |
 
 ## 3. What we built vs the checklist
 Against [[Genre Feature Checklist]] (version 9):
@@ -159,6 +162,26 @@ questions wait for the test.
 - **Zones past 5 carpeted into zone 6:** the wire format packed z in 16 bits at 1/64 stud (512 studs
   at most); now 1/16 stud.
 
+**Round 3 (2026-12-06): version 10 the same morning with the phone fixes, version 11 with the
+round.** Seven builders in worktrees (gates, factory, art, hud, miners, cave, windows), then a UI
+review fix pass, merged on a shared base with no lost work. Diggers tuned to 20-24% of the player's
+own push in lives 1-5 (target 25%) by the time a gem pick-up takes (3.3 s). Checked in my own Studio
+and on the Galaxy A06 in the Device Simulator; not yet on a real phone.
+
+**Round 3 bugs and what fixed them**
+- **No gems on the phone:** most likely the gem meshes were still in Roblox's review (Studio always
+  draws your own). Every mesh now loads with a per-device status check and a primitive fallback, and
+  the Dev menu shows how many loaded ([[Studio and Tooling Lessons#Gems drew nothing on the live game]]).
+- **Stuck at belt gaps, so zone 3 (the first rebirth) was out of reach:** an open gate's sign went
+  invisible but stayed solid at head height ([[Roblox Gotchas]]).
+- **Walls flickered:** the next plot's bank started on this plot's wall face, three slabs in one plane.
+- **Thrown off the vehicle at the mouth:** the exit check ran on the first frame of a mount.
+- **The monument's meshes never showed:** `PreloadAsync` was given bare id strings, which it fetches
+  as images; it now preloads `SpecialMesh` instances ([[Roblox Gotchas]]).
+- **A reviewer's wrong claim:** "zone 1 always has gems for a weak digger"; only the newest zone keeps
+  a carpet. Caught by a Studio readout (`diginfo`) before it reached the owner
+  ([[Agent and Workflow Lessons#A reviewer's assumption about the running game was wrong]]).
+
 ## 7. What we'd do differently
 - **Time thousands of pushable items in a spike before building the carpet.** The slice was built on
   native parts and redone at 50-60 ms a frame ([[Performance and Mobile]]).
@@ -175,6 +198,10 @@ questions wait for the test.
 - **Read the free badge quota before skipping badges:** it read 5 a UTC day, so all 12 can be made
   free over three UTC days.
 - **Measure on a quiet machine or a phone:** with 4-6 Studios open the same run swung by 50%.
+- **Check uploads passed review before publishing** (`review_status.py --thumbs`): v9 shipped meshes
+  still in review, and a phone drew nothing ([[3D Models and Meshes]]).
+- **Make hidden parts non-solid and give neighbours' walls a gap:** both bugs passed every Studio
+  test and showed only on the owner's first ride.
 
 ## 8. Reusable code
 Generic, safe to copy into a new game (never its content):
@@ -194,3 +221,7 @@ Generic, safe to copy into a new game (never its content):
 | Sync server and plugin gated by a Workspace attribute; Open Cloud publish; Team Create on and off | `tools/dev.py` (`publish`, `collab`), `tools/studio/GemMineSync.plugin.luau` |
 | Vehicle camera fit | `fitCamera` in `src/client/Mount.luau` |
 | Board value that never overflows: `floor(1000 x log10(1 + x))` | `src/server/Services/Leaders.luau` |
+| Art review check before a publish, no key needed (public thumbnails API, exits 1 unless all `Completed`) | `tools/art/review_status.py --thumbs` |
+| Per-device mesh check with a primitive fallback and a Dev readout | `src/client/AssetCheck.luau`; the `SpecialMesh` preload in `src/client/Monument.luau` |
+| Coplanar-face scan for z-fighting walls (run in Studio Edit) | `tools/studio/zfight-scan.luau` |
+| A "why was each item skipped" debug readout for AI workers (per-reason counts) | `Gems.digInfo` in `src/server/Services/Gems.luau`, `diginfo` in `Debug.luau` |

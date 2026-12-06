@@ -21,6 +21,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 ## [[Agent and Workflow Lessons]]
 
 **Parallel agents**
+- [[Agent and Workflow Lessons#A reviewer's assumption about the running game was wrong|A reviewer's assumption about the running game was wrong]]
 - [[Agent and Workflow Lessons#A milestone built one feature at a time|A milestone built one feature at a time]]
 - [[Agent and Workflow Lessons#Cold subagents re-read the repo|Cold subagents re-read the repo]]
 - [[Agent and Workflow Lessons#A shared base keeps 8 branches merge-clean|A shared base keeps 8 branches merge-clean]]
@@ -75,6 +76,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 
 **Assets**
 - [[Studio and Tooling Lessons#glTF came in rotated and dark|glTF came in rotated and dark]]
+- [[Studio and Tooling Lessons#Gems drew nothing on the live game|Gems drew nothing on the live game]]
 - [[Studio and Tooling Lessons#Owner-uploaded music stayed silent|Owner-uploaded music stayed silent]]
 - [[Studio and Tooling Lessons#A live patch through execute_luau didn't change the game|A live patch through execute_luau didn't change the game]]
 - [[Studio and Tooling Lessons#Studio QA forks ran out of turns with Studio open|Studio QA forks ran out of turns with Studio open]]

@@ -47,6 +47,19 @@ For shapes made in code (rocks, a tool head) that must work on phones ([[Perform
 5. Verify by **reading vertices back**, not by eye. In Studio also check tint (not grey), facing
    (forward) and moving parts (wheels turn).
 6. Ids into `Config/Meshes` and the manifest at once ([[Asset Pipeline Overview]]).
+7. **Before you publish, check every upload has passed Roblox's processing and review.** Studio always
+   draws your own assets, but the live game draws nothing for a mesh that isn't through yet. Ask the
+   public thumbnails API (`https://thumbnails.roblox.com/v1/assets?assetIds=...&size=420x420&format=Png`,
+   no key): `Completed` means through; `Pending` or `InReview` means wait; `Blocked` means rejected. The
+   Assets API's `moderationResult` needs the `asset:read` scope, which upload-only keys lack.
+8. **Keep a primitive fallback for every mesh,** and decide it on the device: preload the meshes on
+   join (`ContentProvider:PreloadAsync` on SpecialMesh or MeshPart instances, with the status callback)
+   and draw the built-in shape for any that fail.
+
+> Example (GemMine): version 9 showed no gems on the owner's phone, while the bins filled and the
+> sounds played. The gem meshes had been uploaded the same day. Version 10 added the preload with a
+> per-device fallback. Round 3 waited for 8 new models to read `Completed` (about 1.5 hours after
+> upload) before publishing (`tools/art/review_status.py --thumbs`).
 
 ## Other routes
 - Tripo or Blender meshes, imported with the Studio MCP `rbx-import-asset` skill onto the same

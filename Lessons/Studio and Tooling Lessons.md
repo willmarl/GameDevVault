@@ -138,6 +138,14 @@ there, not here):
 - **Rule:** pre-rotate x,z to -x,-z and write sRGB colours ([[3D Models and Meshes]]).
 - **Example:** DigPower, 2026-11-23.
 
+### Gems drew nothing on the live game
+- **Symptom:** on the owner's phone, version 9 showed no gems; the bins filled and the sounds played.
+- **Cause (most likely):** the gem meshes were uploaded that day and hadn't passed Roblox's
+  processing and review. Studio always draws your own assets, so every Studio test passed.
+- **Rule:** check every upload reads `Completed` before publishing, and keep a per-device primitive
+  fallback ([[3D Models and Meshes]]).
+- **Example:** GemMine, 2026-12-05 (v9), fixed in v10; round 3 waited about 1.5 hours for 8 models.
+
 ### Owner-uploaded music stayed silent
 - **Symptom:** a music track the owner uploaded didn't play in the game.
 - **Cause:** audio must be shared with (granted to) the experience before it plays.

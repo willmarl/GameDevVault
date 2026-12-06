@@ -9,6 +9,17 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 
 ## Parallel agents
 
+### A reviewer's assumption about the running game was wrong
+- **Symptom:** a read-only balance reviewer reported that zone 1 always regrows gems every digger can
+  lift, so no digger is ever idle. In Studio, opening zone 2 cleared zone 1, and a base digger hauled
+  instead.
+- **Cause:** the reviewer read the code paths but couldn't see runtime state; the builder's own
+  model had it right.
+- **Rule:** a reviewer's claim about runtime state gets one Studio check through a debug readout
+  (here `GemMineDebug:Invoke("diginfo", lift)`) before it goes into notes or a message to the owner
+  ([[Parallel Agents]]).
+- **Example:** GemMine round 3, 2026-12-06.
+
 ### A milestone built one feature at a time
 - **Symptom:** a whole milestone took one long session; the owner asked why there weren't more
   agents.
