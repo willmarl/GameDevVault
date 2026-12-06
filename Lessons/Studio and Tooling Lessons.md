@@ -40,9 +40,14 @@ there, not here):
 - **Rule:** treat "button did nothing" as unverified until reproduced by the instance path or a
   hotkey; give every card or menu action a hotkey ([[AI Playtester]]). In the Device Simulator
   x is skewed too (a click aimed at x 564 landed at 502 on a big phone), so read positions from
-  the instance, or click by `instance_path` with the simulator off.
+  the instance, or click by `instance_path` with the simulator off. With the simulator on, MCP
+  mouse input may not reach the emulated screen at all (`GetMouseLocation` never moved): give
+  the client small debug BindableFunctions (open a window by name, jump to a tutorial step) and
+  drive the phone check through them.
 - **Example:** HarvestHex, 2026-11-26. Again in ToyFactory M1, 2026-12-02: a "Build toggle ignores
-  3 of 4 clicks" finding cost a fix round; with corrected clicks it worked 10 of 10.
+  3 of 4 clicks" finding cost a fix round; with corrected clicks it worked 10 of 10. GemMine round 2,
+  2026-12-05: on the Galaxy A06 preset no click landed; `MusicDebug:Invoke("open", name)` and a
+  Tutorial `Debug` hook opened every window for the screenshots.
 
 ### A test walk that cut nothing
 - **Symptom:** a scripted test walk cut no wheat.
@@ -78,6 +83,17 @@ there, not here):
 - **Example:** DigPower, 2026-11-21 and 11-23.
 
 ## Phones and performance
+
+### The tutorial coach covered the window on a phone
+- **Symptom:** a read-only UI review computed that on an 844 x 390 phone the tutorial coach card
+  sat on the open window's lower rows and price tags and ate their taps; the desktop check had
+  passed.
+- **Cause:** a 340-tall window leaves free bands above and below it on a desktop, but on a
+  phone the window fills the screen, so the coach fell back onto it.
+- **Rule:** an overlay that talks over a window reserves its own room: the window it is about is
+  built shorter while it shows; over other windows it hides when no band fits. Check overlays
+  on the shortest phone preset (Galaxy A06, 800 x 360), not only the desktop.
+- **Example:** GemMine round 2, 2026-12-05 (`Root.setWindowRoom`, `Plan.CoachFor`).
 
 ### Rocks became balls on phones
 - **Symptom:** the rocks fell back to SpecialMesh balls and the bucket to one block, on phones

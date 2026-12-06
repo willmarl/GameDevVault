@@ -66,6 +66,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Studio and Tooling Lessons#Smooth in Studio, stutter in the real client|Smooth in Studio, stutter in the real client]]
 
 **Phones and performance**
+- [[Studio and Tooling Lessons#The tutorial coach covered the window on a phone|The tutorial coach covered the window on a phone]]
 - [[Studio and Tooling Lessons#Rocks became balls on phones|Rocks became balls on phones]]
 - [[Studio and Tooling Lessons#The first hit froze the phone|The first hit froze the phone]]
 - [[Studio and Tooling Lessons#A loading screen held live players 10-15 s|A loading screen held live players 10-15 s]]
