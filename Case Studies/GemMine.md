@@ -27,13 +27,14 @@ Not built on [[StudStart]]: it has its own Rojo project, UI kit and dev toolkit.
 | Full game (2026-12-05) | "just complete the whole game and I will test it at the end." |
 | Round 2 (after v8) | belts on every side, both flowing home; ball-like gems; upgrade pictures that match world models that grow; art uploads yes. Skipped: Mine Pass, Workshop automation |
 | Round 3 (after the v9 phone test) | a clear middle of the screen (teleport top right, gift timer on Daily, cash boost a purple circle, station counters at the bottom, a pulsing FULL tape); every owned miner works, the player picks haulers and the rest dig; Garage inside Upgrades; a Rebirth rail button; fire in the smelter and bars you can follow; a new rebirth monument; cave concept 5 of 5, **"Deeper and Stranger"** (the cave changes world every few zones) |
+| Round 4 (2026-12-07, after v11: "the worlds feel too similar") | a new way to play: **clear a cave chamber by chamber**, gems never come back, two flush ore chutes per chamber feed the Ore Bin (which never blocks), the next chamber opens at 0 and a dotted path leads there, the last 25 glow. Phase 1 is a three-chamber greybox test behind one switch, on its own save; Phase 2 (six caves, Descend, the economy refit) waits for the owner's go |
 
 ## 2. IDs and repos
 | What | Value |
 |---|---|
 | Repo | local `H:\Programs\Roblox\GemMine` (git, `master`, no remote) |
 | Universe / place | 10781099172 / 115337751099949, **private**, on the owner's account (created by the owner in Studio: Open Cloud can't create an experience) |
-| Versions | v9 (2026-12-05), v10 (2026-12-06, phone fixes), **v11 (2026-12-06, round 3)** via `python tools/dev.py publish` (Open Cloud Place Publishing API), visibility untouched; the owner-only Dev menu is on for the test |
+| Versions | v9 (2026-12-05), v10 (2026-12-06, phone fixes), v11 (2026-12-06, round 3), **v12 (2026-12-07, the round 4 test cave)** via `python tools/dev.py publish` (Open Cloud Place Publishing API), visibility untouched; the owner-only Dev menu is on for the test |
 | Docs | `docs/handoff.md` (the live note, newest first), builder notes `docs/full-game/*.md`, `docs/game-design.md`, `reports/Efficient pushable gem physics.md` |
 | Checks | `python tools/dev.py check` (luau-lsp); pace models `lune run tools/fullgame-pace`, `tools/ladder`, `tools/miners` |
 | Store | 10 passes, 15 products, every id 0 until launch |
@@ -168,6 +169,26 @@ review fix pass, merged on a shared base with no lost work. Diggers tuned to 20-
 own push in lives 1-5 (target 25%) by the time a gem pick-up takes (3.3 s). Checked in my own Studio
 and on the Galaxy A06 in the Device Simulator; not yet on a real phone.
 
+**Round 4, Phase 1 (2026-12-07): version 12, the test cave.** A shared base on master (`Config.Cave`,
+the layout data `Cave.luau` every builder reads, a Lune level-rule check that every gap is 8+ studs and
+no floor cell is out of a scraper's reach), then four builders in worktrees (sim, ledger, world, ui), a
+design-doc writer and a Sonnet balance model in parallel. Real carpets 337 / 858 / 1,251 gems. In my
+own Studio: server and client tallies matched on every push (Ore-Tub Dozer: 64 down the chutes, gem
+physics at most 2.15 ms), clears, seals, the path and the last-gem marks all worked; a Sonnet review on
+the Galaxy A06 and iPhone found seven UI items and six were fixed before the publish.
+
+**Round 4 findings**
+- **Clear time is set by the push, not by cash:** with no gate prices a player who only pushes clears
+  the three chambers in about 6 minutes (the plan said 3 / 6 / 10); a player who sells as they go
+  takes about 21. Bigger carpets would break the part budget, so pacing waits for the economy refit
+  ([[Economy and Balance]]).
+- **A parked vehicle hid gem cells for good:** the carpet skips cells under a vehicle, and after a
+  Dev rejoin with the dozer parked in the chamber 14 gems were gone. Real joins park at the bay.
+- **A cave post wedged a dozer for good:** the post fit the gap between the chassis and the blade.
+  A hidden massless bumper now fills that gap; trials near every post drove free.
+- **Phone review:** taps measured 40-41 px and the Gems left title 13 px on the A06, because the HUD
+  canvas scales to 0.928 there; design sizes went to 48 and 16 to stay at GemMine's own 44 / 14 floor.
+
 **Round 3 bugs and what fixed them**
 - **No gems on the phone:** most likely the gem meshes were still in Roblox's review (Studio always
   draws your own). Every mesh now loads with a per-device status check and a primitive fallback, and
@@ -200,6 +221,8 @@ and on the Galaxy A06 in the Device Simulator; not yet on a real phone.
 - **Measure on a quiet machine or a phone:** with 4-6 Studios open the same run swung by 50%.
 - **Check uploads passed review before publishing** (`review_status.py --thumbs`): v9 shipped meshes
   still in review, and a phone drew nothing ([[3D Models and Meshes]]).
+- **Work out the clear time from the push area before setting time targets for a level:** the round 4
+  plan promised 3 / 6 / 10 minute chambers that the swept area could never give.
 - **Make hidden parts non-solid and give neighbours' walls a gap:** both bugs passed every Studio
   test and showed only on the owner's first ride.
 
