@@ -28,6 +28,7 @@ Not built on [[StudStart]]: it has its own Rojo project, UI kit and dev toolkit.
 | Round 2 (after v8) | belts on every side, both flowing home; ball-like gems; upgrade pictures that match world models that grow; art uploads yes. Skipped: Mine Pass, Workshop automation |
 | Round 3 (after the v9 phone test) | a clear middle of the screen (teleport top right, gift timer on Daily, cash boost a purple circle, station counters at the bottom, a pulsing FULL tape); every owned miner works, the player picks haulers and the rest dig; Garage inside Upgrades; a Rebirth rail button; fire in the smelter and bars you can follow; a new rebirth monument; cave concept 5 of 5, **"Deeper and Stranger"** (the cave changes world every few zones) |
 | Round 4 (2026-12-07, after v11: "the worlds feel too similar") | a new way to play: **clear a cave chamber by chamber**, gems never come back, two flush ore chutes per chamber feed the Ore Bin (which never blocks), the next chamber opens at 0 and a dotted path leads there, the last 25 glow. Phase 1 is a three-chamber greybox test behind one switch, on its own save; Phase 2 (six caves, Descend, the economy refit) waits for the owner's go |
+| Tank controls (2026-12-08, the owner from the phone after v13) | in the mine only: up and down drive along the facing without turning, left and right turn; backing up lifts the blade so it never drags gems back; only the blade pushes gems (the vehicle body drives through them). Chosen alone: backing up at 0.8 of forward speed, 160 degrees/s on foot (vehicles at their Steering rate), the camera stays free, shift lock left on (AutoRotate off keeps it from turning the character). Published as v14 |
 | Round 4 Phase 1b (2026-12-08, after the v12 phone test) | redo the Sandstone cave first and publish it privately as v13 before Phase 2; the top-bar counters (Gems left, Ore Bin, Bar Bin) shrink to a number by area. Asked for: push to the edges onto belts (holes only in later, bigger caves), varied cave shapes, long walls instead of round pillars, carved mined-into walls and a close ceiling, one connected world with real gems overhead, two teleport spots, no jump |
 
 ## 2. IDs and repos
@@ -35,7 +36,7 @@ Not built on [[StudStart]]: it has its own Rojo project, UI kit and dev toolkit.
 |---|---|
 | Repo | local `H:\Programs\Roblox\GemMine` (git, `master`, no remote) |
 | Universe / place | 10781099172 / 115337751099949, **private**, on the owner's account (created by the owner in Studio: Open Cloud can't create an experience) |
-| Versions | v9 (2026-12-05), v10 (2026-12-06, phone fixes), v11 (2026-12-06, round 3), v12 (2026-12-07, the round 4 test cave), **v13 (2026-12-08, the Sandstone cave redone)** via `python tools/dev.py publish` (Open Cloud Place Publishing API), visibility untouched; the owner-only Dev menu is on for the test |
+| Versions | v9 (2026-12-05), v10 (2026-12-06, phone fixes), v11 (2026-12-06, round 3), v12 (2026-12-07, the round 4 test cave), v13 (2026-12-08, the Sandstone cave redone), **v14 (2026-12-08, tank controls in the mine)** via `python tools/dev.py publish` (Open Cloud Place Publishing API), visibility untouched; the owner-only Dev menu is on for the test |
 | Docs | `docs/handoff.md` (the live note, newest first), builder notes `docs/full-game/*.md`, `docs/game-design.md`, `reports/Efficient pushable gem physics.md` |
 | Checks | `python tools/dev.py check` (luau-lsp); pace models `lune run tools/fullgame-pace`, `tools/ladder`, `tools/miners` |
 | Store | 10 passes, 15 products, every id 0 until launch |
@@ -277,5 +278,7 @@ Generic, safe to copy into a new game (never its content):
 | Coplanar-face scan for z-fighting walls (run in Studio Edit) | `tools/studio/zfight-scan.luau` |
 | A "why was each item skipped" debug readout for AI workers (per-reason counts) | `Gems.digInfo` in `src/server/Services/Gems.luau`, `diginfo` in `Debug.luau` |
 | Fade only tagged pieces between the camera and the character (cones to head, middle and feet; dead band; hold) | `src/client/CaveFade.luau` |
+| Tank controls in one area: the stick as throttle and turn, a shared state with a test input (`Debug "inject"`), on foot with an AlignOrientation turn, a vehicle with a wanted yaw that never winds up | `src/client/Drive.luau`, `src/client/Tank.luau`, `src/client/Vehicle.luau` |
+| Lift a pusher's blade on the client: Hinge/Grip welds with a "Rest" CFrame attribute, eased up and tipped about a pivot; the gem sim takes blade speed from the rest pose | `src/client/BladeLift.luau`, `src/server/Services/Pushers.luau`, `src/client/GemSim.luau` |
 | Kit pieces loaded once on the server from uploaded models, cloned and scaled, with a Parts fallback each | `src/server/World/KitParts.luau`, `src/shared/Art/CaveKit.luau` |
 | A stylized carved-rock kit made in Blender by script (one-sided wall faces, roof tiles, timber), and its textures | `tools/art/carve.py`, `tools/art/carve_tex.py` |
