@@ -28,13 +28,14 @@ Not built on [[StudStart]]: it has its own Rojo project, UI kit and dev toolkit.
 | Round 2 (after v8) | belts on every side, both flowing home; ball-like gems; upgrade pictures that match world models that grow; art uploads yes. Skipped: Mine Pass, Workshop automation |
 | Round 3 (after the v9 phone test) | a clear middle of the screen (teleport top right, gift timer on Daily, cash boost a purple circle, station counters at the bottom, a pulsing FULL tape); every owned miner works, the player picks haulers and the rest dig; Garage inside Upgrades; a Rebirth rail button; fire in the smelter and bars you can follow; a new rebirth monument; cave concept 5 of 5, **"Deeper and Stranger"** (the cave changes world every few zones) |
 | Round 4 (2026-12-07, after v11: "the worlds feel too similar") | a new way to play: **clear a cave chamber by chamber**, gems never come back, two flush ore chutes per chamber feed the Ore Bin (which never blocks), the next chamber opens at 0 and a dotted path leads there, the last 25 glow. Phase 1 is a three-chamber greybox test behind one switch, on its own save; Phase 2 (six caves, Descend, the economy refit) waits for the owner's go |
+| Round 4 Phase 1b (2026-12-08, after the v12 phone test) | redo the Sandstone cave first and publish it privately as v13 before Phase 2; the top-bar counters (Gems left, Ore Bin, Bar Bin) shrink to a number by area. Asked for: push to the edges onto belts (holes only in later, bigger caves), varied cave shapes, long walls instead of round pillars, carved mined-into walls and a close ceiling, one connected world with real gems overhead, two teleport spots, no jump |
 
 ## 2. IDs and repos
 | What | Value |
 |---|---|
 | Repo | local `H:\Programs\Roblox\GemMine` (git, `master`, no remote) |
 | Universe / place | 10781099172 / 115337751099949, **private**, on the owner's account (created by the owner in Studio: Open Cloud can't create an experience) |
-| Versions | v9 (2026-12-05), v10 (2026-12-06, phone fixes), v11 (2026-12-06, round 3), **v12 (2026-12-07, the round 4 test cave)** via `python tools/dev.py publish` (Open Cloud Place Publishing API), visibility untouched; the owner-only Dev menu is on for the test |
+| Versions | v9 (2026-12-05), v10 (2026-12-06, phone fixes), v11 (2026-12-06, round 3), v12 (2026-12-07, the round 4 test cave), **v13 (2026-12-08, the Sandstone cave redone)** via `python tools/dev.py publish` (Open Cloud Place Publishing API), visibility untouched; the owner-only Dev menu is on for the test |
 | Docs | `docs/handoff.md` (the live note, newest first), builder notes `docs/full-game/*.md`, `docs/game-design.md`, `reports/Efficient pushable gem physics.md` |
 | Checks | `python tools/dev.py check` (luau-lsp); pace models `lune run tools/fullgame-pace`, `tools/ladder`, `tools/miners` |
 | Store | 10 passes, 15 products, every id 0 until launch |
@@ -189,6 +190,31 @@ the Galaxy A06 and iPhone found seven UI items and six were fixed before the pub
 - **Phone review:** taps measured 40-41 px and the Gems left title 13 px on the A06, because the HUD
   canvas scales to 0.928 there; design sizes went to 48 and 16 to stay at GemMine's own 44 / 14 floor.
 
+**Round 4, Phase 1b (2026-12-08): version 13, the Sandstone cave redone** from the owner's phone notes
+on version 12 (a cluttered HUD, holes hard to push to, round pillars hard to steer round, a cheap look
+with a far-off cavern that didn't belong). A shared base on master, then seven builders in worktrees
+(level, sim, art, cave-world, mine-world, client, hud), a Sonnet UI review on the Galaxy A06, and fix
+passes for the playtest, the yard overhead, the dressing and the fader. Each chamber opens onto the
+side belts along a straight lip; three shapes with long ribs (about 340 / 900 / 1,250 gems). The look
+is our own 41-piece carved kit, made in Blender by script and uploaded as models (8,368 triangles a
+set, 129,754 a plot against a 150k budget), with timber shoring, seals, gem veins and six lanterns a
+chamber; 1,090 cave parts a plot (budget 1,400). A client fader keeps the character in view, and zoom
+is capped at 50.
+
+**Round 4 Phase 1b findings**
+- **A variant check that failed only in the game:** game scripts can't read `MaterialVariant.ColorMap`,
+  so the kit drew plain until the check only tested that the variant exists
+  ([[Studio and Tooling Lessons#Carved meshes drew without their texture]]).
+- **The camera left the closed cave** at Roblox's default zoom of 400
+  ([[Design and Balance Lessons#The camera zoomed out of the cave]]).
+- **The first fader faded more than what blocked the view, flickered and opened a seam at doorways:**
+  thin cones to the head, middle and feet, a dead band, a 0.2 s hold and no roof hiding under your own
+  room's ceiling fixed it ([[Camera and Controls]]).
+- **Brighter lanterns washed out the floor,** so global lighting stayed as it was and the floor went to
+  a calmer flagstone tone.
+- **HUD text at 14 read under 14 px on the Galaxy A06** (its canvas scales to 0.928), so all of it went
+  to 16.
+
 **Round 3 bugs and what fixed them**
 - **No gems on the phone:** most likely the gem meshes were still in Roblox's review (Studio always
   draws your own). Every mesh now loads with a per-device status check and a primitive fallback, and
@@ -223,6 +249,8 @@ the Galaxy A06 and iPhone found seven UI items and six were fixed before the pub
   still in review, and a phone drew nothing ([[3D Models and Meshes]]).
 - **Work out the clear time from the push area before setting time targets for a level:** the round 4
   plan promised 3 / 6 / 10 minute chambers that the swept area could never give.
+- **Verify game code from the running game, not by re-running it in `execute_luau`:** the MCP runs
+  as a plugin, so a read that game scripts can't do passed there and failed in the game.
 - **Make hidden parts non-solid and give neighbours' walls a gap:** both bugs passed every Studio
   test and showed only on the owner's first ride.
 
@@ -248,3 +276,6 @@ Generic, safe to copy into a new game (never its content):
 | Per-device mesh check with a primitive fallback and a Dev readout | `src/client/AssetCheck.luau`; the `SpecialMesh` preload in `src/client/Monument.luau` |
 | Coplanar-face scan for z-fighting walls (run in Studio Edit) | `tools/studio/zfight-scan.luau` |
 | A "why was each item skipped" debug readout for AI workers (per-reason counts) | `Gems.digInfo` in `src/server/Services/Gems.luau`, `diginfo` in `Debug.luau` |
+| Fade only tagged pieces between the camera and the character (cones to head, middle and feet; dead band; hold) | `src/client/CaveFade.luau` |
+| Kit pieces loaded once on the server from uploaded models, cloned and scaled, with a Parts fallback each | `src/server/World/KitParts.luau`, `src/shared/Art/CaveKit.luau` |
+| A stylized carved-rock kit made in Blender by script (one-sided wall faces, roof tiles, timber), and its textures | `tools/art/carve.py`, `tools/art/carve_tex.py` |

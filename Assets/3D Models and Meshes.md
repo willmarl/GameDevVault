@@ -39,7 +39,8 @@ For shapes made in code (rocks, a tool head) that must work on phones ([[Perform
 1. Dump the triangles from the shape module (e.g. `tools/<shape>_export.luau` -> `*_tris.json`).
 2. Write a `.glb` in Python with `struct`: positions, normals, flat per-face `COLOR_0`.
 3. **Two importer quirks:**
-   - Roblox turns a glTF **half a turn about Y**: write vertices pre-turned (x, z -> -x, -z).
+   - Roblox turns a glTF or an FBX **half a turn about Y**: write vertices pre-turned (x, z -> -x, -z).
+     GemMine's carved kit (FBX) keeps a list of which pieces the export turns.
    - Roblox stores **COLOR_0 unconverted**: write the sRGB values as they are, not linear (linear
      came out far too dark).
 4. Upload as a Model (Open Cloud), name parts `Rock1..RockN`; load on the server with

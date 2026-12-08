@@ -135,8 +135,10 @@ there, not here):
 
 ### glTF came in rotated and dark
 - **Symptom:** an uploaded glTF model was rotated and too dark.
-- **Rule:** pre-rotate x,z to -x,-z and write sRGB colours ([[3D Models and Meshes]]).
-- **Example:** DigPower, 2026-11-23.
+- **Rule:** pre-rotate x,z to -x,-z (an FBX turns the same way) and write sRGB colours
+  ([[3D Models and Meshes]]).
+- **Example:** DigPower, 2026-11-23. GemMine, 2026-12-07: the art spike's first carved wall (FBX)
+  faced into the rock until the export pre-turned it.
 
 ### Gems drew nothing on the live game
 - **Symptom:** on the owner's phone, version 9 showed no gems; the bins filled and the sounds played.
@@ -145,6 +147,17 @@ there, not here):
 - **Rule:** check every upload reads `Completed` before publishing, and keep a per-device primitive
   fallback ([[3D Models and Meshes]]).
 - **Example:** GemMine, 2026-12-05 (v9), fixed in v10; round 3 waited about 1.5 hours for 8 models.
+
+### Carved meshes drew without their texture
+- **Symptom:** every uploaded cave-kit mesh drew as plain Sandstone in the game, while the same
+  check run through the Studio MCP's `execute_luau` said the MaterialVariant was fine.
+- **Cause:** a game script can't read `MaterialVariant.ColorMap` ("lacking capability Plugin"). The
+  code read it inside a `pcall` to test that the variant had a map; the read failed, so every piece
+  skipped the variant. `execute_luau` runs with plugin capability, so the check passed there.
+- **Rule:** test a variant by existence (`MaterialService:FindFirstChild(name)` and
+  `IsA("MaterialVariant")`), never by reading its maps from game code. Verify game code with a
+  readout from the running game, not by re-running its logic in `execute_luau` ([[Roblox Gotchas]]).
+- **Example:** GemMine, 2026-12-08 (round 4 Phase 1b; fixed before version 13).
 
 ### Owner-uploaded music stayed silent
 - **Symptom:** a music track the owner uploaded didn't play in the game.

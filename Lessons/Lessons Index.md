@@ -77,6 +77,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 **Assets**
 - [[Studio and Tooling Lessons#glTF came in rotated and dark|glTF came in rotated and dark]]
 - [[Studio and Tooling Lessons#Gems drew nothing on the live game|Gems drew nothing on the live game]]
+- [[Studio and Tooling Lessons#Carved meshes drew without their texture|Carved meshes drew without their texture]]
 - [[Studio and Tooling Lessons#Owner-uploaded music stayed silent|Owner-uploaded music stayed silent]]
 - [[Studio and Tooling Lessons#A live patch through execute_luau didn't change the game|A live patch through execute_luau didn't change the game]]
 - [[Studio and Tooling Lessons#Studio QA forks ran out of turns with Studio open|Studio QA forks ran out of turns with Studio open]]
@@ -110,6 +111,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 
 **World and look**
 - [[Design and Balance Lessons#The camera collapsed in a narrow room|The camera collapsed in a narrow room]]
+- [[Design and Balance Lessons#The camera zoomed out of the cave|The camera zoomed out of the cave]]
 - [[Design and Balance Lessons#Rocks that seemed not to respawn|Rocks that seemed not to respawn]]
 - [[Design and Balance Lessons#A field that read empty|A field that read empty]]
 - [[Design and Balance Lessons#Flicker on flat ground, twice|Flicker on flat ground, twice]]

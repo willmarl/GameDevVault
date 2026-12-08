@@ -62,6 +62,9 @@ the app's built-in browser, logged in there by the owner; the owner only checks 
 - Studio's simulated mouse can't reproduce cursor-lock bugs (results depend on window focus):
   bisect those with real-play builds.
 - The camera follows script overrides: restore it after tests.
+- In Play, `screen_capture` ignores its camera arguments. To frame a shot, set
+  `workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable` and a `CFrame.lookAt` from a
+  Client `execute_luau`, capture, then set `Custom` back (and show any ScreenGuis you hid).
 - Studio Play uses your account: Premium shows up as x1.1 on popups. Use Test > Clients and
   Servers for clean numbers ([[Testing]]).
 - Performance numbers from a background (throttled) Studio window are not valid: measure in a
