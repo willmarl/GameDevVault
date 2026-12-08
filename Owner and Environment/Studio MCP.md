@@ -37,7 +37,7 @@ the app's built-in browser, logged in there by the owner; the owner only checks 
 - **Never start Play in, or change, the owner's Studio.** Their open place (or the files in
   `build/`, once handed over at a gate) is theirs. If only theirs is open, ask through the main
   chat. Never kill a Studio you didn't open.
-- **Pass the RAM gate before every launch** ([[Parallel Agents#Studio RAM gate]]).
+- **Open Studio only with `Tools\studio-launch.ps1` and close it with `studio-close.ps1`** ([[Parallel Agents#Opening and closing Studio]]).
 - **End your own Studio with `Stop-Process -Id <pid>`** when done testing. Closing it gracefully
   leaves a "Save changes?" prompt holding about 2 GB ([[Studio Save Watchdog]]).
 - **Capture only the game window,** never the desktop.

@@ -34,7 +34,7 @@ else; if a game truly needs otherwise, raise it in the main chat ([[Working with
 - **Keep going without asking;** stop only at the four gates ([[Milestones and Gates]]).
 - **Confirm any Robux, ad or paid-credit spend first,** with the exact amount ([[Owner Preferences#Money and spending]]).
 - **Uploads and anything public or irreversible get a yes first** (asked once per batch) ([[Working with the Owner#What needs a yes]]).
-- **Never touch the owner's Studio windows:** your own copy, the RAM gate before launch, `Stop-Process` when done ([[Studio MCP]], [[Parallel Agents#Studio RAM gate]]).
+- **Never touch the owner's Studio windows:** your own copy, opened with `studio-launch.ps1` (the RAM gate, quiet, behind the owner's windows), closed with `studio-close.ps1` the moment you stop needing it ([[Studio MCP]], [[Parallel Agents#Opening and closing Studio]]).
 - **Read once, then fork** for parallel agents ([[Parallel Agents#Read once, then fork]]).
 - **`build/` holds only the two place files** for the owner; check copies go elsewhere ([[Toolchain#The build folder]]).
 - **Commit by file name, never `git commit -a`** ([[Agent and Workflow Lessons#Committing with -a published a private file]]).

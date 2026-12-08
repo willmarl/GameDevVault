@@ -11,7 +11,7 @@ in [[Testing]].
 - A **fresh subagent** that is told **not to read the source code**: it knows only the game's
   one-line pitch and what's on screen. Knowing the code makes it play like the developer.
 - **Its own Studio on its own copy** of the build (built into the session scratchpad, never the
-  owner's files in `build/`), after the RAM gate ([[Studio MCP]], [[Parallel Agents#Studio RAM gate]]).
+  owner's files in `build/`), after the RAM gate ([[Studio MCP]], [[Parallel Agents#Opening and closing Studio]]).
 - Tools: `start_stop_play`, `character_navigation`, `user_keyboard_input`, `user_mouse_input`,
   `screen_capture` (about every 5-10 s, plus at every event), `video_capture` for anything that moves
   oddly. `execute_luau` only to read the clock and stats for timestamps, never to cheat.

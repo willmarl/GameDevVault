@@ -1,6 +1,7 @@
 <#
-  Studio RAM gate. Run it before an agent opens Roblox Studio.
-  Each Studio is counted as 2 GB. A launch is allowed only while the RAM in use plus 2 GB per
+  Studio RAM gate. Agents open Studio with studio-launch.ps1 now (it includes this check, a cap of 2 agent
+  Studios, a quiet launch and the focus guard); this script stays for a plain RAM check.
+  Each Studio is counted as 4.5 GB (measured 2026-12-07: 4.4-4.9 GB with a game place loaded). A launch is allowed only while the RAM in use plus 4.5 GB per
   launch stays under the limit. The limit defaults to 1 GB under this machine's total RAM, so
   it works on any PC without editing.
 
@@ -13,7 +14,7 @@
 #>
 param(
   [int]$Count = 1,
-  [double]$PerStudioGB = 2,
+  [double]$PerStudioGB = 4.5,
   [double]$LimitGB = 0,          # 0 = total RAM minus 1 GB
   [int]$WaitSeconds = 600,
   [switch]$NoWait

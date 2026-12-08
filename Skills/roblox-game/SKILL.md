@@ -53,15 +53,15 @@ to spend usage (owner, 2026-11-30).
 - **Models (Claude picks; the owner left it to us):** orchestrators, builders and checks writers
   run on Opus at high effort. Read-only helpers (reviewers, balance runs, audits, log readers)
   run on Sonnet (`model: "sonnet"`). Six parallel Opus agents drain the 5-hour window fast.
-- **Studio is budgeted by RAM** (the "Studio RAM gate" section of `Parallel Agents.md`). Each
-  Studio takes about 2 GB: open one only while RAM in use + 2 GB per new Studio stays under the
-  machine's total RAM minus 1 GB. Agents that don't open Studio need no gate. Before EVERY
-  Studio launch, yours or a subagent's, run
-  `powershell -NoProfile -ExecutionPolicy Bypass -File <vault>\Tools\studio-ram-gate.ps1`
-  (exit 0 = go; it reads total RAM itself, waits up to 10 min for room; `-NoWait` only checks).
-  With no room, finish with Lune checks or wait. Close your own Studio (`Stop-Process`) as soon
-  as you're done. Six Studios at once filled a 32 GB PC and Windows swapped. Subagent briefs
-  say this.
+- **Studio never disturbs the owner** (the "Opening and closing Studio" section of
+  `Parallel Agents.md`). Every Studio launch, yours or a subagent's, goes through
+  `powershell -NoProfile -ExecutionPolicy Bypass -File <vault>\Tools\studio-launch.ps1 -Place build\<you>.rbxl -Owner <you>`:
+  at most 2 agent Studios, 4.5 GB each against total RAM - 1 GB, one per owner, opened minimized
+  at low priority, with a focus guard that hands focus back if Studio jumps in front of the
+  owner's game. Exit 1 = no room: finish with Lune checks. Close it with
+  `studio-close.ps1 -Owner <you>` the moment you stop needing it; the orchestrator runs
+  `studio-close.ps1 -Place agent-<id>` on every builder that reports. Agents that don't open
+  Studio need none of this. Subagent briefs say this.
 - **One main chat (owner rule; `Owner and Environment/Working with the Owner.md`):** the owner
   talks only in the chat that started the work. Subagents and side sessions never ask the owner anything. They send questions and gate items
   back to the main chat, which asks the owner, collects the answers and passes them on. A side

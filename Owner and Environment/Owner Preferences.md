@@ -29,7 +29,7 @@ Not for EngineerLab: that lab ignores this vault's rules (see the `engineer-lab`
 | Do proofs of concept in a copy of the game before big gameplay changes | [[Design Process]] |
 | Subagents in parallel where it genuinely speeds the work (read once, then fork); not to spend usage (2026-11-30: the rush to use up weekly limits is over) | [[Parallel Agents]] |
 | Keep going without asking; stop only at the four gates | [[Milestones and Gates]] |
-| Studio: your own copy, never the owner's; `Stop-Process` when done; the RAM gate; the build folder holds only the owner's place files | [[Studio MCP]], [[Parallel Agents]] |
+| Studio: your own copy, never the owner's; open it with `studio-launch.ps1` (never in front of the owner's game), close it with `studio-close.ps1` when done; the build folder holds only the owner's place files | [[Studio MCP]], [[Parallel Agents]] |
 | StudKit stays its own repo and game-agnostic; update its STYLE/MENUS docs when the owner teaches a UI rule | [[Working with the Owner#Keeping the vault and StudKit current]] |
 
 ## Git

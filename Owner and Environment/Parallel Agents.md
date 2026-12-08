@@ -71,8 +71,8 @@ that needs deep reasoning (a tricky bug hunt) can still get Opus.
 4. **Start one agent per independent feature,** all in one message. Two agents never edit the
    same files at the same time: name the files each builder owns.
 5. Each agent builds its own check copy into the session scratchpad (never the game's `build/`
-   folder, [[Working with the Owner#Files and folders]]), opens its **own** Studio on it after
-   the RAM gate, tests there, never touches the owner's Studio ([[Studio MCP]]).
+   folder, [[Working with the Owner#Files and folders]]), opens its **own** Studio on it with
+   `studio-launch.ps1`, tests there, never touches the owner's Studio ([[Studio MCP]]).
 6. The main chat merges, reruns all checks, rebuilds the owner's place files and pushes.
 
 If `isolation: "worktree"` fails (the cwd isn't a git repo), make the worktree by hand:
@@ -87,9 +87,11 @@ it: `git worktree remove` follows the link and empties the main checkout's copy.
 - Never `git commit -a`; add files by name. Never prune, clean or stash worktrees.
 - Commit a WIP checkpoint early and after each finished file.
 - Run `lune run tools/check` until it passes with 0 failures, and `rojo build` each project.
-- Pass the RAM gate before opening Studio. Close your own Studio with `Stop-Process` the moment
-  you aren't looking at it: while you edit code between rounds, before notes and commits, and when
-  done; never leave it sitting in Play. The orchestrator checks for idle Studios at each merge.
+- Open Studio only with `Tools\studio-launch.ps1` and close it with `Tools\studio-close.ps1 -Owner
+  <you>` ([[#Opening and closing Studio]]) the moment you aren't looking at it: while you edit code
+  between rounds, before notes and commits, and when done; never leave it sitting in Play. The
+  orchestrator runs `studio-close.ps1 -Place agent-<id>` on every builder that reports, and
+  `-List` at each merge.
   > Example (GemMine, 2026-12-05): with three builders' Studios open, the owner said "make sure
   > youre closing windows that arent being used".
 - Questions come back to the orchestrator, never to the owner ([[Working with the Owner]]).
@@ -126,19 +128,39 @@ When something that worked breaks, don't theorise: roll back to the last good bu
 worktree and bisect the merges. Real-play builds bisect faster than reading code for bugs Studio
 can't reproduce (input and cursor locks).
 
-## Studio RAM gate
-Each Studio takes about 2 GB. Open another one only while there is room for it: RAM in use plus
-2 GB per new Studio must stay under the machine's total RAM minus 1 GB. Subagents that don't open
-Studio (code, Lune checks, docs) need no gate. Before EVERY Studio launch, yours or a subagent's,
-run from the vault folder:
+## Opening and closing Studio
+The owner uses the PC while agents work, often playing games. A Studio an agent opens must never
+take the foreground, freeze their game or stay open after use. Every Studio launch, yours or a
+subagent's, goes through the vault's launcher (it includes the RAM gate):
 
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -File Tools\studio-ram-gate.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File <vault>\Tools\studio-launch.ps1 -Place build\<you>.rbxl -Owner <you>
+powershell -NoProfile -ExecutionPolicy Bypass -File <vault>\Tools\studio-close.ps1 -Owner <you>
 ```
-Exit 0 = go. It reads the machine's total RAM itself; waits up to 10 minutes for room;
-`-NoWait` only checks; `-Count 2` asks room for two; `-LimitGB` overrides the limit. With no
-room, finish with Lune checks or wait. Six Studios at once filled a 32 GB PC and Windows swapped.
-Subagent briefs say this.
+- **Room:** at most 2 agent Studios at once, and RAM in use + 4.5 GB per new Studio (plus what
+  Studios opened in the last 3 minutes will still grow to) under total RAM - 1 GB. It waits up to
+  15 minutes; exit 1 = no room: finish with Lune checks, or close yours and retry.
+- **One per owner:** launching again closes that owner's previous Studio.
+- **Quiet:** Studio starts minimized, not activated, at below-normal CPU priority.
+- **The focus guard** (`studio-focus-guard.ps1`, started by the launcher, logs to
+  `%LOCALAPPDATA%\StudioAgents\guard.log`): Studio takes the foreground on load and on Play even
+  with Windows' focus lock at its maximum. The guard checks every 50 ms and hands focus straight
+  back to the window the owner was using, putting Studio behind it where it keeps rendering
+  (screen_capture and Play still work). Switching to an agent Studio with Alt+Tab or a click is
+  left alone. It exits 10 minutes after the last agent Studio closes; a `guard.off` file stops it.
+- **Closing:** `studio-close.ps1` only ever closes agent Studios (recorded by the launcher, or
+  opened on a .rbxl inside `.claude\worktrees\`), never the owner's. `-List` shows every Studio;
+  `-AllAgents` closes all of them; `-FromHook` reads a SubagentStop hook's JSON and closes that
+  subagent's worktree Studios.
+- Subagents that don't open Studio (code, Lune checks, docs) need none of this.
+
+`Tools\studio-ram-gate.ps1` stays for a plain RAM check (now 4.5 GB per Studio).
+
+> Example (GemMine, 2026-12-07): the old gate counted 2 GB per Studio; three builder Studios
+> really took 12 GB, RAM sat at 31.1 of 31.9 GB, Windows paged and the owner's game froze, and
+> each Studio pulled itself in front of their game. They asked for no alt-tabbing and for
+> Studios to stop adding up. Builders also lost `$studio.Id` between shell calls (shell state
+> doesn't persist), so `Stop-Process -Id $studio.Id` never ran: close by owner name instead.
 
 ## Usage budget and limits
 - **Budget:** how freely to fan out depends on the owner's plan; it's in their [[Environment]].

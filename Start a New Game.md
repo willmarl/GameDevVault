@@ -44,7 +44,7 @@ Plan first with /plan-roblox. References: <screenshots, a prototype HTML, a mock
    mklink /J %USERPROFILE%\.claude\skills\plan-roblox %CD%\GameDevVault\Skills\plan-roblox
    ```
 4. Install the [[Studio Save Watchdog]] once. The RAM gate needs no setup: it reads the
-   machine's total RAM ([[Parallel Agents#Studio RAM gate]]).
+   machine's total RAM ([[Parallel Agents#Opening and closing Studio]]).
 
 ## The order of work
 **Step 0: start from [[StudStart]]** (`Documents\roblox\StudStart`): `lune run new <Name>`
