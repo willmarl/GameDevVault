@@ -40,14 +40,9 @@ there, not here):
 - **Rule:** treat "button did nothing" as unverified until reproduced by the instance path or a
   hotkey; give every card or menu action a hotkey ([[AI Playtester]]). In the Device Simulator
   x is skewed too (a click aimed at x 564 landed at 502 on a big phone), so read positions from
-  the instance, or click by `instance_path` with the simulator off. With the simulator on, MCP
-  mouse input may not reach the emulated screen at all (`GetMouseLocation` never moved): give
-  the client small debug BindableFunctions (open a window by name, jump to a tutorial step) and
-  drive the phone check through them.
+  the instance, or click by `instance_path` with the simulator off.
 - **Example:** HarvestHex, 2026-11-26. Again in ToyFactory M1, 2026-12-02: a "Build toggle ignores
-  3 of 4 clicks" finding cost a fix round; with corrected clicks it worked 10 of 10. GemMine round 2,
-  2026-12-05: on the Galaxy A06 preset no click landed; `MusicDebug:Invoke("open", name)` and a
-  Tutorial `Debug` hook opened every window for the screenshots.
+  3 of 4 clicks" finding cost a fix round; with corrected clicks it worked 10 of 10.
 
 ### A test walk that cut nothing
 - **Symptom:** a scripted test walk cut no wheat.
@@ -83,17 +78,6 @@ there, not here):
 - **Example:** DigPower, 2026-11-21 and 11-23.
 
 ## Phones and performance
-
-### The tutorial coach covered the window on a phone
-- **Symptom:** a read-only UI review computed that on an 844 x 390 phone the tutorial coach card
-  sat on the open window's lower rows and price tags and ate their taps; the desktop check had
-  passed.
-- **Cause:** a 340-tall window leaves free bands above and below it on a desktop, but on a
-  phone the window fills the screen, so the coach fell back onto it.
-- **Rule:** an overlay that talks over a window reserves its own room: the window it is about is
-  built shorter while it shows; over other windows it hides when no band fits. Check overlays
-  on the shortest phone preset (Galaxy A06, 800 x 360), not only the desktop.
-- **Example:** GemMine round 2, 2026-12-05 (`Root.setWindowRoom`, `Plan.CoachFor`).
 
 ### Rocks became balls on phones
 - **Symptom:** the rocks fell back to SpecialMesh balls and the bucket to one block, on phones
@@ -135,29 +119,8 @@ there, not here):
 
 ### glTF came in rotated and dark
 - **Symptom:** an uploaded glTF model was rotated and too dark.
-- **Rule:** pre-rotate x,z to -x,-z (an FBX turns the same way) and write sRGB colours
-  ([[3D Models and Meshes]]).
-- **Example:** DigPower, 2026-11-23. GemMine, 2026-12-07: the art spike's first carved wall (FBX)
-  faced into the rock until the export pre-turned it.
-
-### Gems drew nothing on the live game
-- **Symptom:** on the owner's phone, version 9 showed no gems; the bins filled and the sounds played.
-- **Cause (most likely):** the gem meshes were uploaded that day and hadn't passed Roblox's
-  processing and review. Studio always draws your own assets, so every Studio test passed.
-- **Rule:** check every upload reads `Completed` before publishing, and keep a per-device primitive
-  fallback ([[3D Models and Meshes]]).
-- **Example:** GemMine, 2026-12-05 (v9), fixed in v10; round 3 waited about 1.5 hours for 8 models.
-
-### Carved meshes drew without their texture
-- **Symptom:** every uploaded cave-kit mesh drew as plain Sandstone in the game, while the same
-  check run through the Studio MCP's `execute_luau` said the MaterialVariant was fine.
-- **Cause:** a game script can't read `MaterialVariant.ColorMap` ("lacking capability Plugin"). The
-  code read it inside a `pcall` to test that the variant had a map; the read failed, so every piece
-  skipped the variant. `execute_luau` runs with plugin capability, so the check passed there.
-- **Rule:** test a variant by existence (`MaterialService:FindFirstChild(name)` and
-  `IsA("MaterialVariant")`), never by reading its maps from game code. Verify game code with a
-  readout from the running game, not by re-running its logic in `execute_luau` ([[Roblox Gotchas]]).
-- **Example:** GemMine, 2026-12-08 (round 4 Phase 1b; fixed before version 13).
+- **Rule:** pre-rotate x,z to -x,-z and write sRGB colours ([[3D Models and Meshes]]).
+- **Example:** DigPower, 2026-11-23.
 
 ### Owner-uploaded music stayed silent
 - **Symptom:** a music track the owner uploaded didn't play in the game.
@@ -198,12 +161,7 @@ there, not here):
 
 ### Publishing a place said "Server is busy"
 - **Symptom:** the Place Publishing API answered `409 Conflict: Save failed. Server is busy`.
-- **Cause:** usually Roblox's side, transient. But if the place has collaborative editing (Team
-  Create) on and is open in Studio, the 409 never clears: the edit session holds the place.
+- **Cause:** Roblox's side, transient.
 - **Rule:** retry every 45 s in the background; it went through within a few minutes
-  ([[Open Cloud Recipes]]). If it still fails and Team Create is on, turn Team Create off over the API
-  (`PATCH /legacy-develop/v1/universes/{u}/teamcreate` with `{"isEnabled": false}`, scope
-  `legacy-team-collaboration:manage`); that closes Studio's collaborative session, and later API publishes
-  work with Studio open.
-- **Example:** SpiritDrift, 2026-12-03 (main v21), transient. GemMine, 2026-12-04: Team Create on, no
-  retry helped; `tools/dev.py collab off` fixed it ([[GemMine]]).
+  ([[Open Cloud Recipes]]).
+- **Example:** SpiritDrift, 2026-12-03 (main v21).

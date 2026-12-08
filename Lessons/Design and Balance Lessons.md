@@ -209,16 +209,6 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   with a thin solid strip on the far side; never lock the camera ([[Camera and Controls]]).
 - **Example (RetailHideout):** M2 playtest round, 2026-12-02 (8.6 -> 12.5 studs at the spawn).
 
-### The camera zoomed out of the cave
-- **Symptom:** in a closed cave the player could zoom out through the rock lid and see the empty
-  world around it.
-- **Cause:** Roblox's default `CameraMaxZoomDistance` is 400 studs, far more than a closed
-  interior holds.
-- **Rule:** in a closed world cap the zoom at what the world contains; a vehicle that raises the
-  minimum zoom keeps it under the cap ([[Camera and Controls]]).
-- **Example (GemMine):** round 4 Phase 1b, 2026-12-08: the cave caps zoom at 50
-  (`Config.Cave.MaxZoom`).
-
 ### Plot rims flickered on the ground
 - **Symptom:** in the first owner playtest the rim around each dig site flickered against the
   world ground, worse while the camera moved.

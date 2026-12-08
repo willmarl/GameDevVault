@@ -71,4 +71,3 @@ full list is
 - [[SailHome]]: an incremental simulator built as a water speed obby: you drive a toy boat through numbered stages that need more Speed (in progress; the first design, a wave-smashing distance run, was dropped at Gate A)..
 - [[HaulBrawl]]: an objective shooter where a grab gun's output is the score (in progress).
 - [[DinoDig]]: an incremental simulator of the dig-and-sell kind: dig down through the ages, sell fossils, hatch dinosaurs that dig with you (planned).
-- [[GemMine]]: an incremental simulator gem pusher: push a carpet of gems onto belts, smelt and sell the bars, open deeper zones, rebirth (in progress; private test build).

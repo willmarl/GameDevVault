@@ -92,8 +92,6 @@ it: `git worktree remove` follows the link and empties the main checkout's copy.
   between rounds, before notes and commits, and when done; never leave it sitting in Play. The
   orchestrator runs `studio-close.ps1 -Place agent-<id>` on every builder that reports, and
   `-List` at each merge.
-  > Example (GemMine, 2026-12-05): with three builders' Studios open, the owner said "make sure
-  > youre closing windows that arent being used".
 - Questions come back to the orchestrator, never to the owner ([[Working with the Owner]]).
 - The report: the commit hash, the files changed, the check counts, what a Studio check should
   look at (with the dev commands that set up each state), **what is not verified**, and anything
@@ -156,11 +154,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File <vault>\Tools\studio-close.p
 
 `Tools\studio-ram-gate.ps1` stays for a plain RAM check (now 4.5 GB per Studio).
 
-> Example (GemMine, 2026-12-07): the old gate counted 2 GB per Studio; three builder Studios
-> really took 12 GB, RAM sat at 31.1 of 31.9 GB, Windows paged and the owner's game froze, and
-> each Studio pulled itself in front of their game. They asked for no alt-tabbing and for
-> Studios to stop adding up. Builders also lost `$studio.Id` between shell calls (shell state
-> doesn't persist), so `Stop-Process -Id $studio.Id` never ran: close by owner name instead.
 
 ## Usage budget and limits
 - **Budget:** how freely to fan out depends on the owner's plan; it's in their [[Environment]].

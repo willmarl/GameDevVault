@@ -29,17 +29,6 @@ a touch thumbstick and a gamepad.
 - **A fixed tilt** is slightly tilted down, not straight down, so characters read.
 - **Characters whose weapons hit in front turn instantly:** Humanoid AutoRotate off, snap to the
   move direction. Roblox's default turn-around breaks kiting.
-- **Pushing and plowing can use tank controls where the push happens.**
-  - Up and down drive along the facing and never turn; left and right turn, standing still or while moving.
-  - The hub or yard keeps Roblox's default controls, and the camera stays free.
-  - On foot: Humanoid AutoRotate off, `Humanoid:Move(facing * throttle, false)` after the ControlModule
-    (RunService.PreSimulation), and an AlignOrientation on the root for the turn. Setting the root's CFrame
-    would shove a welded tool through walls.
-  - With AutoRotate off, shift lock can't turn the character to the camera (a LocalScript can't turn shift
-    lock off).
-  > Example (GemMine, 2026-12-08): the owner asked for it in the mine. Backing up lifts the blade so it never
-  > drags gems back, and only the blade pushes, never the body (`client/Tank.luau`, `client/Vehicle.luau`,
-  > `client/BladeLift.luau`) ([[GemMine]]).
 - **Don't make players aim when aiming isn't the fun.** The tool acts where the player or
   vehicle faces.
 - **A control toggle has a plain-language name and lives in Settings,** not on the HUD (for
@@ -60,19 +49,6 @@ a touch thumbstick and a gamepad.
   > Example (RetailHideout): the 12 x 16 hideouts sat between 20-stud stock-room bands; the
   > camera sat 2-8 studs out until the bands became pass-through bodies with colliders
   > ([[RetailHideout]]).
-- **A closed world caps the zoom.** Roblox's default `CameraMaxZoomDistance` is 400 studs, so in a
-  cave or a sealed interior the camera can pull out through the roof. Set
-  `Player.CameraMaxZoomDistance` to what the world holds; a vehicle that raises the minimum zoom
-  keeps it under the cap and restores both on dismount.
-  > Example (GemMine): the round 4 cave caps zoom at 50 studs (`Config.Cave.MaxZoom`) ([[GemMine]]).
-- **Fading what blocks the view (waiting for the owner's call).** The rule above says never lock or
-  script the camera. A client fader that never moves the camera and only changes transparency may
-  be allowed: each frame it casts thin cones from the camera to the character's head, middle and
-  feet and fades only tagged rock in the way (never the items players push, vehicles or players),
-  with a dead band and a short hold so pieces don't flicker. Ceilings and walls are one-sided meshes
-  drawn only from inside. Roblox's Invisicam would fade everything in the way, the pushed items too.
-  > Example (GemMine, 2026-12-08): `src/client/CaveFade.luau`, about 0.15 ms a frame. Built without
-  > asking for the round 4 test cave; the owner judges it after playing version 13 ([[GemMine]]).
 - **Touch:** keep the thumbstick and jump zones clear of every button and window; a "Play" or
   "walk to" action cancels the moment the player steers.
 - **Mouse-locked games:** a `Modal` button inside a ScrollingFrame frees the first-person cursor

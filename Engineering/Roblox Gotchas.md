@@ -11,8 +11,6 @@ fps, simulated mouse) are canonical in [[Studio MCP]] "Gotchas" and "Studio hygi
 ## Engine: characters, models, physics
 | You see | Why | Do |
 |---|---|---|
-| Vehicles or players stop dead at a spot where nothing shows | a part made invisible (`Transparency = 1`) still collides | whatever hides a part also sets `CanCollide = false` (GemMine's opened gate sign hung at rider head height over a belt gap, 2026-12-06) |
-| Walls flicker as the camera moves | two parts' faces lie in the same plane (two neighbouring builds meeting on one face) | never let separate builds share a face plane: inset one by 0.05-0.1; scan for coplanar overlaps (GemMine `tools/studio/zfight-scan.luau`) |
 | Writing an R15 root joint's `C0` errors or does nothing | the R15 root is an AnimationConstraint; its `C0` is read-only | rotate through its `Attachment0`; Motor6D as a fallback |
 | A pose written in code (hands on a steering wheel, holding a tool) never shows on a live avatar, while Lune tests pass | live R15 avatars can have **no Motor6D at all**: every joint (shoulders, elbows, waist, neck, root) is a kinematic AnimationConstraint (Roblox's upgraded avatar joints); code that looks for `Motor6D` finds no rig and quietly skips | find each joint by name and accept a Motor6D **or** an AnimationConstraint; for the constraint C0 / C1 are `Attachment0.CFrame` / `Attachment1.CFrame` (Part0 = Attachment0's parent); writing `.Transform` in `RunService.PreSimulation` overrides the animation for both kinds. Build test rigs of both kinds. Seen in SpiritDrift's driver pose, 2026-12-02 |
 | A model jumps to a tilted pose on `PivotTo` | `Model:PivotTo` moves the PrimaryPart's own (rotated) CFrame to the target | give a model with a rotated PrimaryPart an upright pivot first: `PrimaryPart.PivotOffset = rotation:Inverse()` |
@@ -65,13 +63,10 @@ fps, simulated mouse) are canonical in [[Studio MCP]] "Gotchas" and "Studio hygi
 ## Assets and Open Cloud
 | You see | Why | Do |
 |---|---|---|
-| A glTF upload comes in rotated and dark; an FBX comes in rotated | Roblox turns both half a turn about Y; glTF colours are stored unconverted | pre-rotate x,z -> -x,-z and write sRGB colours ([[3D Models and Meshes]]) |
-| A part never wears a MaterialVariant your code checked first | game scripts can't read a variant's `ColorMap` or `NormalMap` ("lacking capability Plugin"); a `pcall` on the read fails quietly, while the same check passes in `execute_luau` (plugin capability) | check that the variant exists (`FindFirstChild` and `IsA("MaterialVariant")`), never read its maps (GemMine, 2026-12-08) |
+| A glTF upload comes in rotated and dark | axis and colour-space differences | pre-rotate x,z -> -x,-z and write sRGB colours ([[3D Models and Meshes]]) |
 | Universe PATCH ignores the name; an icon PATCH with JSON gives 404 | the name lives on the start place; icon updates need multipart | name via the start place; multipart with a dummy `unused` file part ([[Open Cloud Recipes]]) |
 | Open Cloud answers 401 "Missing API Key" from a tool that worked before | the tool copied a helper module's `KEY` at import; the helper started reading its key lazily, so the copy was `""` | call the helper's key loader (`load_key()`); never copy a module's secret at import (DinoDig, 2026-12-03) |
 | An uploaded image stays blank in an ImageLabel | you have a decal id, not its image id | resolve the image id ([[Open Cloud Recipes]]) |
-| Meshes show in Studio but not in the live game | Studio always draws your own assets; the live game waits until Roblox has processed and passed them | wait for the thumbnails API to read `Completed` before publishing; keep a primitive fallback ([[3D Models and Meshes]]) |
-| `PreloadAsync` reports "Asset type does not match requested type" for a mesh id, and the mesh never shows | a bare `rbxassetid://` string is fetched as an image | preload a SpecialMesh or MeshPart with the MeshId set (GemMine's monument, 2026-12-06) |
 | Publishing made a second game | "Publish" from a fresh file can create a new universe | Publish As -> the existing game ([[Publishing]]) |
 
 ## Lune, files and scripts

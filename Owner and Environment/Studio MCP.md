@@ -62,15 +62,6 @@ the app's built-in browser, logged in there by the owner; the owner only checks 
 - Studio's simulated mouse can't reproduce cursor-lock bugs (results depend on window focus):
   bisect those with real-play builds.
 - The camera follows script overrides: restore it after tests.
-- In Play, `screen_capture` ignores its camera arguments. To frame a shot, set
-  `workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable` and a `CFrame.lookAt` from a
-  Client `execute_luau`, capture, then set `Custom` back (and show any ScreenGuis you hid).
-- A minimized Studio, or one whose screen is off (the owner away), draws no frames:
-  - `screen_capture` times out;
-  - render-step code (`RenderStepped`, `BindToRenderStep`) never runs.
-  Drive client logic that tests must exercise from `RunService.PreSimulation` or `Heartbeat`, and check results
-  in numbers from a Client `execute_luau`. Say in the report that nobody has looked at it yet.
-  > Example (GemMine, 2026-12-08): the tank controls moved to PreSimulation so a minimized test Studio drives.
 - Studio Play uses your account: Premium shows up as x1.1 on popups. Use Test > Clients and
   Servers for clean numbers ([[Testing]]).
 - Performance numbers from a background (throttled) Studio window are not valid: measure in a
