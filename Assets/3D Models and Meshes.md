@@ -34,6 +34,28 @@ tool stand, a nest). Bare boxes read as unfinished at the first owner playtest.
 > and an AI-mesh trial for the organic scenery were the fix ([[DinoDig]],
 > [[Design and Balance Lessons#Old primitives on display models]]).
 
+## Attractions do the moving
+When a toy or machine is the attraction (a lift, an elevator, a screw, a seesaw, a launcher), the
+toy itself moves the player's object; never a generic ramp, belt or bridge running under or
+through it with the toy as decoration beside it. The object sits in, on or against the toy, and
+the toy's motion carries it; at most a short entry and exit stub joins it to its neighbours.
+Its geometry and its animation must match the scripted path exactly (nothing floats, sinks or
+passes through a wall), and it must be physically believable (a slide banks toward its axis, a
+loop's floor faces its centre, nothing twists the object out).
+- Every attraction model is checked from the player's distance: would a kid name the toy at a
+  glance? A recognisable silhouette, layered detail (trims, bevels, bolts, stripes, wheels with
+  hubs), toy colours and finishes over bare grey, smooth curves (short overlapping segments with
+  fillers, never saw-tooth joints).
+- Give the owner a gallery of every piece/attraction (a dev area) so they can QA them all at once.
+
+> Example (BuildMarbleRun, 2026-12-09): in the Dev Gallery the owner found the Twisty Screw Lift,
+> the Toy Train Lift, the Bucket Elevator and the Toy Elevator all carrying the marble on a plain
+> ramp inside or beside the toy, a Coil Drop that was just a ramp, jagged spiral and loop slides
+> that rolled the marble sideways, and models "so primitive" they read as unfinished (a castle
+> drawbridge "i dont even know what im looking at"). The xylophone, whose keys are the track,
+> was the model to follow. Round 10 reworked them with per-piece channel spans
+> (`track = { {u0, u1} }`, `{}` = none) ([[BuildMarbleRun]]).
+
 ## Generated meshes -> uploaded Models
 For shapes made in code (rocks, a tool head) that must work on phones ([[Performance and Mobile]]):
 1. Dump the triangles from the shape module (e.g. `tools/<shape>_export.luau` -> `*_tris.json`).
