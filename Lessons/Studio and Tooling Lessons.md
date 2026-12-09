@@ -33,6 +33,20 @@ there, not here):
 
 ## Testing in Studio
 
+### A white world in every screenshot
+- **Symptom:** `screen_capture` in an agent Studio showed the UI over a blank white 3D world, in
+  Play and Edit; two builders passed 3D work (a chest, a follow camera) seen only "by numbers".
+- **Cause:** `studio-launch.ps1` opens Studio minimized, and a minimized Studio draws its UI but
+  no 3D frames.
+- **Rule:** before judging anything 3D, restore the agent Studio behind the owner's windows
+  without activating it:
+  `. <vault>\Tools\studio-common.ps1; $h=(Get-Process -Id <pid>).MainWindowHandle; if ([AgentWin]::IsIconic($h)) { [AgentWin]::RestoreBehind($h) }`.
+  Aim shots with `screen_capture`'s `camera_position` / `look_at_position` (in Play, setting
+  `workspace.CurrentCamera` from `execute_luau` is overridden). A white world is "not seen",
+  never "verified". ([[Parallel Agents#Opening and closing Studio]])
+- **Example (BuildMarbleRun round 9, 2026-12-08):** the Dev Gallery builder found it; after the
+  restore its captures showed the whole gallery.
+
 ### The AI playtester's dead buttons
 - **Symptom:** the AI playtester reported buttons that did nothing; two fix rounds went to it.
 - **Cause:** its clicks landed ~58 px off (screenshot vs input coordinates); one real bug was in

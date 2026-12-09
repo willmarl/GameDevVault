@@ -139,7 +139,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File <vault>\Tools\studio-close.p
   Studios opened in the last 3 minutes will still grow to) under total RAM - 1 GB. It waits up to
   15 minutes; exit 1 = no room: finish with Lune checks, or close yours and retry.
 - **One per owner:** launching again closes that owner's previous Studio.
-- **Quiet:** Studio starts minimized, not activated, at below-normal CPU priority.
+- **Quiet:** Studio starts minimized, not activated, at below-normal CPU priority. A minimized
+  Studio draws no 3D: restore it behind the owner's windows before any 3D screenshot
+  ([[Studio and Tooling Lessons#A white world in every screenshot]]).
 - **The focus guard** (`studio-focus-guard.ps1`, started by the launcher, logs to
   `%LOCALAPPDATA%\StudioAgents\guard.log`): Studio takes the foreground on load and on Play even
   with Windows' focus lock at its maximum. The guard checks every 50 ms and hands focus straight
