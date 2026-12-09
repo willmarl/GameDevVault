@@ -57,7 +57,7 @@ genre is [[Genre Feature Checklist]].
 
 | Genre | Page | Built by us |
 |---|---|---|
-| Incremental simulator ("+1" games) | [[Incremental Simulator]] | yes, [[DigPower]]; in progress, [[SailHome]]; planned, [[DinoDig]] |
+| Incremental simulator ("+1" games) | [[Incremental Simulator]] | yes, [[DigPower]]; in progress, [[SailHome]]; planned, [[DinoDig]], [[GooBlast]] (blast-jump speed obby) |
 | Roguelite survivors | [[Roguelite Survivors]] | yes, [[HarvestHex]] |
 | Obby and platformer | [[Obby and Platformer]] | researched |
 | Tycoon and idle | [[Tycoon and Idle]] | in progress, [[BuildMarbleRun]] |
@@ -149,6 +149,7 @@ Games we built, with their ids, decisions, numbers, results and reusable code.
 - [[RetailHideout]]: a [[Stealth and Hide]] game: hide in a mega-store overnight, keep a night streak, steal from rivals (in progress)
 - [[HaulBrawl]]: an objective [[Shooter and Combat]] game: grab props with a physics gun, score the kg in your base at the whistle (in progress)
 - [[DinoDig]]: an [[Incremental Simulator]] of the dig-and-sell kind: dig down through the ages, sell fossils, hatch dinosaurs that dig with you (planned)
+- [[GooBlast]]: an [[Incremental Simulator]] built as a blast-jump speed obby: lay goo stickies, pop them, launch; +1 sticky per rebirth (planned)
 - [[Ads Tests]]: every paid ad test and its result
 
 ## Lessons

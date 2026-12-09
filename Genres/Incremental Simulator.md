@@ -182,6 +182,18 @@ this page.
 > Speed Required, boats whose tricks open shortcut lanes, and free respawns. The first design (a
 > wave-smashing run with one steering axis) failed at Gate A. See [[SailHome]].
 
+- **A paid revive instead of free respawns** is the other common shape. A fall sends you to the
+  stage start, and an 8 s "Revive here" prompt is offered (free once, then an escalating price
+  that resets on a stage clear). This works when stages are short (15-60 s) and **every action on
+  the way back still pays the stat**, so the replay doubles as training.
+- **Launch obbies (blast or slingshot jumps)** need the real launch on a capped curve of the stat,
+  with landings sized for the expected loadout ±1. A geometry check proves every jump is
+  clearable and never needs one exact count.
+
+> Example (GooBlast): sticky-bomb jumping with TF2-style movement. +1 Blast per launch, +1 sticky
+> per rebirth, fall = stage start + paid revive, catch walls only in zone 1, and TF2 techs as
+> optional Expert shortcuts. See [[GooBlast]].
+
 ## Dig-and-sell simulators
 *Researched from teardowns of popular dig and mining sims (2026-12-02), not yet shipped.*
 Dig blocks, fill a bag, sell, buy a better tool. Depth is the frontier, and the best depth is the
