@@ -135,7 +135,7 @@ subagent's, goes through the vault's launcher (it includes the RAM gate):
 powershell -NoProfile -ExecutionPolicy Bypass -File <vault>\Tools\studio-launch.ps1 -Place build\<you>.rbxl -Owner <you>
 powershell -NoProfile -ExecutionPolicy Bypass -File <vault>\Tools\studio-close.ps1 -Owner <you>
 ```
-- **Room:** at most 2 agent Studios at once, and RAM in use + 4.5 GB per new Studio (plus what
+- **Room:** no fixed count (the owner, 2026-12-08: "open as many as you can staying within ram limits"; `-Max N` still caps it when the owner is busy on other games): RAM in use + 4.5 GB per new Studio (plus what
   Studios opened in the last 3 minutes will still grow to) under total RAM - 1 GB. It waits up to
   15 minutes; exit 1 = no room: finish with Lune checks, or close yours and retry.
 - **One per owner:** launching again closes that owner's previous Studio.

@@ -56,7 +56,7 @@ to spend usage (owner, 2026-11-30).
 - **Studio never disturbs the owner** (the "Opening and closing Studio" section of
   `Parallel Agents.md`). Every Studio launch, yours or a subagent's, goes through
   `powershell -NoProfile -ExecutionPolicy Bypass -File <vault>\Tools\studio-launch.ps1 -Place build\<you>.rbxl -Owner <you>`:
-  at most 2 agent Studios, 4.5 GB each against total RAM - 1 GB, one per owner, opened minimized
+  as many agent Studios as RAM allows (4.5 GB each against total RAM - 1 GB; no count cap), one per owner, opened minimized
   at low priority, with a focus guard that hands focus back if Studio jumps in front of the
   owner's game. Exit 1 = no room: finish with Lune checks. Close it with
   `studio-close.ps1 -Owner <you>` the moment you stop needing it; the orchestrator runs

@@ -6,7 +6,7 @@
 
   What it does:
   - One Studio per owner: closes this owner's previous Studio first.
-  - Waits for room (up to -WaitSeconds, default 15 min): at most -Max agent Studios at once (default 2), and the
+  - Waits for room (up to -WaitSeconds, default 15 min): at most -Max agent Studios at once (default 0 = no count cap: RAM decides), and the
     RAM in use + 4.5 GB per new Studio (plus what Studios opened in the last 3 minutes will still grow to)
     stays under total RAM - 1 GB. A Studio with a game loaded takes 4.4-4.9 GB, not the 2 GB the old gate assumed.
   - Starts Studio minimized and NOT activated, at below-normal CPU priority, so it never jumps in front of a game.
@@ -22,7 +22,7 @@
 param(
   [Parameter(Mandatory = $true)][string]$Place,
   [Parameter(Mandatory = $true)][string]$Owner,
-  [int]$Max = 2,
+  [int]$Max = 0,
   [double]$PerStudioGB = 4.5,
   [int]$WaitSeconds = 900,
   [switch]$NoGuard
@@ -47,7 +47,7 @@ while ($true) {
       if (((Get-Date) - $a.Started).TotalMinutes -lt 3) { $growing += [math]::Max(0, $PerStudioGB - $a.RamGB) }
     }
     $after = $used + $growing + $PerStudioGB
-    if ($agents.Count -ge $Max) {
+    if ($Max -gt 0 -and $agents.Count -ge $Max) {
       return @{ Why = ('{0} agent Studios already open (max {1}): {2}' -f $agents.Count, $Max, (($agents | ForEach-Object { $_.Owner }) -join ', ')) }
     }
     if ($after -ge $limit) {
