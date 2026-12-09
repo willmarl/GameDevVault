@@ -59,6 +59,12 @@ Rules:
 - HUD extras (chips, live-ops, bars) hide under an open window, on a match pad, and in trailer
   shots.
 - A friends indicator (bottom right) shows an active friend boost ([[Retention and Live-ops]]).
+- **Keep the top row uncluttered.** Social boosts (the friend boost) sit on the right side, not
+  among the left-hand chips and buttons. A free-rewards chest is a **world object**, not a top
+  button: a chest with a floating "Free Rewards" label in the hub or plaza whose window opens by
+  itself when the player walks up ([[Retention and Live-ops#The community group]]).
+  > Example (BuildMarbleRun, 2026-12-08): the owner moved the friends boost to the right and
+  > asked for Free Rewards as a chest in the plaza, not a top-right button ([[BuildMarbleRun]]).
 - HP bars are pill-shaped.
 - Show an all-time stat (the sum across resets) where resets exist ([[Progression Systems]]).
 
@@ -102,6 +108,12 @@ Rules:
 - **Crate and roll windows:** crates themed by tier (for example wooden, steel, golden), an Auto button that opens one at a time until the currency runs
   out; working hotkeys; odds shown. Don't add an odds card the wheel already shows; the buy-spin
   button sits inside the spin window.
+- **A shop shortcut inside a menu closes the menu and walks the player to the shop.** When a
+  menu runs out of something (a build menu out of pieces) and offers a button to the place that
+  sells it, the button closes the menu and teleports the player to stand in front of that
+  stall; it never opens a shop window on top of the activity.
+  > Example (BuildMarbleRun, 2026-12-08): the build menu's "Toy Shop" button closes the menu and
+  > puts the player in front of the Toy stall ([[BuildMarbleRun]], [[Tycoon and Idle]]).
 - **Shop product renders use the real model** with an outline, never a primitive stand-in.
 - **Leaderboards** look like a podium (1st/2nd/3rd colours, icons, coloured numbers) and
   scroll to a top 50 with "Your rank" fixed below; the how-to is on [[Leaderboards]].
@@ -130,6 +142,12 @@ Rules:
 - **A button that starts a slow action** (a teleport, back to hub, start match, a purchase) shows a spinner
   and a "Going to ..." label at once, ignores repeat presses, and stays busy until the action
   really finishes or fails (then one error toast; the re-enabled button is the retry).
+- **Teleport and navigation buttons never have a cooldown or debounce:** every click works at
+  once (a "go to my plot / shop / hub" button that ignores clicks for a few seconds reads as
+  broken). Guard against double teleports on the server or by the player's current state, not
+  by a lockout timer. Slow actions that really take time follow the busy-button rule above.
+  > Example (BuildMarbleRun, 2026-12-08): for about 3 s after joining the top teleport buttons
+  > did nothing; the owner: every click must work at once ([[BuildMarbleRun]]).
 - **Toggles show their state unmistakably:** a segmented Off | On with the chosen side coloured
   and a tick, plus a status chip others can see. No unrelated button sits beside a toggle.
 - Hover grows the text as well as the button, never shifts header icons, and never squashes a
@@ -148,6 +166,10 @@ Rules:
 ## Words and icons
 - **Use words players already know.** Rename a generic feature to fit the theme only if it is
   still instantly understood ("pets" beats "drones").
+- **Label things with the player's word for them:** "My Plot", not "My Run"; "Clear plot", not
+  "Clear run". Internal or design-doc names never reach a button.
+  > Example (BuildMarbleRun, 2026-12-08): "My Run" became "My Plot" and "Clear run" became
+  > "Clear plot" ([[BuildMarbleRun]]).
 - **A name says what it is:** "Titles" implies a name tag, so a progress list is "Medals" or
   "Achievements". Short labels look polished ("Medals").
 - Don't name a stat after a resource that drains ("Power"); use a word for something that grows.

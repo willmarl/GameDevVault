@@ -132,6 +132,16 @@ costs 140K / 4.8M / 180M / 300M / 800M.
 ## 6. Results
 None yet.
 
+### Round 9 owner notes (2026-12-08)
+Playtest rules, each now on its topic page:
+- Teleport and nav buttons never have a cooldown; the top buttons did nothing for ~3 s ([[UI and HUD Rules]]).
+- Player words on labels: "My Plot", "Clear plot" (not "My Run" / "Clear run") ([[UI and HUD Rules]]).
+- The build menu's "Toy Shop" shortcut closes the menu and teleports the player in front of the shop ([[UI and HUD Rules]]).
+- Top row uncluttered: friends boost on the right; Free Rewards is a plaza chest with a floating label that opens on walk-up ([[UI and HUD Rules]], [[Retention and Live-ops]]).
+- A Dev Gallery under the map shows every piece, toy and pet in labelled rows for art QA ([[Design Process]]).
+- The R$ 699 Galaxy Marble must be the strongest marble; cash boosters a felt edge; the capsule stays Cash-only ([[Monetization and Pricing]], [[Owner Preferences]]).
+- A "watch the marbles" follow-camera button, orbit still allowed ([[Camera and Controls]]).
+
 ## 7. What we'd do differently
 - **Gadgets first.** The first prototype had only plastic track pieces; the owner expected
   Rube Goldberg contraptions (dominoes, pulley, bowling ball -> lever -> bell, boxing glove, RC

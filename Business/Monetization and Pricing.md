@@ -37,6 +37,10 @@ What to sell in each genre: [[Monetization by Genre]]. What Roblox forbids: [[Po
    priced on the pair's total ("x2 + x4 = 138 for +300% beats x2's 49 per +100%").
 4. **One expensive anchor** (R$ 699-799), shown first in its section: it makes R$ 99-149 look fair,
    and the few big spenders need something to buy.
+   **The anchor must be the strongest item in its category, and the player must feel it**
+   (clearly beyond the next tier, not a few percent). A weak anchor reads as a rip-off.
+   > Example (BuildMarbleRun, 2026-12-08): the R$ 699 Galaxy Marble has to be the best marble in
+   > the game, clearly noticeable ([[BuildMarbleRun]]).
 5. **A decoy middle**: the middle pack sits next to a much better big one ("GREAT DEAL" on the
    middle is fine only when it is true, e.g. more per R$ than the small one).
 6. **A one-time starter pack** with a real deadline (e.g. 48 h from the first finished session):
@@ -56,6 +60,14 @@ What to sell in each genre: [[Monetization by Genre]]. What Roblox forbids: [[Po
     (a goal, a currency price), except pure extras (an anchor, a top trail). Robux skips the grind.
 13. In PVP, **no purchase changes damage or defence**. An account level gives rewards, not stats
     ([[Progression Systems]]).
+
+## Boosters and random rewards
+- **A timed booster is a felt edge,** not a rounding error: if the player can't tell it is on,
+  it won't sell twice. Size it so the HUD number visibly jumps ([[Economy and Balance]]).
+- **Random-reward capsules and crates are paid in the game's soft currency only:** no Robux
+  button on the capsule itself (a paid random item is a policy risk, [[Policy and Safety]]).
+  > Example (BuildMarbleRun, 2026-12-08): owner taste: cash boosters must be a felt edge, and
+  > the random capsule stays Cash-only ([[BuildMarbleRun]]).
 
 ## Where the store shows
 - The HUD's **Shop** button opens the Robux shop (as in reference games).

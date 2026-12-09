@@ -74,6 +74,9 @@ Not for EngineerLab: that lab ignores this vault's rules (see the `engineer-lab`
   owns (SpiritDrift is the open-world RPG).
 - **Challenge means harsh:** guards, hazards and timers start strict.
 - **Big maps:** a real-place theme at real scale or bigger.
+- **Paid things must be felt:** the premium anchor is clearly the best of its category, and a
+  timed booster is a visible edge, not a barely noticeable bump (rules and the Cash-only random
+  capsule: [[Monetization and Pricing#Boosters and random rewards]]).
 
 ## Standing rules that live on other pages
 Each rule below is stated once, on its canonical page. Read that page when building the system.

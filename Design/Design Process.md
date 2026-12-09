@@ -103,6 +103,16 @@ After weeks on a game you can't see it fresh. Playtest on an alt account like a 
 player: no dev panel, no knowledge of where things are. Question the loop against the real
 audience's patience ([[Core Loop and Session Design]], [[Testing]]).
 
+## Ship a Dev Gallery for art QA
+Any game with many buildable or collectable models (pieces, toys, pets, gadgets) ships a
+**dev-only gallery**: an area under the map (stripped or hidden from live players) that shows
+every such model in labelled rows, one row per category. The owner walks it once to spot
+z-fighting, half-finished or mis-scaled models without hunting through shops and inventories.
+Generate it from the same data the game uses, so new items appear on their own
+([[Juice and Feel]], [[Testing]]).
+> Example (BuildMarbleRun, 2026-12-08): the owner asked for a gallery under the map with every
+> piece, toy and pet in labelled rows ([[BuildMarbleRun]]).
+
 ## Then verify the real thing
 Live servers behave differently from Studio: load times, phones, real accounts, other players.
 A feature that depends on timing gets a live check before it is called done

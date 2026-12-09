@@ -56,7 +56,9 @@ by us).
 - Settings: anyone can join, no approval.
 - In game: a big **FREE REWARDS** chest in the hub with a **pressure plate** in front of it, visible
   from the spawn. Stepping on the plate opens the window and stepping off closes it; there is **no
-  HUD button** (owner, 2026-12-03). Once claimed, the chest dims for that player (glow, sparkles and
+  HUD button** (owner, 2026-12-03). The chest carries a floating "Free Rewards" label, and the
+  window opens by itself when the player walks up (never a top-right button, owner 2026-12-08;
+  [[UI and HUD Rules]]). Once claimed, the chest dims for that player (glow, sparkles and
   badge off, the plate says "Claimed") and stays as decoration. StudStart's `freerewards` builds it.
   The window has two rows:
   - **Like the Game!**: just asks. Rewarding likes is engagement manipulation, and there is no API

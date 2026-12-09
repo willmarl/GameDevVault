@@ -178,7 +178,9 @@ The standard pass stack (research) doesn't break the balance:
 ## Camera and controls
 The default third-person camera ([[Camera and Controls]]). Buttons are walk-over pads or click
 prompts; a walk-over buy is fine only when the player walked onto it on purpose (never a top-up
-on a walk-over pad).
+on a walk-over pad). Builder tycoons with moving objects add a follow-camera button
+([[Camera and Controls]]); a menu that runs out of pieces sends the player to the matching
+shop stall ([[UI and HUD Rules#Windows and menus]]).
 
 ## Engineering notes
 - **Plots:** identical models (Plot1..PlotN). Assign on join, clear the Owner on leave so the plot

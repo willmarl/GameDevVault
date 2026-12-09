@@ -62,6 +62,14 @@ a touch thumbstick and a gamepad.
   no longer turns the view.
   > Example (HaulBrawl): the owner asked for C / V like other Roblox FPS games (2026-12-03);
   > Left Alt stayed a hold after the Alt+Tab bug ([[HaulBrawl]]).
+- **A follow-camera button for things that move on their own.** Builder and tycoon games where
+  objects travel along something the player built (marbles on a track) offer a "watch" button
+  (for example "Watch the marbles") that makes the camera follow the moving objects of the
+  player's own build. The player can still orbit and zoom while it follows, and any steering
+  input or a second press returns the camera to the character. It is a plain button, not a
+  hotkey ([[UI and HUD Rules]]).
+  > Example (BuildMarbleRun, 2026-12-08): requested by the owner as a watch-the-marbles camera
+  > ([[BuildMarbleRun]], [[Tycoon and Idle]]).
 - **Gamepad:** default movement works for free with the built-in character controller; every
   window action needs a button, not only a click.
 
