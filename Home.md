@@ -137,6 +137,10 @@ Who the owner is, how they like to work, and the tools.
   template in `Personal.example/`)
 - [[ForgeGUI]]: a paid generation service (archived reference)
 
+## Misc
+- [[Qwen4 Local Workers]]: the homelab Qwen4 model as a typist for Opus; what to give it, the
+  first run's lessons
+
 ## Case studies
 Games we built, with their ids, decisions, numbers, results and reusable code.
 - [[DigPower]]: an [[Incremental Simulator]]; numbers in [[DigPower - Catalogue and Pacing]]
