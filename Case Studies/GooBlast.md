@@ -83,7 +83,23 @@ None yet.
   3. the loop wording and jump-map obstacles;
   4. the fail rule and TF2 techs.
 
+- 2026-12-09..10: Gate A in Studio (no HTML prototype: the verb is spatial). Owner changes:
+  - Q flips first person / free third person (click or tap to aim), no shoulder cam;
+  - ground snaps in both views, TF2 air strafe only in first person, no wall climb;
+  - "goo" renamed to sticky bomb; firing at max pops the OLDEST sticky (FIFO);
+  - no slick goo, no chaser maze: plain obby hazards;
+  - zones are realistic biomes (Plains, Harbor, Desert Canyon, City Rooftops, Volcano, Sky
+    Clouds), overshoot in zone 1 is a skip; the hub is an original demolition yard.
+- 2026-12-10: Gate A passed after the owner played the hub + Zone 1. Next: Blast per stud of
+  height, stud art, top-centre revive bar, wider Zone 1 with win pads and a tutorial stage.
+
 ## 7. Lessons
+- **Owner (2026-12-10):** the test course was too abstract to judge feel; the owner needed
+  the real hub and first zone ("I can't really gauge my part with the current build"). For a
+  spatial verb, build zone 1 for Gate A, not a lab course.
+- **Owner (2026-12-10):** a +1 stat that pays per launch crawls next to "+1 per step" games;
+  paying per stud of height makes the counter climb fast and big stacks pay off, without a
+  spam farm (tiny pops gain no height).
 - **Owner (2026-12-08):** a stat-driven launch obby can still punish overshoot. The risk is the
   exact-count trial-and-error loop ("like Super Meat Boy"). The answers:
   - landings sized for ±1 sticky;

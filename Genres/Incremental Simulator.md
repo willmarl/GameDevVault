@@ -186,11 +186,18 @@ this page.
   stage start, and an 8 s "Revive here" prompt is offered (free once, then an escalating price
   that resets on a stage clear). This works when stages are short (15-60 s) and **every action on
   the way back still pays the stat**, so the replay doubles as training.
+  The prompt is a small panel hanging top-centre (title, a shrinking timer bar, a Robux price
+  button and "No"), not a centred modal: the player still sees the course.
 - **Launch obbies (blast or slingshot jumps)** need the real launch on a capped curve of the stat,
   with landings sized for the expected loadout ±1. A geometry check proves every jump is
   clearable and never needs one exact count.
+- **Pay the stat per unit of the verb, not per action,** when actions are slow. A launch every
+  5-10 s paying +1 crawls next to "+1 per step"; +1 per stud of height gained climbs as fast and
+  makes the big launch the big payout. Measure it on the server and cap it by the physics, and
+  pay nothing under a small threshold so tiny repeated actions never farm.
 
-> Example (GooBlast): sticky-bomb jumping with TF2-style movement. +1 Blast per launch, +1 sticky
+> Example (GooBlast): sticky-bomb jumping with TF2-style movement. +1 Blast per stud of height a
+> launch gains (owner, 2026-12-10), Wins from a pad at every stage end, +1 sticky
 > per rebirth, fall = stage start + paid revive, catch walls only in zone 1, and TF2 techs as
 > optional Expert shortcuts. See [[GooBlast]].
 
