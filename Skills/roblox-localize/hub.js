@@ -153,7 +153,8 @@ window.LocHub = (() => {
       if (!opt) { failed.push(name); btn('Cancel', dlg)?.click(); await sleep(500); continue; }
       opt.click();
       await sleep(400);
-      btn('Confirm', dlg).click();
+      // (2026-12-12: the Add Language dialog's button is now "Continue"; was "Confirm")
+      (btn('Continue', dlg) || btn('Confirm', dlg)).click();
       await waitFor(() => have().has(name), 6000);
       added.push(name);
     }
