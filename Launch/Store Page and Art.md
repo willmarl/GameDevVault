@@ -74,6 +74,14 @@ Genre variants:
 - 512 x 512 upload.
 
 ## Making the art
+- Rule: **the page icon and thumbnails are generated on Atlas Cloud** (StudKit `tools/thumbgen`)
+  from real Studio captures. Real captures alone (cropped and captioned) are references, not the
+  finished art. It costs money, so ask the owner for the cap (usually $2-3 a game: one icon and
+  5 thumbnails at 3-4 takes each, plus a retry) at the gate where the other spends are asked; if
+  there is no yes yet, ask, don't ship screenshots instead.
+  > Example (BuildMarbleRun, 2026-12-12): the page went up with captioned Studio screenshots and
+  > no Atlas run, because the spend had not been asked for. The owner: Atlas is required, it is
+  > usually $2-3; approved $2, cap $3.
 - Generate with an image model, using the approved hero image as the **style** reference and real
   Studio captures as **subject** references, so the set is one family. Contact sheet per item, the
   owner or the agent picks, seeds and prompts logged ([[Icons and Images]]).
