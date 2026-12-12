@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: in progress; Gate A passed 2026-12-02, M1-M4 built, Gate B in progress (2026-12-12)
+status: in progress; Gate A passed 2026-12-02, M1-M4 built, re-themed to a gold rush at Gate B (2026-12-12), Gate B replay pending
 ---
 # ToyFactory
 
@@ -14,6 +14,8 @@ cosmetics. Started 2026-12-02 from the owner's pitch (mechanics referenced from 
 Satisfactory, shapez, build battles, WoW honor points and action-RPG seasons; nothing copied).
 
 Working titles (final at Gate D): Toy Factory Tycoon, Playroom Factory, Wind-Up Works.
+
+**Re-themed at Gate B (2026-12-12), owner:** "i just had another toy related game BuildMarbleRun, can instead change theme to western like california gold rush, can still keep train". It is now a gold-rush works (working title Gold Rush Works): Iron, Timber, Gold and Copper Ore become plates, planks, gold dust and coils, then sluice boxes, mine carts, steam drills, locomotives and gold dredges; the Build-Off is the Showdown. Only display names changed; ids, saves and analytics kept the toy names. The T2 shared-toy-brand decision below is dropped (see [[Owner Preferences]]: one theme per game).
 
 ### Owner decisions (2026-12-02)
 | Question | Answer |
@@ -39,6 +41,7 @@ challenge and the seasons, so no one loses their factory.
 | Prototype | `prototype/index.html` (one file, `window.ToyFactory`, headless bots); results `prototype/sim-results.md` |
 | Art direction | `art/concepts/contact-sheet.html` |
 | Universe / place | not created yet (Gate C) |
+| Icons | 76 group-owned Images (group 1036171636), ledger `art/icons/uploads.json`, uploader `tools/upload/upload.py` |
 | Store | all ids 0 until launch |
 
 ## 3. What we built vs the checklist
@@ -120,6 +123,8 @@ star thresholds from a calibration bot; a live match needs 2+ players who each e
   buried inside belts, the recipe picker not hiding the hint card).
 - 5,858+ checks, 0 failed; ~300 mutants, all caught.
 
+**M5a re-theme + the owner's 7 Gate B notes, 2026-12-12** (game repo `docs/handoff.md` M5a): tiles 4 -> 6 studs, 2-3-tile gold-rush rigs whose linkages a check proves mesh, a parts stock bought in the Shop, a whole-kind Upgrades tree replacing per-piece upgrades, hover stats, a DigPower-style gold chest for the group reward, 76 uploaded icons. Built by 6 parallel builders then 3 fix waves from two real-input AI playtests; 6,586 checks, ~320 mutants all caught. Pacing bots: first tech 3:51, Tier 2 21 min; a real-input AI new player first took 17:40 to the first tech (hidden first tile, one Smelter capping a 70-plate Order while the guide asked for Miners), fixed to a fitted 6:10.
+
 ## 7. What we'd do differently
 - **Write the first-loop guide and draw the resource patches in the first wave, not after the
   playtest.** The first AI playtest sat at 0 Coins for 4 minutes: nothing showed where to mine or
@@ -152,5 +157,9 @@ star thresholds from a calibration bot; a live match needs 2+ players who each e
 - **The playtester's "button did nothing" was the click offset again** (also HarvestHex): it cost a
   fix round. The rule is now in the [[AI Playtester]] page.
 
+- **Make the pacing bot play at a real player's pace.** The guide bot reached the first tech at 4:06 while a real-input AI new player took 17:40: the bot knew where the first tile was, laid belts instantly and saved for a Smelter the fresh save already had. A `real` pace profile fitted to the playtest (react 10 s, 15 s to find a tile, 1.5 s per belt tile) now runs beside it.
+- **Tall models break floor-ray picking.** When machines grew 2-3 tiles tall, clicks on them hit the tile behind; pick against a per-piece box from floor to model top.
+- **A gate on a hint must fit the first line a beginner builds.** The stuck-line hint needed 4 pieces; a first Showdown line has 2, so it never showed. Studio's fast mode used 1, which hid it.
+
 ## 8. Reusable code
-None yet.
+- `tools/upload/upload.py`: group-owned Image upload via Open Cloud with a sha256 ledger, moderation check and a Luau id-table writer.
