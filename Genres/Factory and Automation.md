@@ -114,6 +114,14 @@ not just multiply it, and give the player a way to copy a good build.
   be merged, a recipe that wastes a by-product.
 - **Don't build on someone else's IP:** Factorio, Satisfactory and shapez names, art and shapes
   stay out ([[Genre Index]]).
+- **Upgrades are a tree, not a button per piece:** one purchase raises every machine of a kind;
+  upgrading each placed piece by hand is a chore (owner, ToyFactory Gate B, 2026-12-12).
+- **Parts come from a shop:** pieces are bought into a stock (single and bulk) and placed from it;
+  a 0-stock hotbar cell quick-buys one so laying a line never stops for a shop trip.
+- **Hover shows the numbers:** a placed building and a hotbar cell show name, what it makes and its
+  rate per second / minute (on touch: select or long-press).
+- **Machines are big and show their works:** gears, flywheels, pulleys, pistons and linkages that
+  move while working and stop when starved, readable from the walking camera.
 - Round costs and the number formats: [[Economy and Balance]].
 
 ## Systems checklist (MVP defaults)

@@ -158,6 +158,11 @@ Rules:
 ## Tooltips and toasts
 - Tooltips draw above everything (highest z-index). When fixing a header or tooltip, fix every
   window that shares it, and push the fix into the kit.
+- **A tooltip or guide banner keeps one size and one place while its text is the same:** size it
+  from the text once per change, never from the last input type or a fit loop, so it never jumps
+  between frames.
+  > Example (ToyFactory, 2026-12-12): the owner saw the same guide line drawn at two widths and
+  > places and called it "super flakey".
 - Toasts slide in from the top right like Kindle bookmarks, below the top-right row.
 - **Pop-ups of different kinds never overlap.** Stack them in one column, close together (4-8 px
   gaps): the main currency on top, XP below. One row per kind; a gain within ~1.5 s adds to its

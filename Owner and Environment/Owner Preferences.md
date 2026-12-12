@@ -71,7 +71,10 @@ Not for EngineerLab: that lab ignores this vault's rules (see the `engineer-lab`
 - **A hook a kid would retell,** not a competent copy of a common Roblox loop: the owner parks a
   game that "works but is generic".
 - **One game per genre across the workspace:** don't steer a new game into a genre another game
-  owns (SpiritDrift is the open-world RPG).
+  owns (SpiritDrift is the open-world RPG). **The same goes for themes:** check the other games'
+  themes too.
+  > Example (ToyFactory, 2026-12-12): re-themed from a toy playroom to a California gold rush at
+  > Gate B because BuildMarbleRun is already the toy game.
 - **Challenge means harsh:** guards, hazards and timers start strict.
 - **Big maps:** a real-place theme at real scale or bigger.
 - **Paid things must be felt:** the premium anchor is clearly the best of its category, and a
@@ -85,7 +88,8 @@ Each rule below is stated once, on its canonical page. Read that page when build
 - UI is StudKit only, started from its blocks.
 - Live-ops (Daily, Spin, events) go top right, never in the left nav.
 - Free rewards are a physical place in the hub, a chest with a pressure plate you step on, not a HUD
-  button (2026-12-03).
+  button (2026-12-03; ToyFactory, scaffolded the day before, still had the button at Gate B: re-check
+  older games against rules added since they started).
 - Settings is one coloured row per setting (big icon, bold title, one-line subtitle, ON/OFF
   switch), with Music and Sound effects toggles in every place.
 - No hotkeys on side menus; short labels players already know.
