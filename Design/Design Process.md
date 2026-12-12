@@ -125,7 +125,9 @@ Any game with many buildable or collectable models (pieces, toys, pets, gadgets)
 every such model in labelled rows, one row per category. The owner walks it once to spot
 z-fighting, half-finished or mis-scaled models without hunting through shops and inventories.
 Generate it from the same data the game uses, so new items appear on their own
-([[Juice and Feel]], [[Testing]]).
+([[Juice and Feel]], [[Testing]]). StudStart's `devgallery` feature is this, generic: each item's
+model beside its icon, Dev buttons go / back / give one of every item, and a filmed tour cut
+into contact sheets for a reviewer subagent ([[Testing#Before every owner playtest]]).
 > Example (BuildMarbleRun, 2026-12-08): the owner asked for a gallery under the map with every
 > piece, toy and pet in labelled rows ([[BuildMarbleRun]]).
 

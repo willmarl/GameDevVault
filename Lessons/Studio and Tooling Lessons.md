@@ -47,6 +47,18 @@ there, not here):
 - **Example (BuildMarbleRun round 9, 2026-12-08):** the Dev Gallery builder found it; after the
   restore its captures showed the whole gallery.
 
+### ffmpeg can't film a background Studio; video_capture can (30 s at most)
+- **Symptom:** an ffmpeg `gdigrab` recording of an agent Studio during the Dev Gallery tour had
+  Studio's panels but a white game view, so the contact-sheet cutter found no slates.
+- **Cause:** the focus guard keeps agent Studios behind the owner's window, and gdigrab copies
+  the screen, where Studio's 3D view isn't drawn.
+- **Rule:** record an agent Studio with the Studio MCP `video_capture` (Client; it films the game
+  view itself, background or not, about 672 x 480) and keep each recording under 30 s: it stops
+  there. Split anything longer into pages that each start and end on a marker (StudStart's
+  devgallery tour: 12 items a page between red slates). gdigrab only works with Studio in front.
+- **Example (StudStart devgallery, 2026-12-12):** the gdigrab take was white; two `video_capture`
+  pages (12 + 6 items) cut into a full 18-item sheet.
+
 ### The AI playtester's dead buttons
 - **Symptom:** the AI playtester reported buttons that did nothing; two fix rounds went to it.
 - **Cause:** its clicks landed ~58 px off (screenshot vs input coordinates); one real bug was in

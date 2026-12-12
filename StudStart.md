@@ -31,7 +31,10 @@ buttons, the world layout (no overlaps) and checks are generated from the instal
 - **base** preset: `daily` (7-day calendar, Skip Day / Unlock All), `spin` (wheel, odds, MEGA
   prize with pity), `freerewards` (join-the-group chest), `friendboost`, `playtime` (7 gifts a
   day), `quests` (3 daily + 4 weekly), `leaderboards` (world boards, top 50 + your rank),
-  `starterpack`.
+  `starterpack`, `devgallery` (dev-only: every model beside its icon, go / back / give one of
+  every item, and the filmed tour cut into contact sheets: [[Testing#Before every owner playtest]]).
+- Every game's core has `Shared/Core/Coplanar` (z-fighting) and `Shared/Core/Ground` (sinking /
+  floating models) for its checks and smoke scripts.
 - **simulator** preset: base + `pets`, `crates` (bronze / silver / gold world stations, x1 / x10
   / Auto, pity), `inventory`, `rebirth`, `afkpit`, `minigames` (DigPower's three, at the pit).
 - `hello`: the example feature (every plug-in point once): copy its shape for a new feature.

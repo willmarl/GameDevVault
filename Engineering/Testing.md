@@ -52,7 +52,8 @@ Conventions:
 - Make "now" injectable in pure date logic (daily rewards, events, limited rotations), and test the
   windows in the harness.
 > Example: DigPower's harness grew to about 9,000 checks, HarvestHex's to about 29,000; both
-> caught most regressions before Studio. `Shared/Coplanar.luau` is the z-fighting finder.
+> caught most regressions before Studio. `Shared/Core/Coplanar.luau` is the z-fighting finder,
+> `Shared/Core/Ground.luau` the sinking / floating finder.
 
 ## Standing test rules
 - **A fresh save owns nothing.** Check every pass and product reads as not owned on a new save (in
@@ -117,12 +118,20 @@ one replaced an owner note in BuildMarbleRun:
    Studio: real keys and clicks, the tutorial to the end, captures at each step
    ([[AI Playtester]]).
 3. **Coplanar scan** for z-fighting (StudStart `src/shared/Core/Coplanar.luau`), run on the whole
-   map and on the Dev Gallery, not only on the pieces.
+   map and on the Dev Gallery (`workspace.DevGallery`), not only on the pieces.
 4. **Ground-contact scan:** every placed model's lowest point against its floor or support
-   (sinking and floating). Not built yet: add it next to the coplanar scan.
-5. **Gallery contact sheet:** a capture of every model with its icon beside it; a fresh subagent
-   names each model and flags icon/model mismatches and primitive models
-   ([[3D Models and Meshes]], [[Icons and Images]]).
+   (sinking and floating, 0.1 stud either way): StudStart `src/shared/Core/Ground.luau`
+   (`Ground.scan(folder, { floorY, supports })`, each child one model; `GroundSkip = true` floats
+   on purpose; unit tests `tools/checks/ground.luau`). Run it on the map, on every plot and
+   on what each builder places, in the feature's check and smoke (StudStart's freerewards does).
+5. **Gallery contact sheet:** StudStart's `devgallery` feature (in the `base` preset): register
+   every item's model and icon in `src/features/devgallery/shared/GalleryItems.luau`, then
+   follow its `CAPTURE.md`: the Dev "Gallery: tour" films each model with its icon beside it, a
+   page of 12 per Studio `video_capture` recording, `lune run tools/gallery/sheet -- --video
+   <page 1> --video <page 2> ...` cuts the contact sheets (`.qa/gallery/sheet-K.png`, never in
+   `build/`), and a fresh subagent given only the sheets names each model and
+   flags icon/model mismatches and primitive models ([[3D Models and Meshes]], [[Icons and Images]]).
+   Dev buttons "Gallery: go / back" and "Gallery: give one of every item" serve the owner's walk.
 6. **Camera lint:** no camera writes outside the watch camera (grep client code for
    `CameraType` and `CFrame` writes to the camera in build, tutorial and shop code).
 7. **Arrows and prompts from the player's view:** a capture from behind the character at each

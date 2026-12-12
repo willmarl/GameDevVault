@@ -60,6 +60,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 
 **Testing in Studio**
 - [[Studio and Tooling Lessons#A white world in every screenshot|A white world in every screenshot]]
+- [[Studio and Tooling Lessons#ffmpeg can't film a background Studio; video_capture can (30 s at most)|ffmpeg can't film a background Studio; video_capture can]]
 - [[Studio and Tooling Lessons#The AI playtester's dead buttons|The AI playtester's dead buttons]]
 - [[Studio and Tooling Lessons#A test walk that cut nothing|A test walk that cut nothing]]
 - [[Studio and Tooling Lessons#Studio restarts are slow|Studio restarts are slow]]
