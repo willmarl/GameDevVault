@@ -58,7 +58,8 @@ The owner talks only in the chat that started the work.
 
 ### Standing permissions
 Each per-step yes is an owner message. At the pitch, offer these as standing permissions and
-record the owner's answer in `Personal/Environment.md`; until then, ask as the table says:
+record the owner's answer in `Personal/Environment.md` (this owner granted all four on
+2026-12-12: read that file first); until then, ask as the table says:
 - uploads of free assets (icons, sounds, models, page art) as the game's creator;
 - publishing to the game while it is still **private** (nobody else can join);
 - QA work the agent proposed (an icon check, a model rework of pieces the owner flagged);
