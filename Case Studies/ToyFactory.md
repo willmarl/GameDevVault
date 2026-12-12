@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: in progress; Gate A passed 2026-12-02, M1 done, M2 Build-Off
+status: in progress; Gate A passed 2026-12-02, M1-M4 built, Gate B in progress (2026-12-12)
 ---
 # ToyFactory
 
@@ -34,7 +34,7 @@ challenge and the seasons, so no one loses their factory.
 ## 2. IDs and repos
 | What | Value |
 |---|---|
-| Repo | local `<workspace>\ToyFactory` (branch main; no remote yet) |
+| Repo | `<workspace>\ToyFactory`, private GitHub `willmarl/ToyFactory` (branch main) |
 | Plan | the approved `/plan-roblox` plan, copied to `docs/plan.md` at M0 |
 | Prototype | `prototype/index.html` (one file, `window.ToyFactory`, headless bots); results `prototype/sim-results.md` |
 | Art direction | `art/concepts/contact-sheet.html` |
@@ -105,15 +105,32 @@ star thresholds from a calibration bot; a live match needs 2+ players who each e
 - The AI playtest found no blockers and no script errors; 3 should-fixes (chips off the window,
   board text behind its own part, a stale hint) and 8 nits, fixed in one wave.
 
+**M4 meta + live-ops and the Gate B fixes, built 2026-12-08..12** (moved PCs mid-gate via a
+`docs/where-we-left-off.md` note and the private repo):
+- Cosmetics with a Gold Star shop, 2-week seasons with a 30-tier pass (R$ 149, ~5.4x value),
+  account level, Season Best board; the owner's Gate B build notes (no auto-facing, ghost aim
+  arrow and target tile, distinct remove / upgrade modes, Buy land button).
+- Removing auto-facing dropped simulated first-timers with a Yo-Yo Rush star from 16 to 13 of 20.
+  An in-match "Your line isn't scoring" hint (traces back from the Score Bin, names the first
+  broken piece) brought it to 15 of 20 without lowering the bar; the misses are slow finishers.
+- The M4 AI playtest found 5 real issues the checks didn't (a ghost-vs-click tile mismatch at
+  low camera angles, selected pieces removed by the X toggle, a click-drift buying a second
+  piece, guide and tip disagreeing, "Buy land" shown far too early) plus clipped labels; one
+  fix wave of 3 builders + a docs fixer, then a Studio check that caught 2 more (a floor arrow
+  buried inside belts, the recipe picker not hiding the hint card).
+- 5,858+ checks, 0 failed; ~300 mutants, all caught.
+
 ## 7. What we'd do differently
 - **Write the first-loop guide and draw the resource patches in the first wave, not after the
   playtest.** The first AI playtest sat at 0 Coins for 4 minutes: nothing showed where to mine or
   which way belts and Miners point. For a builder game the "where do I start" layer is part of the
   core, not polish ([[Onboarding and First Minute]]).
 - **Facing is the hard part of grid building on touch.** Three waves went to it: drag-laid belts,
-  a Miner's default facing, and a drag's last belt beside the target. Machines now turn to face a
-  belt laid beside them and a line's end turns into the box it stops next to. Plan these rules up
-  front for any belt game.
+  a Miner's default facing, and a drag's last belt beside the target. Auto-facing (machines turning
+  to a belt laid beside them) was then **removed at Gate B at the owner's word: the player's
+  rotation always wins**, shown by a ghost aim arrow and target tile instead. That left more
+  first-timer lines facing the wrong way, which an in-match "Your line isn't scoring" hint fixed.
+  Plan the facing rules and the stuck-line hint up front for any belt game.
 - **Test the guide with a bot that uses the real input rules.** The guide bot first planned
   ideal routes and passed while the AI player rerouted; it now releases drags through build mode's
   own `release` function.
@@ -126,6 +143,12 @@ star thresholds from a calibration bot; a live match needs 2+ players who each e
 - **The mutant tool had blind spots:** checks that loaded UI modules from `src/` instead of the
   mutant's copy could never fail, and a check that crashed counted as a catch. Both fixed in M3;
   worth checking in any StudStart game's mutant runs.
+- **Give the checks writer a written contract and let it disagree.** For the hint, the builder
+  and the checks writer worked from the same 2-function contract in parallel; the checks writer's
+  disagreements found a real bug (a missing input pointed at a working belt) and forced an
+  explicit rule for several faults at once.
+- **Free-camera grid building needs the click to use the ghost's tile,** not a fresh ray on
+  release: at a low camera angle a tile is ~13 px tall and the mouse drifts into the next one.
 - **The playtester's "button did nothing" was the click offset again** (also HarvestHex): it cost a
   fix round. The rule is now in the [[AI Playtester]] page.
 

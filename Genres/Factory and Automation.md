@@ -201,6 +201,14 @@ finger, translucent blue where it can go and red where it can't ([[Camera and Co
     drag's last belt into a box. ToyFactory's M1 auto-facing (last belt into a box, Miners toward
     machines) was reversed at Gate B: the owner was fighting it ([[Owner Preferences]]). At most,
     suggest a facing on the ghost before the first rotate.
+- **A stuck-line hint in timed builds:** when the score stays empty a while after the player
+  stops editing, name the first broken thing traced back from the scorer (a piece facing away, a
+  line ending short, the wrong recipe, a missing input) and mark it on the floor. Without
+  auto-facing it's what keeps a first-timer's first challenge at one star
+  ([[Design and Balance Lessons#Taking away auto-facing cost first-timers a star]]).
+- **The click acts on the ghost's tile,** not a fresh ray at release: with a free camera at a low
+  angle a tile is ~13 px tall, so a click drifts into the next tile and a blue ghost is refused.
+  A click that starts on a placed piece selects it; it never becomes a second purchase.
 - **Draw the resource patches and a first-loop guide in the first build,** not after a playtest
   ([[ToyFactory]]).
 

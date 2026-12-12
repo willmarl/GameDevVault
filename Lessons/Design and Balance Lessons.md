@@ -165,6 +165,16 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   the sim for parity and log the change.
 - **Example:** DinoDig M2, 2026-12-02 (`DigConfig.FIRST_EGG` moved onto the drop column).
 
+### Taking away auto-facing cost first-timers a star
+- **Symptom:** after the owner's Gate B rule (the player's rotation always wins, no auto-turn),
+  simulated first-timers earning a star on ToyFactory's Yo-Yo Rush fell from 16 to 13 of 20.
+- **Cause:** more lines faced the wrong way, and a first-timer only found the fault by tracing the
+  whole line back from an empty Score Bin.
+- **Rule:** keep the owner's facing rule and add a stuck-line hint that points at the broken piece
+  ([[Factory and Automation#Camera and controls]]); lower a star bar only after the hint is measured.
+  It reached 15 of 20 with the bar unchanged; the rest were slow finishers, not stuck.
+- **Example:** ToyFactory Gate B, 2026-12-12.
+
 ## World and look
 
 ### Rocks that seemed not to respawn

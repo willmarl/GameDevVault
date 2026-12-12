@@ -107,6 +107,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Design and Balance Lessons#A locked base could be robbed from inside|A locked base could be robbed from inside]]
 - [[Design and Balance Lessons#Two friends farmed the bounty|Two friends farmed the bounty]]
 - [[Design and Balance Lessons#The guaranteed first egg was off the path|The guaranteed first egg was off the path]]
+- [[Design and Balance Lessons#Taking away auto-facing cost first-timers a star|Taking away auto-facing cost first-timers a star]]
 
 **World and look**
 - [[Design and Balance Lessons#The camera collapsed in a narrow room|The camera collapsed in a narrow room]]
