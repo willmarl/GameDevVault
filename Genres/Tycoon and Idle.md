@@ -53,6 +53,10 @@ Store genre: Simulation -> Tycoon, or Simulation -> Idle ([[Game Details Form]])
 vehicle, a marble) passing over the track is what collects the money.
 - **Snap to the open end** rather than free grid placement: no aiming, so it works on phones,
   and the track always connects, so every piece pays.
+- **The first minute:** spawn in front of the piece shop with about 100 Cash and no pieces;
+  arrows (and a pulse on the top button) to the shop, buy the first piece, then to My Plot,
+  place the start piece, place the bought piece, see the first pop. The build camera never
+  moves ([[Onboarding and First Minute]]).
 - **The player places the start piece** (the dispenser, spawn or start line) anywhere on their
   plot as the first thing they do, and can move it with the run attached: a pre-placed start
   makes the intro feel like someone else's track.

@@ -40,9 +40,41 @@ built on, and costs more each milestone it survives. Four things catch it withou
 | C: Publish | When something only works published (teleports to reserved servers, phone checks, real purchases on the alt) | Publishes; grants MCP permissions; plays on the phone |
 | D: Launch | Before naming, the game page, money or ads | Picks the name (or leaves it to the agent), says yes to going live (store on sale, game public), confirms the exact amount of any spend. Never asked about prices: the agent sets them ([[Monetization and Pricing]]) |
 
+**Gates don't stop the build.** A gate is the owner's turn to play, not a pause: while the owner
+plays a gate build, agents keep building the next milestones (and the scaffold starts right
+after the plan, before Gate A). The owner's notes arrive as one batch and are folded into the
+running work. Every report says either "nothing needed from you, next I'm doing X" or the exact
+owner list; never end a turn waiting on a playtest while buildable work is left.
+> Example (BuildMarbleRun, 2026-12-03): "cant you build more of game like build the other
+> milestones while i nit pick", then "so are you just waiting on me to play that? cant continue
+> otherwise?"
+
 Between gates the agent doesn't ask "should I continue?". It decides with the vault's rules and
 writes the decision in the handoff note. Questions that can wait are collected for the next gate,
 and asked together, with exact steps, in the main chat ([[Working with the Owner]]).
+
+## The 4-prompt game (the target)
+The owner's goal is a whole game in about 4 prompts. Each prompt below is one owner message; the
+agent's answers to it end with the next one's list.
+1. **The pitch.** One message: the idea, a reference video or screenshots, and the standing
+   permissions ([[Working with the Owner#Standing permissions]]). The agent plans (the reference
+   teardown is part of the plan, [[Design Process#References]]), time-boxes the prototype, starts
+   the scaffold, and builds through the core loop. Gate A is the owner opening the prototype
+   if they want to; the build doesn't wait for it.
+2. **The playtest batch.** The owner plays the Gate B build from a short plain-words list and
+   sends every note at once. Before that build reaches the owner, the agent has run every check
+   in [[Testing#Before every owner playtest]], so the notes are taste, not bugs.
+3. **The phone and alt check.** The agent publishes to the private game (with the owner's yes,
+   or a standing one), the owner plays on a phone and buys the cheapest item on the alt, and
+   answers "ok" or a list.
+4. **Go live.** One yes covers the store going on sale, the game going public (the owner flips
+   Privacy, or the agent does it with the yes) and the exact ad amount. The agent then launches
+   the ad and reports back when the results are in.
+
+Everything the agent can do in the built-in browser or over Open Cloud (content rating,
+localization, genre, page art, store items, ads) is the agent's, never on the owner's list.
+Each extra owner message costs time: count them per game in the case study
+([[Zero HITL Roadmap#The baseline (owner messages per game)]]).
 
 ## The owner's steps
 List these up front in the plan and keep the remaining ones visible while agents build.

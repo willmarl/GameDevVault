@@ -47,6 +47,21 @@ loop's floor faces its centre, nothing twists the object out).
   hubs), toy colours and finishes over bare grey, smooth curves (short overlapping segments with
   fillers, never saw-tooth joints).
 - Give the owner a gallery of every piece/attraction (a dev area) so they can QA them all at once.
+- **The actor sits where it acts.** A boxing glove sits behind the object it punches, a seesaw
+  pivots in the middle with the object on one end, a vehicle or lift starts at the bottom of its
+  own track (never mid-ramp, never driving into the air). Check the first and last frame of
+  every motion, not only the middle.
+- **Everything stands on what holds it up.** Every placed model's lowest point sits on its
+  floor or its support within 0.1 studs: nothing sinks into the plot, nothing hovers. Check it
+  in code (each model's bounding box against the floor height), like the coplanar scan
+  ([[Testing#Before every owner playtest]]).
+- **The quality bar before the owner sees a model:** a fresh subagent looks at a capture of each
+  model from the player's distance and names it without being told; a model it can't name, or
+  one built from a few plain blocks, is redone before the playtest. Primitive models are what the
+  owner notices first.
+  > Example (BuildMarbleRun, 2026-12-09/10): "models are just bad, super primitive"; the seesaw
+  > didn't read as a seesaw, the screw lift wasn't a screw, the slingshot sank into the plot, and
+  > the toy train started mid-ramp and drove into mid-air. Each was a separate owner note.
 
 > Example (BuildMarbleRun, 2026-12-09): in the Dev Gallery the owner found the Twisty Screw Lift,
 > the Toy Train Lift, the Bucket Elevator and the Toy Elevator all carrying the marble on a plain

@@ -44,6 +44,13 @@ something you made. should use icon just like excavator game has".
 - Icons sit clipped inside their frame (overflow hidden) with complete outlines in every state
   ([[UI and HUD Rules]]).
 - Make a generic template set (coin, gem, lock, star, gift...) plus the game's own icons.
+- **An item's icon shows its model.** Same object, same main colours, same shape: a wooden
+  track is not drawn as toy bricks. Make item icons after the models exist, from a capture of
+  the model as the reference image, and before every owner playtest put each icon beside a
+  capture of its model on one contact sheet and redraw the ones that don't match
+  ([[Testing#Before every owner playtest]]).
+  > Example (BuildMarbleRun, 2026-12-12): the owner spotted the Block Straight's toy-brick icon on
+  > a wooden track; the icon-vs-model sheet then found 16 more to redraw or recolour.
 
 ## The prompt template (one style across a whole set)
 ```

@@ -79,7 +79,13 @@ Keep going from step to step **without asking**. Stop only at the four gates in
 - **D** before launch, naming, money or ads.
 
 Collect questions that can wait for the next gate. Write each decision you make alone in the
-handoff note.
+handoff note. **The target is a whole game in about 4 owner prompts**
+(`Milestones and Gates.md#The 4-prompt game (the target)`): gates don't stop the build (keep
+building the next milestones while the owner plays), the prototype is time-boxed to about an
+hour, every owner playtest is preceded by `Engineering/Testing.md#Before every owner playtest`,
+dashboard steps are the agent's (built-in browser, Open Cloud), and every report ends with
+"nothing needed from you, next: X" or the owner's exact list, after cleaning up servers,
+background tasks and finished agents.
 
 1. **Plan** with the `/plan-roblox` skill (the owner's plan mode, which reads the genre page and
    walks `Genres/Genre Feature Checklist.md`): the pitch, the loop, pacing targets, the Roblox

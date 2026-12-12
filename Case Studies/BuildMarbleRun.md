@@ -150,5 +150,17 @@ Playtest rules, each now on its topic page:
   It should have been one quick file, then Gate A and the Roblox build. Rule: "Working
   preferences" in `Personal/Environment.md`.
 
+### Owner prompts (2026-12-02..12)
+About 55 owner messages from the pitch to the ad test (20 on the first PC, 35 on this one). The
+game notes and where each rule now lives, and the process friction, are in
+[[Agent and Workflow Lessons#A game took 55 owner prompts]]. Late rules from this game: the watch
+camera is a hard toggle and no camera is taken from a new player ([[Camera and Controls]]); a
+wrong animation is worse than none ([[Juice and Feel]]); icons show their model
+([[Icons and Images]]); the actor sits where it acts and nothing sinks ([[3D Models and Meshes]]);
+straight arrows aimed at the goal and 100 Cash at the shop instead of a free toy
+([[Onboarding and First Minute]]); Studio starts as a fresh player ([[Testing]]).
+- **The teardown wasn't fed to the plan.** Section 1's teardown lists pads, teleport buttons,
+  rebirth and odds, yet the owner described each again later. Rule: [[Design Process#References]].
+
 ## 8. Reusable code
 None yet.

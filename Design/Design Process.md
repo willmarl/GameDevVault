@@ -35,6 +35,16 @@ Label options with letters and numbers so a short reply is unambiguous.
 - Keep the owner's image numbers ("image 4, 5 and 6") when you talk about them.
 - A screen recording of someone playing a reference game shows mechanics and timing better than
   screenshots plus notes. Ask for one when a mechanic is unclear, and study it frame by frame.
+- **A reference video becomes a teardown, and the teardown becomes plan rows.** At plan time,
+  pull frames (ffmpeg, one every 1-2 s) and write the teardown: the map and how players get
+  around, every HUD button and where it sits, every shop or NPC and what it sells, world pads and
+  their prices, the build controls, the camera, progression (rebirth), the first minute, and the
+  Robux items. Then **every row becomes a plan row: MVP, later, or not copied (with why).** A
+  teardown that only sits in a doc changes nothing.
+  > Example (BuildMarbleRun): the teardown listed world pads, top teleport buttons, rebirth,
+  > mutation odds and crate odds, but the plan didn't carry them; the owner later spent about 8
+  > messages describing them again from the video ("idk if this is something you were going to
+  > do in later milestones but...").
 - Look for an owner-supplied kit, model or `.rbxl` first (a downloaded UI pack, a mockup)
   before making one from scratch.
 
@@ -60,7 +70,13 @@ shown ([[RetailHideout]], [[SailHome]]). Run these, in order, before the plan fi
 ## Prototype cheaply
 1. **HTML prototype** for the core idea: one file, a proof of concept. Drive it headlessly (a
    `window.<Game>` state object and an `update(dt)` loop) so a bot can check its balance
-   ([[Economy and Balance]]).
+   ([[Economy and Balance]]). **Time-box it to about one hour of agent work** (one build round
+   and one fix round, then Gate A). Content design (a roster of gadgets, art) runs in parallel
+   with the Roblox scaffold, not before it, and the StudStart scaffold starts as soon as the plan
+   is approved: it doesn't depend on Gate A.
+   > Example (BuildMarbleRun, 2026-12-02): the prototype ran about 5 hours with layout and gadget
+   > rounds; the owner: "whats taking prototype so long... suppose to be quick to test proof of
+   > concept then quickly get to work on roblox code".
 2. **The prototype is not the spec.** Its numbers and camera are guesses: a top-down prototype
    does not mean a top-down game ([[Camera and Controls]]), and prototype pacing has finished
    a whole game in 30 minutes.

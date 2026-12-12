@@ -24,8 +24,23 @@ mechanic shown once, then get out of the way.
   meta shop, a mode picker). A mechanic the guide skips is one most players never find.
 - For a mechanic players miss, add a guide step plus a pulse (a glow ring on its button) until
   it has been used once.
-- **Guide path:** small arrows on the ground following a bezier curve to the objective, hugging
-  the ground (checked under 0.25 studs). Never a beacon pillar or one floating arrow.
+- **Guide path:** one straight line of small chevrons on the ground from the player's feet to the
+  objective, each chevron pointing at the goal (never a fixed world direction), hugging the
+  ground (checked under 0.25 studs). Curve it only around a solid wall, and never through a
+  sign, pad or prop. Copy a working arrow from a sibling game (DigPower's) rather than inventing
+  one, and check it from behind the character before the owner sees it. Never a beacon pillar
+  or one floating arrow.
+  > Example (BuildMarbleRun, 2026-12-12): three owner notes on one arrow. The first pointed in a
+  > fixed direction ("should point to goal"), the second "still look bad", the pathed one went
+  > "jagged" and through the sign; a straight line of DigPower's chevrons was right.
+- **Start with a little currency in front of the first shop, not a free strong item.** The
+  tutorial's first step is the first purchase (the thing every later minute repeats); a free
+  high-tier item skips that lesson and bends the early economy.
+  > Example (BuildMarbleRun, 2026-12-12): the starter Xylophone was "too strong to give to every
+  > new player"; now 100 Cash, spawn at the Toy Shop, buy, go to My Plot, place.
+- **The first offer waits for the tutorial,** then opens a few seconds after it ends, and never
+  over an open window or mode (build mode); if it must cover one, that window comes back when the
+  offer closes ([[Monetization by Genre]]).
 - A "Play" button can walk the player to the start point (re-aimed every 0.25 s, cancelled when
   they steer) instead of a world arrow, when the route is straight.
 - **No top-centre "next goal" text** ("drive north"): it clutters and players ignore it.

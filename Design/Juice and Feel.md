@@ -53,6 +53,11 @@ Rules:
   experience. Some jank under stacked late-game upgrades is acceptable.
 - Extra tools land in a wave (offset), not in unison.
 - Short-lived marks (tread tracks, cut lanes) fade after a few seconds and are pooled.
+- **A wrong animation is worse than none.** A lid that swings the wrong way or a door that
+  clips through itself reads as broken; a still model reads as fine. If an animation can't be
+  checked from the player's view before the owner sees it, ship the model still.
+  > Example (BuildMarbleRun, 2026-12-09): the free-reward chest's opening animation was wrong; the
+  > owner: "just dont have opening animation at all".
 
 ## Visual readability
 - **Tiers escalate visually:** early tiers are plain and readable, the top tier has a distinct

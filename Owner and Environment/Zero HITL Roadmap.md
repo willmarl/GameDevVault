@@ -26,6 +26,7 @@ removes it. Update it after every game.
 | Game | Owner messages | Of which: setup / yes / taste / status questions | Notes |
 |---|---|---|---|
 | DinoDig (2026-12-02/03) | 26 | 5 / 7 / 4 / 6 | The lowest. One pitch, then M1-M5 built alone overnight (no gates); the owner's one playtest (9 look notes) drove 4 more milestones |
+| BuildMarbleRun (2026-12-02..12) | about 55 (20 on one PC, 35 on the next) | about 19 process friction / 10 yes / 26 game notes | 21 of the game notes were already vault rules by launch. The friction: a slow prototype, idle waits on playtests, unexplained names, leftover tasks, owner steps the agent could do. Rules: [[Milestones and Gates#The 4-prompt game (the target)]] |
 | SpiritDrift (2026-12-02/03 launch) | 46 | about 18 "yes" (push, send, fix), about 10 taste or bug lists | Trailer retakes and per-push asks were the big costs; both now have rules |
 
 What made DinoDig cheap: a one-line pitch into the skill pipeline; the agent decided alone and

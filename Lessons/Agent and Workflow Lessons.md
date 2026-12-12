@@ -196,3 +196,16 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 - **Rule:** take the game rules a brief states from the config or code (name the function), not
   from memory; builders treat a brief's game facts as claims to check ([[Parallel Agents]]).
 - **Example:** DinoDig M3, 2026-12-02.
+
+### A game took 55 owner prompts
+- **Symptom:** BuildMarbleRun needed about 55 owner messages from pitch to ads; about 19 were
+  process friction, not game taste: "whats taking prototype so long", "are you just waiting on
+  me", "what is open cloud", "background task lasting 6 hours", "do the translations upload too".
+- **Cause:** gates were treated as stops, the prototype had no time limit, the reference teardown
+  never became plan rows, checks the agent could run (ground contact, icon vs model, arrows from
+  the player's view) were left to the owner's eyes, and dashboard steps were handed to the owner.
+- **Rule:** the 4-prompt game ([[Milestones and Gates#The 4-prompt game (the target)]]): keep
+  building through gates, time-box the prototype ([[Design Process#Prototype cheaply]]), run
+  [[Testing#Before every owner playtest]], ask for standing permissions at the pitch
+  ([[Working with the Owner#Standing permissions]]).
+- **Example:** BuildMarbleRun, 2026-12-02..12 ([[BuildMarbleRun]]).

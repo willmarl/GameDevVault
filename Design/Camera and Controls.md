@@ -65,11 +65,21 @@ a touch thumbstick and a gamepad.
 - **A follow-camera button for things that move on their own.** Builder and tycoon games where
   objects travel along something the player built (marbles on a track) offer a "watch" button
   (for example "Watch the marbles") that makes the camera follow the moving objects of the
-  player's own build. The player can still orbit and zoom while it follows, and any steering
-  input or a second press returns the camera to the character. It is a plain button, not a
-  hotkey ([[UI and HUD Rules]]).
+  player's own build. The player can still orbit and zoom while it follows. **It is a hard
+  toggle:** only its button (or its key) ends it; while it is on, character movement is
+  switched off, so a held W or a jump never cancels it. With nothing out to follow (between
+  runners, mid-respawn) it waits at the spawner, never in the middle of the plot
+  ([[UI and HUD Rules]]).
   > Example (BuildMarbleRun, 2026-12-08): requested by the owner as a watch-the-marbles camera
-  > ([[BuildMarbleRun]], [[Tycoon and Idle]]).
+  > ([[BuildMarbleRun]], [[Tycoon and Idle]]). On 2026-12-09 the owner asked for the hard toggle:
+  > holding W and pressing V dropped the camera at once, and starting it mid-respawn parked it
+  > mid-plot.
+- **Never take the camera away from a new player.** No intro flyover, no cinematic on the first
+  build, no timed "watch your first marble" camera, no camera switch when a mode opens: the
+  player's own free camera stays. Offer a watch button instead.
+  > Example (BuildMarbleRun, 2026-12-12): the owner removed the 7 s camera ride on the first
+  > marble ("remove the 7sec cam on first marble"); earlier, build mode jumping to an overhead
+  > view had been removed too.
 - **Gamepad:** default movement works for free with the built-in character controller; every
   window action needs a button, not only a click.
 

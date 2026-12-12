@@ -76,8 +76,14 @@ levels up from this skill (`<vault>/Skills/plan-roblox/`; resolve the junction t
    - phones first (text and tap floors, the thumbstick and jump zones);
    - UI is StudKit only, no emoji (`Design/UI and HUD Rules.md`);
    - analytics funnel steps (`Engineering/Analytics and Data.md`).
-9. **HTML prototype scope:** what the one-file prototype proves before any Luau. Gate A is the
-   owner playing it.
+9. **HTML prototype scope:** what the one-file prototype proves before any Luau, time-boxed to
+   about one hour of agent work. Gate A is the owner playing it; the StudStart scaffold starts
+   right after approval and doesn't wait for it.
+9b. **Reference teardown -> rows.** If the owner gave a reference video or screenshots, pull
+   frames and write the teardown (`Design/Design Process.md#References`); every teardown row
+   appears here as MVP, later, or not copied (with why).
+9c. **Standing permissions:** ask the owner once, with the plan, for the standing permissions in
+   `Owner and Environment/Working with the Owner.md#Standing permissions`.
 10. **Milestones and gates:** M1, M2... in "Start a New Game" order (riskiest first: the core loop
     before the hub, meta and store). Each milestone lists its **parallel split**:
     - the shared base;

@@ -49,6 +49,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Agent and Workflow Lessons#Long runs and queued work with no status|Long runs and queued work with no status]]
 - [[Agent and Workflow Lessons#Answering from memory|Answering from memory]]
 - [[Agent and Workflow Lessons#Asking for paths already approved|Asking for paths already approved]]
+- [[Agent and Workflow Lessons#A game took 55 owner prompts|A game took 55 owner prompts]]
 - [[Agent and Workflow Lessons#A regression theorised instead of bisected|A regression theorised instead of bisected]]
 - [[Agent and Workflow Lessons#A brief stated a game rule from memory|A brief stated a game rule from memory]]
 

@@ -36,6 +36,12 @@ The owner talks only in the chat that started the work.
 - **Look at every reference the owner gives,** every screenshot and the folder structure, and
   keep the owner's image numbers ("image 4") ([[Design Process]]). A screen recording of the
   owner playing a reference game is a valid reference too: study the mechanics from it.
+- **Every name in a question is explained.** A product, system or service the owner hasn't
+  heard of gets a few plain words the first time ("the spin packs, the Robux packs of prize-wheel
+  spins"; "Open Cloud, Roblox's own API, not Atlas Cloud"). And never ask for something a tool
+  the owner already set up covers (an API key when Studio MCP can do the job).
+  > Example (BuildMarbleRun): "im not sure what you mean by spin packs, whats that?" and "what is
+  > open cloud api key? did atlas cloud rename itself to open cloud?"
 - **Research current facts with tools** (Roblox docs, Studio skills, the web) before answering
   from memory. Roblox changes fast and a generic answer wastes the owner's time.
 
@@ -49,6 +55,17 @@ The owner talks only in the chat that started the work.
 | Fixing another game's repo when told it's read-only | Decide prices (never ask), names of internal things, and config numbers |
 
 - When the owner says another game's repo is **read-only**, only read it.
+
+### Standing permissions
+Each per-step yes is an owner message. At the pitch, offer these as standing permissions and
+record the owner's answer in `Personal/Environment.md`; until then, ask as the table says:
+- uploads of free assets (icons, sounds, models, page art) as the game's creator;
+- publishing to the game while it is still **private** (nobody else can join);
+- QA work the agent proposed (an icon check, a model rework of pieces the owner flagged);
+- fixes to the agent's own bugs and to owner notes, including reworks the notes imply.
+Money (any amount), going public and anything that can't be undone stay per-time yeses.
+> Example (BuildMarbleRun): "Yes, upload them", "Yes, publish it", "Yes, check icons" and "Fix
+> guide, then wave 2" were each one owner message.
 - Answer "does this have to be done now?" with what can wait and until when (for example the
   server size can wait until launch); the [[Launch Checklist]] marks each step's latest point.
 
@@ -60,6 +77,19 @@ The owner talks only in the chat that started the work.
   waiting. Answer "is a subagent working on X?" from it, straight away.
 - **List the owner's remaining steps** (the human in the loop) whenever agents are building, so
   the owner always knows what only they can do ([[Milestones and Gates#The owner's steps]]).
+- **Say which phase the game is in** in every report ("HTML prototype, Roblox code starts after
+  it"; "Roblox M3 of 5"), so the owner never has to ask whether real code has started.
+- **Clean up before you report:** stop local web servers, background commands and finished
+  subagents or sessions you started, and close their Studios. Anything still running gets one
+  line: what it is and when it ends. The owner's app shows a long-running task as work.
+  > Example (BuildMarbleRun): "there is a background task lasting for 6 hours" (a forgotten
+  > prototype web server) and "it says 2 subagents working and one of them is 19 hours".
+- **Do the dashboard steps yourself.** Content rating, localization, the genre, page art, store
+  items and ads are done by the agent in the built-in browser or over Open Cloud, not handed to
+  the owner as steps. Work in your own tab, and say so when you start, so the owner doesn't click
+  in it (a genre saved half-set when both clicked at once).
+  > Example (BuildMarbleRun, 2026-12-12): the agent listed the content rating, translations and
+  > the Ads Manager setup as the owner's steps; the owner: "do the translations upload too".
 - **Prove it when asked "are you sure?"**: show evidence (process lists, CPU and RAM, worktree
   count = subagent count, commit hashes), not reassurance.
 

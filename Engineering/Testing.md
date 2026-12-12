@@ -89,7 +89,13 @@ A dev panel speeds up every test and the trailer.
   save, simulate a purchase through the real receipt pipeline (the same PurchaseId twice grants
   once), simulate a gift, set pity counters, force an event, jump a day, toggle a policy
   (paid random restricted), simulate group membership, claim again, default-avatar toggle, trailer
-  shots, mock leaderboard rows.
+  shots, mock leaderboard rows, **give one of every item** (every piece, pet or tool, for icon and
+  model QA).
+- **Studio starts as a fresh player.** In Studio the creator owns every game pass, so pass
+  checks go through one ownership function that reports "not owned" in Studio unless the dev
+  panel's "Own all passes" is on. The owner's first Studio play must feel like a new player's.
+  > Example (BuildMarbleRun, 2026-12-12): "im making a lot of money really fast, how do i go
+  > about simulating fresh player?" The owner had every pass in Studio.
 - **Command-bar hooks:** expose Studio-only dev actions through a `BindableFunction` in
   ServerStorage (`DevHook:Invoke(player, action, value)`), so tools and agents reach the live
   services (why: [[Studio MCP]], the `execute_luau` module cache).
@@ -102,6 +108,29 @@ late game on a phone in minutes:
 - a dev run banks currency only: no stats, goals, unlocks or leaderboard entries.
 > Example (HarvestHex): `Common/DevAccess`, `Server/Services/DevSkipService`, `Shared/Sim/DevSkip`,
 > `Shared/UI/DevEndgame`; DigPower `AdminService` + `DevActions`.
+
+## Before every owner playtest
+The owner's playtest is for taste, so the agent runs these first and fixes what they find. Each
+one replaced an owner note in BuildMarbleRun:
+1. **The full check suite and the pacing bots** (as every milestone).
+2. **A real-input new-player run** of the first 5 minutes on a fresh save, in the agent's own
+   Studio: real keys and clicks, the tutorial to the end, captures at each step
+   ([[AI Playtester]]).
+3. **Coplanar scan** for z-fighting (StudStart `src/shared/Core/Coplanar.luau`), run on the whole
+   map and on the Dev Gallery, not only on the pieces.
+4. **Ground-contact scan:** every placed model's lowest point against its floor or support
+   (sinking and floating). Not built yet: add it next to the coplanar scan.
+5. **Gallery contact sheet:** a capture of every model with its icon beside it; a fresh subagent
+   names each model and flags icon/model mismatches and primitive models
+   ([[3D Models and Meshes]], [[Icons and Images]]).
+6. **Camera lint:** no camera writes outside the watch camera (grep client code for
+   `CameraType` and `CFrame` writes to the camera in build, tutorial and shop code).
+7. **Arrows and prompts from the player's view:** a capture from behind the character at each
+   tutorial step: the arrows point at the goal and nothing covers them.
+8. **The look review** ([[Milestones and Gates#Look review (before Gate B and before "done")]]).
+
+Then hand the owner a short playtest list in plain words (what to try, what should happen), not
+"play it" ([[Working with the Owner]]).
 
 ## Studio traps
 - **Studio API access ON writes to the live game's DataStores** (saves, leaderboards). Studio test
