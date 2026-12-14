@@ -243,6 +243,52 @@ number that only grows.
 > Example (DinoDig): fossils are the finds, a museum counter is the shop, and dinos with powers
 > (Sniff, Carry, Smash) dig beside you. See [[DinoDig]].
 
+## Clean-to-100% simulators
+*Researched from guides and public stats of the cleaning sims that trended in 2026 (2026-12-14), not
+yet shipped. Mechanics come from third-party guides; details marked "one source" are thin.*
+A finite space full of visible mess. The player clears it to 100%, and the percentage is the number
+that only grows. One reference had 60M visits, 17-minute sessions and a top-100 earning rank within a
+month of release.
+- **The loop:** pick up the mess into a bag, sell at a nearby basket, buy an upgrade, clear the room.
+  Rooms sit inside a map (bedroom, corridor, upstairs, garage, backyard), and later rooms pay more.
+- **Four cheap upgrade tracks plus a tool ladder:** bag size, collection power, walk speed and reach,
+  each with many levels, beside a tool ladder that runs from a hand tool at a few coins to vacuums at
+  a million. Every sell trip buys something.
+- **A fresh economy per map:** tools, bag and cash reset on a new map, and helpers carry over (one
+  source). Each map is its own 30-40 minute incremental, so the fast early growth repeats and a map
+  can be tuned and added alone. One reference shipped ten maps in 24 days.
+- **No rebirth and no idle earning.** Automation is light: companions that help collect, and paid
+  Auto-Sell or a robot. Nothing clears a room for the player.
+- **Side goals per map:** a few hidden lost items, rare variants of the mess, badges, a speedrun mode.
+- **Small servers** (6 players), with a friend making a map up to twice as fast.
+- **What it sells:** a short pass list (Auto-Sell, a bigger bag, a small VIP bonus) and many products
+  in three durations (5 minutes, this map, forever), plus "next tool" and "clean this room" skips.
+
+**Why it hooks**
+- The room itself changes, not only a number: the mess is visible and so is the cleared floor.
+- A finite percentage pulls the player to finish.
+- Power grows enormously inside one sitting (one item by hand, then hundreds a second).
+- Nothing can go wrong, and a new map replays the best part.
+
+**Known weaknesses of the trend**
+- Week-one retention is weak, and players can think the game ended after the first level: signpost
+  the next map early.
+- A room of about 200 identical items feels repetitive: vary the items or the tool.
+
+**Rules for a new game of this kind**
+- **Visible mess is the hook. A theme that hides the work fights the formula.** If the things to
+  collect are buried, underwater or otherwise out of sight, the room no longer changes as the player
+  works, and visible progress has to be faked back in.
+- **A new theme on the same skeleton is a clone.** Name what the game does better than the reference
+  before planning ([[Design Process#Before the plan: the cheap checks]]).
+- **Check the theme's pull with live numbers.** Detector and treasure games drew large launch visits
+  and then emptied (one had 131M visits and about 150 playing), while cleaning games held five-figure
+  player counts at the same time.
+
+> Example (a metal-detector pitch, 2026-12-14): planned as search-and-clear on this skeleton (pond,
+> lake, sea, ocean; a lost USB stick as the story), then parked by the owner before any build: it read
+> as a clone without a named improvement, and buried treasure hid the progress.
+
 ## Hub and track layout
 General hub rules are in [[World and Level Layout]]. For this genre:
 - **Compact hub:** every station 2-5 s of travel from spawn (measure it with a script).
