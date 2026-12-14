@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: in progress; plan approved, M0 (HTML prototype and grab spike) starting
+status: in progress; Gate B re-test; four modes built (round 6, 2026-12-14), the owner's mode playtest next
 ---
 # HaulBrawl
 
@@ -142,6 +142,18 @@ Roblox grab gun (Server Authority, spike/REPORT.md): pull force 1,500 per gun (a
   points) and hauled 0 kg with no explanation ([[Design and Balance Lessons#The nearest prop scored nothing]]).
   Fixed with a held-prop readout, control hints, a base marker and lobby practice props.
 
+- **Rounds 2-5 (2026-12-02..03):** five gun types (Grab, Katamari, Repulsor, Vacuum, Tether), a
+  practice range, three maps, and the mode seam with three more modes (Hill Weigh, Big Lift,
+  Load Up), each tuned in the Lune sim before Studio. Details: the repo's `docs/handoff.md`.
+- **Round 6 (2026-12-14, a new PC):** the owner kept every mode as built and added a real 15 s
+  overtime to Hill Weigh (an optional `mode.overtime` hook asked before the whistle). A solo
+  real-input Studio QA pass found 9 bugs and no console errors: world labels sized in studs that
+  filled the screen up close (fixed with a distance cap), a cue that didn't follow a moved drop,
+  a held prop's Highlight lost to the local smoothed copy, a tie-break with no even band, field
+  furniture spawning in the scoring zone, and a mode with no per-player stat (no MVP). The
+  Tether gun lost 92-98% in Big Lift; a leash boost on the safe alone brought it to 43-52%
+  without touching Haul War.
+
 ## 7. What we'd do differently
 - Copy the prototype's tuned numbers into the shared config before the builders start; the
   spike's launch value slipped in ([[Design and Balance Lessons#A spike's tuning number replaced the prototype's]]).
@@ -156,5 +168,10 @@ Roblox grab gun (Server Authority, spike/REPORT.md): pull force 1,500 per gun (a
 - `tools/sim/`: a Lune port of a prototype's headless match sim with a parity check
   (`tools/checks/haul_parity.luau`, mulberry32 bit-for-bit with the JS).
 - `src/game/server/Haul/Arena/Stock.luau`: a pure despawn-and-cap rule for endless ammo props.
+- `src/game/shared/Haul/Modes/Types.luau` + `Registry.luau`: a pure game-mode seam (new / tick /
+  scores / winner / optional overtime, actions the server carries out, the same calls in a Lune
+  sim).
+- `src/game/client/Haul/Modes/LabelCap.luau`: stops a world-sized BillboardGui growing past a
+  set size up close (a StudKit WorldText `maxPx` candidate).
 Candidates: the weight-driven pull and damage formulas, the zone-score tracker, the
 grab spike's network-ownership vs Server Authority comparison.

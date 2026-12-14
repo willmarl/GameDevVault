@@ -29,6 +29,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Agent and Workflow Lessons#Worktree agents started from a stale branch|Worktree agents started from a stale branch]]
 - [[Agent and Workflow Lessons#A headless orchestrator quit with agents running|A headless orchestrator quit with agents running]]
 - [[Agent and Workflow Lessons#Worktree isolation failed outside a git repo|Worktree isolation failed outside a git repo]]
+- [[Agent and Workflow Lessons#A worktree agent landed in the wrong repo|A worktree agent landed in the wrong repo]]
 - [[Agent and Workflow Lessons#A scripted merge fix dropped shared lines|A scripted merge fix dropped shared lines]]
 - [[Agent and Workflow Lessons#Near the usage limit|Near the usage limit]]
 

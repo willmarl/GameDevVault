@@ -81,6 +81,17 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   ([[Parallel Agents]]).
 - **Example:** DigPower, 2026-11-22.
 
+### A worktree agent landed in the wrong repo
+- **Symptom:** a builder started with `isolation: worktree` got a worktree of the vault, not of
+  the game; it cloned the game into its scratchpad and built there.
+- **Cause:** the worktree is made from the repo of the session's working directory at spawn
+  time, and a shell `cd` into the vault had moved it there.
+- **Rule:** before spawning worktree agents, make the game folder the working directory (a
+  plain `cd <game>` as its own step, then check it); name the repo path in the brief so an agent
+  that lands elsewhere notices. If it happens, fetch the agent's branch from its clone at once:
+  scratchpads are temporary.
+- **Example:** HaulBrawl, 2026-12-14 (the Tether pass; merged from the scratchpad clone).
+
 ### A scripted merge fix dropped shared lines
 - **Symptom:** after a "keep both sides" conflict fix, a block's `end` and a table's `}` were
   gone and two blocks were interleaved.
