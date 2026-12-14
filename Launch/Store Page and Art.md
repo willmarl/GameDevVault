@@ -82,6 +82,13 @@ Genre variants:
   > Example (BuildMarbleRun, 2026-12-12): the page went up with captioned Studio screenshots and
   > no Atlas run, because the spend had not been asked for. The owner: Atlas is required, it is
   > usually $2-3; approved $2, cap $3.
+- **Study the niche before writing briefs** (free, no key): StudKit `tools/thumbgen/research.py`
+  pulls the genre's most- and least-played thumbnails (and icons with `--kind icon`) into two
+  contact sheets and a `references.md`. Count what the top games do differently, write the
+  counts into its Findings, and base the briefs on them; where the niche disagrees with the
+  general rules in `prompts/thumbnail.md` (never the genre word, 2-3 subjects, a render not a
+  screenshot, bright, 5+ images), the niche wins. Keep the study in the game's `art/research/`.
+  The images are other creators' work: patterns only, never `refs`.
 - Generate with an image model, using the approved hero image as the **style** reference and real
   Studio captures as **subject** references, so the set is one family. Contact sheet per item, the
   owner or the agent picks, seeds and prompts logged ([[Icons and Images]]).
