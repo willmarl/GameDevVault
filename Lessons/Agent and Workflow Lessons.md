@@ -81,6 +81,28 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   ([[Parallel Agents]]).
 - **Example:** DigPower, 2026-11-22.
 
+### Two parallel builders wrote the same shared helper
+- **Symptom:** two bot-brain builders each created `Bots/Guns/Util.luau` (add/add merge conflict)
+  and each wrote the gun registry their own way; a third stored skip-list entries as `true` where
+  the others stored times, and the merged bots threw "compare number < boolean" hundreds of
+  times a match.
+- **Cause:** the shared base named the registry line but not the helper module or the shape of
+  shared state (the skip list).
+- **Rule:** when several builders extend one system, the shared base also creates the helper
+  module and states the shape of every shared table (types plus one check); builders only add to
+  them. After merging, run the merged system in Studio, not only the checks.
+- **Example:** HaulBrawl wave 1b, 2026-12-14 (fixed in 9570d1f).
+
+### A merged builder's raycast found the other builder's roof
+- **Symptom:** after the hub and cosmetics branches merged, both shop counters stood on the shop
+  buildings' roofs, about 10 studs up, unreachable on foot; every check passed.
+- **Cause:** the cosmetics builder placed its counters by a downward raycast at server start;
+  the hub builder's buildings (merged later) put a roof over the spot.
+- **Rule:** place things from layout data (a shared spot and floor height), never by raycasting
+  into a world other builders are still changing; a check compares the placed height with the
+  floor.
+- **Example:** HaulBrawl, 2026-12-14 (found by the phones pass).
+
 ### A worktree agent landed in the wrong repo
 - **Symptom:** a builder started with `isolation: worktree` got a worktree of the vault, not of
   the game; it cloned the game into its scratchpad and built there.

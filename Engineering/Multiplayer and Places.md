@@ -107,6 +107,10 @@ place: the match gets the lobby's maximum, the hub its own (via Open Cloud, [[Op
 - **Solo means playing alone, like the genre.** No AI bot players in an MVP; bots that stand in for
   players belong to a test harness or a post-launch feature. (In the HTML prototype, bot neighbours
   may stand in for multiplayer to test the design.)
+  > Owner exception (HaulBrawl, 2026-12-14): a team PVP game where an empty server can't start a
+  > match got server bots in the MVP: they fill empty slots in public matches, are marked as bots,
+  > and never earn coins, counters or board places. Bots share the players' code path through an
+  > actor seam (one list of players and bot holders that the gun and movement sims read).
 - **Loot goes to whoever grabs it first; kill credit to whoever lands the kill.** Simple and
   obviously fair.
 - **Shared bosses scale with the players they can hurt** (HP x a per-player-count multiplier,

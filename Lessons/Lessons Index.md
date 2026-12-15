@@ -30,6 +30,8 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 - [[Agent and Workflow Lessons#A headless orchestrator quit with agents running|A headless orchestrator quit with agents running]]
 - [[Agent and Workflow Lessons#Worktree isolation failed outside a git repo|Worktree isolation failed outside a git repo]]
 - [[Agent and Workflow Lessons#A worktree agent landed in the wrong repo|A worktree agent landed in the wrong repo]]
+- [[Agent and Workflow Lessons#Two parallel builders wrote the same shared helper|Two parallel builders wrote the same shared helper]]
+- [[Agent and Workflow Lessons#A merged builder's raycast found the other builder's roof|A merged builder's raycast found the other builder's roof]]
 - [[Agent and Workflow Lessons#A scripted merge fix dropped shared lines|A scripted merge fix dropped shared lines]]
 - [[Agent and Workflow Lessons#Near the usage limit|Near the usage limit]]
 

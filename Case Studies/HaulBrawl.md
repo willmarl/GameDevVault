@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: in progress; Gate B re-test; four modes built (round 6, 2026-12-14), the owner's mode playtest next
+status: in progress; the rest of the game built in parallel waves (round 8, 2026-12-14/15), wave 3 look and playtest fixes, then the owner's playtest and Gate C
 ---
 # HaulBrawl
 
@@ -154,6 +154,21 @@ Roblox grab gun (Server Authority, spike/REPORT.md): pull force 1,500 per gun (a
   Tether gun lost 92-98% in Big Lift; a leash boost on the safe alone brought it to 43-52%
   without touching Haul War.
 
+- **Round 7 (2026-12-14):** the owner found all four modes fun; control notes built in parallel
+  (no climbing, Z unfreezes the oldest freeze, the Tether wheel pushes and pulls, Vacuum hold-E
+  unload).
+- **Round 8 (2026-12-14/15): the rest of the game as parallel waves** (the owner: "cant work in
+  parallel with lots of sub agents?"). Wave 0 (the main chat): an actor seam so server bots read
+  as players, reserved names, save fields, the plaza footprint and spots. Wave 1: six builders at
+  once (bots, hub plaza, cosmetics and shops, the campaign place and level 1-1, prop art, map art).
+  Wave 1b and 2: bot brains per gun and per mode, sounds and music, levels 1-2 to 1-5, the boss
+  (a rival bot crew), security, performance, phones, the grab jam fix. About 25 builders in
+  ~14 hours; the main chat merged every branch (four real conflicts) and the checks went from
+  4,300 to 5,800. End-of-wave reviews found what the checks missed: overlapping signs, a bare
+  green world, the campaign floating in the sky, a bot error flood, a campaign lock bypass.
+  Owner decisions: the hub in the same place, bots fill empty slots, 1 world for the MVP, free
+  part-built models.
+
 ## 7. What we'd do differently
 - Copy the prototype's tuned numbers into the shared config before the builders start; the
   spike's launch value slipped in ([[Design and Balance Lessons#A spike's tuning number replaced the prototype's]]).
@@ -171,6 +186,10 @@ Roblox grab gun (Server Authority, spike/REPORT.md): pull force 1,500 per gun (a
 - `src/game/shared/Haul/Modes/Types.luau` + `Registry.luau`: a pure game-mode seam (new / tick /
   scores / winner / optional overtime, actions the server carries out, the same calls in a Lune
   sim).
+- `src/game/shared/Haul/Actors.luau` + `server/Haul/Bots/*`: server bots that drive the players'
+  own gun and movement code (virtual inputs), with per-gun brains ported from a Lune sim.
+- `src/game/client/Haul/Art/PropLooks.luau`: detail models built on each client from a server
+  mark (cut prop replication 4x).
 - `src/game/client/Haul/Modes/LabelCap.luau`: stops a world-sized BillboardGui growing past a
   set size up close (a StudKit WorldText `maxPx` candidate).
 Candidates: the weight-driven pull and damage formulas, the zone-score tracker, the
