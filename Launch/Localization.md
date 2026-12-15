@@ -74,6 +74,10 @@ German and Portuguese run about 30% longer than English; Russian more.
 - The CSV upload saves about 50 new entries per try, then reports "upstream request timeout":
   reload and upload the same file until nothing is left to add
   ([[Launch and Marketing Lessons#The CSV upload stopped at 50]]).
+- Simplest upload: the built-in browser's `file_upload` tool sets the CSV straight on the Table
+  Management page's `input[type=file]` (no `hub.js` paste needed for this step). Then click
+  Confirm; re-upload once to see `Added entries: 0` and Cancel. 274 entries went in one try
+  (Gold Rush Factory, 2026-12-15).
 - Default languages: every language Roblox auto-translates English into (18 in 2026-12), each with
   automatic translation of the strings and of the experience information (name and description).
 - Players see the translations once the build with the keyed code is published.
