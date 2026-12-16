@@ -73,5 +73,5 @@ full list is
 - [[DinoDig]]: an incremental simulator of the dig-and-sell kind: dig down through the ages, sell fossils, hatch dinosaurs that dig with you (planned).
 - [[GooBlast]]: an incremental simulator built as a blast-jump speed obby with TF2-style movement: every launch pays +1, every rebirth adds a sticky (planned).
 - [[RailRaid]]: an inverse tower defense: a 3D printer prints an attack train and you lay its track live through turret forts (planned).
-- [[ScrapSpire]]: a beatable incremental with automation: bots build a 100-floor Spire of crunched junk, the finale prints a Colossus that wipes the world, and Gems make the next climb faster (planned).
+- [[ScrapSpire]]: a beatable incremental with automation: bots build a 100-floor Spire of crunched junk, the finale prints Sudo, a machine that wipes the world, and Gems make the next climb faster (planned).
 - A metal-detector search-and-clear game (pond to ocean, a lost USB stick) was planned and parked on 2026-12-14 before any build: a clone of a cleaning sim without a named improvement, on a theme that hides the progress. No case study; the research is in [[Incremental Simulator#Clean-to-100% simulators]].

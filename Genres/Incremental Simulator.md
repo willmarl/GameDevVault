@@ -313,7 +313,7 @@ meta currency takes the place of rebirth; the reset is the story.
   if paid boosts are excluded from it.
 
 > Example (ScrapSpire, planned 2026-12-15): build a 100-floor Spire from crunched junk, print
-> bots that take over each job, then print the Colossus at the top. It wipes the world, an implied
+> bots that take over each job, then print Sudo at the top. It wipes the world, an implied
 > betrayal, and you wake in the Bunker with Gems. See [[ScrapSpire]].
 
 ## Hub and track layout

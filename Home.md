@@ -155,7 +155,7 @@ Games we built, with their ids, decisions, numbers, results and reusable code.
 - [[DinoDig]]: an [[Incremental Simulator]] of the dig-and-sell kind: dig down through the ages, sell fossils, hatch dinosaurs that dig with you (planned)
 - [[GooBlast]]: an [[Incremental Simulator]] built as a blast-jump speed obby: lay goo stickies, pop them, launch; +1 sticky per rebirth (planned)
 - [[RailRaid]]: an inverse [[Tower Defense]] game: a 3D printer prints an attack train, and you lay its track through turret forts; async raids on player forts (planned)
-- [[ScrapSpire]]: an [[Incremental Simulator]] you can beat: crunch junk into a 100-floor Spire, print bots that take over each job, print the Colossus at the top (an implied betrayal), and spend Gems so the next climb is faster (planned)
+- [[ScrapSpire]]: an [[Incremental Simulator]] you can beat: crunch junk into a 100-floor Spire, print bots that take over each job, print Sudo at the top (an implied betrayal), and spend Gems so the next climb is faster (planned)
 - [[Ads Tests]]: every paid ad test and its result
 
 ## Lessons

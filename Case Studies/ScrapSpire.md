@@ -9,8 +9,9 @@ An [[Incremental Simulator]] with an idle-automation layer, built as a **beatabl
 ([[Incremental Simulator#Beat-the-game climbs]]). The world has ended and gone quiet. A survivor
 in a hazmat suit smashes junk (+1 Scrap a hit), crunches it into blocks, carries them and places
 them into the floors of a Spire. A 3D printer prints scrap bots, which take over each verb in turn
-(Gatherer, Cruncher, Hauler, Builder, Scout). At floor 100 the player prints the Colossus, a giant
-guardian statue the Bunker radio promised would save everyone. It wakes and wipes the world
+(Gatherer, Cruncher, Hauler, Builder, Scout). At floor 100 the player prints Sudo, a towering
+non-human printed machine with a blinking text cursor for a head, which the Bunker radio
+promised would save everyone. It wakes and wipes the world
 instead. The player wakes in the Bunker with Gems, which buy permanent boosts so the next climb is
 faster. A first climb takes about 1-2 h.
 
@@ -19,7 +20,7 @@ automation game where bots build a Tower-of-Babel-style tower and the endgame is
 deity. It was planned in a fork of the RailRaid chat. The owner made it for fun, knowing it's "just
 a generic incremental automation game".
 
-Working titles (final at Gate D): Scrap Spire, Print the Colossus, Last Tower Standing.
+Working titles (final at Gate D): Scrap Spire, Print Sudo, Last Tower Standing.
 
 **Hook:** "build a tower to the clouds with a bot army to print a giant god that was supposed to
 save everyone, and it wipes the world instead."
@@ -32,6 +33,8 @@ save everyone, and it wipes the world instead."
 | Endgame | **One true ending.** A playthrough takes about 1-2 h; beating it pays Gems for hub boosts (faster movement, more strength) so the next one is faster |
 | Mood | **A bit grim and eerie, never scary or horror** |
 | UI | **No colourful cute stuff:** an original UI to match the theme, still built on StudKit's blocks with its own muted theme (four directions U1-U4 mocked in `art/ui/concepts.html` for the owner to pick) |
+| Deity | **Named Sudo, not humanoid.** The owner rejected "the Colossus" and a humanoid statue, and also the common ring-of-eyes angel ("surprise me of something eerie/creepy looking"); picked Sudo from computer-term names (Watchdog, Collector, Sudo, Cron) |
+| Finale | **Mimics real 3D printing:** prints with tree supports, which Sudo breaks off in the end cutscene |
 | Ending | **An ominous betrayal.** You think you'll be saved, but the deity wipes the world. It's never said that it's evil or corrupt, only implied, to leave the player feeling betrayed |
 
 ## 2. IDs and repos
@@ -49,7 +52,7 @@ built yet).
 - **Main MVP rows:**
   - the group chest, a friend boost (+10% Scrap, max 5), the favourite prompt, gifting, the
     feedback mailbox;
-  - leaderboards: Top Spenders, Top Colossi, Top Floors;
+  - leaderboards: Top Spenders, Top Sudos, Top Floors;
   - the juice rows, and pitch ramping on block placing;
   - prestige as New Climb (Gems kept), sub upgrades, offline bots (50%, 8 h);
   - plot ownership (6 plots), item simulation as data, the Relic collection book with light
@@ -60,30 +63,33 @@ built yet).
 - **New row from this game:** **Beat the game + meta currency.**
 - **N/A:** hit feedback, the tech tree, AFK minigames, pay to speed up time.
 - **Post-launch:** achievements, the account level, cosmetics, limited items, events, quests,
-  playtime gifts, more wastelands (each with its own Colossus).
+  playtime gifts, more wastelands (each with its own Sudo).
 
 ## 4. Decisions and why
 - **The ending is implied, never explained.**
   - The radio gives hopeful lines while you build. The haze clears as the Spire rises, which is
     the false hope.
-  - The Colossus wakes, looks down at you, and raises an open hand. A soft white light turns
-    everything to dust; there's no death and no explosion.
+  - Sudo prints with real tree supports and breaks them off in stepper-motor ticks. Its
+    cursor stops blinking and goes solid, then a white scanline sweeps the world like a terminal
+    clearing, turning everything to dust; there's no death and no explosion. The floor counter
+    rolls over to 0 (an integer-overflow easter egg).
   - You wake on the Bunker cot, and the radio says the first line again, word for word.
   - Hints that it has happened before:
-    - Relics (an old Spire blueprint, a photo of a different Colossus);
+    - Relics (an old Spire blueprint, a receipt reading "Are you sure? [y/N]" with the y circled);
     - your last Spire's blocks in the junk;
-    - a cracked stone hand on the horizon;
+    - a snapped tree-support branch the size of a building on the horizon;
     - a tally mark per climb on the Bunker wall.
-  - Kid-safe: no "evil", "demon" or worship words. The in-game names are the Spire and the
-    Colossus, not Babel or a god.
+  - Kid-safe: no "evil", "demon" or worship words. The in-game names are the Spire and Sudo,
+    not Babel or a god. Sudo's hidden meaning ("superuser do", the command that can delete
+    anything, and "pseudo") is never explained.
 - **Grim but not scary:** a muted orange haze and silent ruins, and no creatures, jump scares,
   gore or skeletons. Everything the player builds glows warm. The rating stays Minimal or Mild.
 - **One place, 6 plots round the Bunker, junk phased per player** (the HarvestHex field pattern).
 - **A 100-floor Spire of about 1,200 studs:** built as data, with merged proxy meshes per 10
   floors. Bots are server data on a ~5 Hz tick, and at most about 40 are drawn near the camera.
-- **The ending is never sold:** no floor skips and no Colossus skip. Gems come from beating the
+- **The ending is never sold:** no floor skips and no Sudo skip. Gems come from beating the
   game and from Relics.
-- **The Colossus cutscene is the one camera take-over:** 60-90 s, only at the end, unskippable the
+- **Sudo cutscene is the one camera take-over:** 60-90 s, only at the end, unskippable the
   first time.
 
 ## 5. Numbers
@@ -111,7 +117,7 @@ Pacing targets:
 | First bot | 3-5 min |
 | All 5 bot types | 15-20 min |
 | Floor 50 | 45-60 min |
-| First climb (Colossus printed) | 60-120 min, median about 90 |
+| First climb (Sudo printed) | 60-120 min, median about 90 |
 | Second climb | at most 70% of the first |
 | Climb with maxed Gems | 15-20 min, after about 12-15 climbs |
 | Bots only vs active | 50-70% |
