@@ -124,6 +124,15 @@ Pacing targets:
 | Bots only vs active | 50-70% |
 
 ## 6. Results
+- **Gate B (2026-12-16): a reshape, not a fix list** (`docs/plan-m2.md` in the repo). The owner asked for:
+  - a **hub place** holding every call-to-action feature (daily, group chest; **spin removed**), with pads to start a climb (team size, save file);
+  - an **immersive climb with stations instead of UI buttons**, and minimal UI;
+  - **opening and ending cutscenes** (emerge from the bunker / the Sudo ending);
+  - a **Tower-of-Babel-like tower of cubes** instead of a stacked rectangle;
+  - **no hand crushing**: dump scrap in a hopper, a machine makes cubes slowly, you carry 1;
+  - a **barren world you venture out into**, with vehicles printed at the Printer (the owner's idea: print a bigger printer in parts first).
+- Reference: the owner's 68-min recording of a hub + match factory game, torn down by 4 parallel readers (`docs/m2/teardown-kill-em-all.md`).
+- Owner answers: co-op = the host's save, up to 4; the tower is climbed by its spiral ramp.
 - **Gate A (2026-12-15): passed** ("the html i played is passable so can continue").
   - The prototype's test bots met all 15 pacing targets: climb 1 about 87 min, climb 2 50%, a maxed climb about 16 min after 13 climbs, the naive bot 76 min with no stalls.
   - The owner rejected the Colossus name and a humanoid look, then three Sudo concepts (a plotter, a strider, a chain), and is finding the look with text-to-image prompts.

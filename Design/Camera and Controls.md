@@ -80,6 +80,12 @@ a touch thumbstick and a gamepad.
   > Example (BuildMarbleRun, 2026-12-12): the owner removed the 7 s camera ride on the first
   > marble ("remove the 7sec cam on first marble"); earlier, build mode jumping to an overhead
   > view had been removed too.
+- **Story cutscenes are the exception, when the owner asks for them:** a short opening and ending
+  that frame the story (about 25-90 s), unskippable only the first time, never during play, and
+  never a camera move in the middle of the loop.
+  > Example (ScrapSpire Gate B, 2026-12-16): the owner asked for the climb to open with the survivor
+  > emerging from the bunker and to end with the Sudo cutscene, "basically have beginning and
+  > ending in game cutscene" ([[ScrapSpire]]).
 - **Gamepad:** default movement works for free with the built-in character controller; every
   window action needs a button, not only a click.
 
