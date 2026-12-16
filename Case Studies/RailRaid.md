@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: planned (plan approved 2026-12-15; M0 next)
+status: M0 done 2026-12-15 (scaffold + prototype); Gate A waiting
 ---
 # RailRaid
 
@@ -53,7 +53,7 @@ Three rounds of closed options. The rejected pitches are kept so they aren't off
 ## 2. IDs and repos
 | What | Value |
 |---|---|
-| Repo | private `willmarl/RailRaid` (StudStart `new RailRaid --preset base`, M0) |
+| Repo | private `willmarl/RailRaid`, local `<workspace>\RailRaid` (StudStart base preset) |
 | Plan | `docs/plan.md` (the approved `/plan-roblox` plan) |
 | Prototype | `prototype/index.html`, `window.RailRaid` + `update(dt)` (M0, Gate A) |
 | Universe / place | not created yet (Gate C) |
