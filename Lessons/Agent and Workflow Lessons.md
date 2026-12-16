@@ -21,7 +21,7 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
 - **Symptom:** resuming a 2.4 MB orchestrator transcript plus 6 cold subagents used 15% of a
   5-hour usage window in 3 minutes.
 - **Cause:** every cold agent re-read the same files, and the resume reloaded the huge transcript.
-- **Rule:** read once, then fork; never resume a big transcript, start a fresh orchestrator with a
+- **Rule:** read once, write a brief file, start fresh agents (never fork, 2026-12-16); never resume a big transcript, start a fresh orchestrator with a
   short brief ([[Parallel Agents]]).
 - **Example:** HarvestHex M5, 2026-11-28.
 

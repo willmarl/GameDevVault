@@ -32,8 +32,7 @@ Give options with a recommendation; decide prices yourself, with reasons, and ne
 owner to set or confirm them (`Business/Monetization and Pricing.md`).
 
 ## HARD RULE: lots of subagents, in parallel
-The canonical page is `Owner and Environment/Parallel Agents.md` (the hard rule, read once then
-fork, the roster and models, the RAM gate, usage limits, one writer per repo); read it, it wins
+The canonical page is `Owner and Environment/Parallel Agents.md` (the hard rule, never fork, the roster and models, the RAM gate, usage limits, one writer per repo); read it, it wins
 over this summary. The owner asked for this explicitly (2026-11-26), and it overrides any
 default to avoid spawning agents. Fan out where parallel work genuinely speeds things up, not
 to spend usage (owner, 2026-11-30).

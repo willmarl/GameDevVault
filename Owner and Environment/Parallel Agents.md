@@ -29,16 +29,22 @@ The owner made this a hard rule. It overrides any default to avoid spawning agen
 > Example (HarvestHex): a milestone built one feature after another with only 3 helper agents
 > made the owner set this rule; parallel builds later saved about 6 hours on another game.
 
-## Read once, then fork
-Parallel subagents that each start cold re-read the same repo files, and that burns usage fast.
-- The orchestrator reads the shared context once (the spec, the handoff, the files the parts
-  touch), then starts the builders as **forks** (`subagent_type: "fork"`,
-  `isolation: "worktree"`), which inherit that context from the prompt cache.
-- Cold subagents only for small, self-contained jobs (a pacing run, a review).
-- No forks available: the orchestrator writes a context file each subagent reads first.
+## HARD RULE: never fork, brief fresh agents
+Owner rule, 2026-12-16. Never start a subagent with `subagent_type: "fork"`. A fork copies the
+whole parent chat, so it starts at ~290k tokens and re-reads all of it on every step: in the
+week of 2026-12-09 forks were 42% of all usage (84 forks, ~116 steps each). Usage is driven by
+context size x number of steps, not by the code written.
+- The orchestrator reads the shared context once, then writes a short **brief file** in the
+  repo (goal, the files the part owns, the spec lines that matter, how to check it, done =).
+- Builders are fresh `general-purpose` agents (`isolation: "worktree"`, Opus) whose prompt
+  says "read <brief file> first, then only the files it names". Starting cold at ~60k beats
+  starting at ~290k.
+- Keep each agent's job small enough to finish well before its context gets big; split a big
+  part into two agents rather than one long one.
+- The owner keeps the 1M context window for the main chat (quality drops at 400k).
 
-> Example: 6 cold subagents plus a resumed big transcript used 15% of a 5-hour window in
-> 3 minutes ([[Agent and Workflow Lessons]]).
+> Example: 6 cold subagents plus a resumed big transcript once used 15% of a 5-hour window in
+> 3 minutes ([[Agent and Workflow Lessons]]); the fix is a brief file, not a fork.
 
 ## The roster and models
 The owner left model choice to the agents. Rule of thumb: an agent that writes or merges code
