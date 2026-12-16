@@ -65,6 +65,7 @@ Genres: **Sim** = [[Incremental Simulator]], **Rogue** = [[Roguelite Survivors]]
 | **Physics props you grab** | Players move unanchored props with a tool; weight sets how fast a prop follows and how hard it hits; the server checks speed and range; a prop budget for phones | - | - | - | o | o | o | - | o | M for objective shooters ([[Shooter and Combat#Objective shooters (aim isn't the skill)]], [[HaulBrawl]]); network ownership vs Server Authority is unproven by us. [[Security and Exploits]], [[Performance and Mobile]] |
 | **Story collectibles** | A collect-all set that tells the game's story in pieces (e.g. messages in bottles), with an album showing found and missing | o | P | P | P | P | - | o | o | Rare free finds, never Robux-only; M when the story is the pitch. [[Progression Systems]] |
 | **Collection book** | A book of every find per area, found vs missing, with a one-time set reward | o | o | - | o | o | - | o | o | M for dig-and-sell sims. [[Incremental Simulator#Dig-and-sell simulators]] |
+| **Beat the game + meta currency** | A finite 1-2 h playthrough with a real ending; beating it pays a kept currency (Gems) for permanent hub boosts, so each next playthrough is faster; best time and wins counted | o | - | - | o | - | - | - | - | Replaces rebirth when the game has an ending; never sell the ending or a skip to it. [[Incremental Simulator#Beat-the-game climbs]], [[ScrapSpire]] |
 
 ## HUD
 | Feature | How | Sim | Rogue | Obby | Tyc | TD | Shoot | ARPG | Stealth | Notes |

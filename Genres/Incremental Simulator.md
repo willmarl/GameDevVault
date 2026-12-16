@@ -289,6 +289,33 @@ month of release.
 > lake, sea, ocean; a lost USB stick as the story), then parked by the owner before any build: it read
 > as a clone without a named improvement, and buried treasure hid the progress.
 
+## Beat-the-game climbs
+(planned, not shipped) An incremental with an ending. One playthrough is a finite climb to a goal
+(a tower's top floor, a last machine) of about **1-2 h** on a fresh save. Beating it ends the
+playthrough with a payoff, a time and a **kept meta currency** (Gems). Gems buy permanent boosts
+in the hub (walk speed, strength, carry, starting workers), so every next climb is faster. The
+meta currency takes the place of rebirth; the reset is the story.
+- **Targets:**
+  - first climb 60-120 min (median about 90);
+  - the second at most 70% of the first;
+  - a maxed-Gem climb in 15-20 min, after about 12-15 climbs.
+  - Run the pacing bot over climbs 1 to 15, not just one.
+- **Hands first, then automation:** the player does each verb by hand before a worker takes it
+  over, one job at a time. Bots alone earn 50-70% of active play.
+- **Section rewards every few floors** (a new resource tier, a new worker), so the middle of a
+  1-2 h climb never drags; the bot prints the gap between buys per section.
+- **Never sell the ending** or a skip to it. Sell the economy speed (stat ladder, a x2 meta
+  currency), worker slots and an anchor worker tier.
+- **An ending worth replaying:** a short cutscene (the one camera take-over, unskippable the first
+  time only), then the hub. Leave story hints that change per climb (collectibles, marks on a
+  wall) so the replay feels like a loop, not a wipe of progress.
+- Leaderboards: wins (endings reached) and a lifetime height or count; a fastest-time board only
+  if paid boosts are excluded from it.
+
+> Example (ScrapSpire, planned 2026-12-15): build a 100-floor Spire from crunched junk, print
+> bots that take over each job, then print the Colossus at the top. It wipes the world, an implied
+> betrayal, and you wake in the Bunker with Gems. See [[ScrapSpire]].
+
 ## Hub and track layout
 General hub rules are in [[World and Level Layout]]. For this genre:
 - **Compact hub:** every station 2-5 s of travel from spawn (measure it with a script).

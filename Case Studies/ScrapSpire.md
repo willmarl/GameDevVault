@@ -1,0 +1,128 @@
+---
+tags: [case-study, game]
+status: planned (plan approved 2026-12-15; M0 next)
+---
+# ScrapSpire
+
+## 1. Summary
+An [[Incremental Simulator]] with an idle-automation layer, built as a **beatable climb**
+([[Incremental Simulator#Beat-the-game climbs]]). The world has ended and gone quiet. A survivor
+in a hazmat suit smashes junk (+1 Scrap a hit), crunches it into blocks, carries them and places
+them into the floors of a Spire. A 3D printer prints scrap bots, which take over each verb in turn
+(Gatherer, Cruncher, Hauler, Builder, Scout). At floor 100 the player prints the Colossus, a giant
+guardian statue the Bunker radio promised would save everyone. It wakes and wipes the world
+instead. The player wakes in the Bunker with Gems, which buy permanent boosts so the next climb is
+faster. A first climb takes about 1-2 h.
+
+Started 2026-12-15 from the idea parked during the [[RailRaid]] pitches: a post-apocalyptic
+automation game where bots build a Tower-of-Babel-style tower and the endgame is 3D-printing a
+deity. It was planned in a fork of the RailRaid chat. The owner made it for fun, knowing it's "just
+a generic incremental automation game".
+
+Working titles (final at Gate D): Scrap Spire, Print the Colossus, Last Tower Standing.
+
+**Hook:** "build a tower to the clouds with a bot army to print a giant god that was supposed to
+save everyone, and it wipes the world instead."
+
+### Owner decisions (2026-12-15)
+| Question | Answer |
+|---|---|
+| Loop | **Hands first, then bots.** You do every verb by hand, then printed bots take over one job each |
+| Character | **A survivor in a hazmat suit** (not a little robot) |
+| Endgame | **One true ending.** A playthrough takes about 1-2 h; beating it pays Gems for hub boosts (faster movement, more strength) so the next one is faster |
+| Mood | **A bit grim and eerie, never scary or horror** |
+| Ending | **An ominous betrayal.** You think you'll be saved, but the deity wipes the world. It's never said that it's evil or corrupt, only implied, to leave the player feeling betrayed |
+
+## 2. IDs and repos
+| What | Value |
+|---|---|
+| Repo | private `willmarl/ScrapSpire` (StudStart `new ScrapSpire --preset simulator`, M0) |
+| Plan | `docs/plan.md` (the approved `/plan-roblox` plan) |
+| Prototype | `prototype/index.html`, `window.ScrapSpire` + `update(dt)`, side view (M0, Gate A) |
+| Universe / place | not created yet (Gate C) |
+| Store | all ids 0 until launch |
+
+## 3. What we built vs the checklist
+Against [[Genre Feature Checklist]], starting from the Sim column (plan state, 2026-12-15; nothing
+built yet).
+- **Main MVP rows:**
+  - the group chest, a friend boost (+10% Scrap, max 5), the favourite prompt, gifting, the
+    feedback mailbox;
+  - leaderboards: Top Spenders, Top Colossi, Top Floors;
+  - the juice rows, and pitch ramping on block placing;
+  - prestige as New Climb (Gems kept), sub upgrades, offline bots (50%, 8 h);
+  - plot ownership (6 plots), item simulation as data, the Relic collection book with light
+    story captions;
+  - the owner dev skip, a vertical Spire progress bar, TP buttons;
+  - stat ladder passes, the top-up, pity on Relics, the starter pack;
+  - spin, free x2, daily.
+- **New row from this game:** **Beat the game + meta currency.**
+- **N/A:** hit feedback, the tech tree, AFK minigames, pay to speed up time.
+- **Post-launch:** achievements, the account level, cosmetics, limited items, events, quests,
+  playtime gifts, more wastelands (each with its own Colossus).
+
+## 4. Decisions and why
+- **The ending is implied, never explained.**
+  - The radio gives hopeful lines while you build. The haze clears as the Spire rises, which is
+    the false hope.
+  - The Colossus wakes, looks down at you, and raises an open hand. A soft white light turns
+    everything to dust; there's no death and no explosion.
+  - You wake on the Bunker cot, and the radio says the first line again, word for word.
+  - Hints that it has happened before:
+    - Relics (an old Spire blueprint, a photo of a different Colossus);
+    - your last Spire's blocks in the junk;
+    - a cracked stone hand on the horizon;
+    - a tally mark per climb on the Bunker wall.
+  - Kid-safe: no "evil", "demon" or worship words. The in-game names are the Spire and the
+    Colossus, not Babel or a god.
+- **Grim but not scary:** a muted orange haze and silent ruins, and no creatures, jump scares,
+  gore or skeletons. Everything the player builds glows warm. The rating stays Minimal or Mild.
+- **One place, 6 plots round the Bunker, junk phased per player** (the HarvestHex field pattern).
+- **A 100-floor Spire of about 1,200 studs:** built as data, with merged proxy meshes per 10
+  floors. Bots are server data on a ~5 Hz tick, and at most about 40 are drawn near the camera.
+- **The ending is never sold:** no floor skips and no Colossus skip. Gems come from beating the
+  game and from Relics.
+- **The Colossus cutscene is the one camera take-over:** 60-90 s, only at the end, unskippable the
+  first time.
+
+## 5. Numbers
+Planned prices (R$, all ids 0 until launch):
+
+| Item | R$ |
+|---|---|
+| x2 Scrap boost, 15 min (first buy) | 19 |
+| x2 / x4 / x8 / x16 Scrap | 29 / 49 / 99 / 199 |
+| +2 Bot Slots | 99 |
+| Bot Overclock | 149 |
+| x2 Gems | 199 |
+| Scrap packs S / M / L | 29 / 99 / 299 |
+| Starter Pack (48 h) | 99 |
+| Titan Printer (anchor) | 699 |
+| Skip Day / Unlock All | 29 / 99 |
+| Spins 3 / 10 | 29 / 79 |
+
+Pacing targets:
+
+| Target | Window |
+|---|---|
+| First Scrap | under 5 s |
+| First block placed | under 45 s |
+| First bot | 3-5 min |
+| All 5 bot types | 15-20 min |
+| Floor 50 | 45-60 min |
+| First climb (Colossus printed) | 60-120 min, median about 90 |
+| Second climb | at most 70% of the first |
+| Climb with maxed Gems | 15-20 min, after about 12-15 climbs |
+| Bots only vs active | 50-70% |
+
+## 6. Results
+None yet.
+
+## 7. What we'd do differently
+None yet.
+
+## 8. Reusable code
+None yet. To reuse from other games:
+- the HarvestHex field (phased, client-drawn mass decoration);
+- the DigPower top-up, boards and pacing bot;
+- the ToyFactory data tick for bots.
