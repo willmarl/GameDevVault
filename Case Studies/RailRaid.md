@@ -1,11 +1,15 @@
 ---
 tags: [case-study, game]
-status: M0 done 2026-12-15 (scaffold + prototype); Gate A waiting
+status: v2 re-planned 2026-12-15 after Gate A; M0b Studio grey-box in progress
 ---
 # RailRaid
 
 ## 1. Summary
-An inverse [[Tower Defense]] game ([[Tower Defense#Inverse tower defense]]). A 3D printer at the
+**v2 (current, 2026-12-15 after Gate A):** a 3D voxel PvPvE rail game. In matches of about 20-25 min, each player has a 3D printer as their base. Rich ore sits far away, past monster valleys and through mountains. You dig tunnels with a drill (Roblox Terrain), lay rails, and design modular trains at the printer: Drill, Cargo, Turret, Borer, Ram and Repair wagons. The trains mine, haul and fight, but only on the track you build. Night waves of Gnawers chew exposed rails, and tunnels are safe. First to print the Titan Train wins. Monsters are built first, then rival players. The meta is Blueprints, unlocks and cosmetics, and the store is cosmetics-only. Plan: RailRaid `docs/plan.md`.
+
+**Gate A, v1 rejected (owner, 2026-12-15):** "im not liking the html, i think it quite literally inverse tower defense ... i was imagining something like starcraft long distance mining and voxel like game where can like dig through mountain for more shielded protect route ... i was aiming for 3d action game, where you build/place tracks and have 3d printer print trains to do your bidding". The owner's later answers: PvPvE with monsters first, matches, and the character builds, digs and fights. For the trains: "surprise me". The lesson: a short pitch line ("inverse tower defense") was read literally. Ask what the player *sees and does in 3D* before building a 2D prototype, and prototype a 3D spatial game as a Studio grey-box.
+
+**v1 (rejected at Gate A), kept for the record:** An inverse [[Tower Defense]] game ([[Tower Defense#Inverse tower defense]]). A 3D printer at the
 fort gate prints an attack train, wagon by wagon, from the player's print queue. The player lays
 its track live, ahead of the nose, through an enemy fort's turrets, walls and mines, and tries to
 get as many wagons as possible into the station. Wagons that arrive unload Scrap, and a raid
