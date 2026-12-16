@@ -34,6 +34,7 @@ save everyone, and it wipes the world instead."
 | Mood | **A bit grim and eerie, never scary or horror** |
 | UI | **No colourful cute stuff:** an original UI to match the theme, still built on StudKit's blocks with its own muted theme (four directions U1-U4 mocked in `art/ui/concepts.html` for the owner to pick) |
 | Deity | **Named Sudo, not humanoid.** The owner rejected "the Colossus" and a humanoid statue, and also the common ring-of-eyes angel ("surprise me of something eerie/creepy looking"); picked Sudo from computer-term names (Watchdog, Collector, Sudo, Cron) |
+| Owner | **CattyMonster Games** (group 1036171636), like BuildMarbleRun (2026-12-16); assets upload as the group, Open Use |
 | Finale | **Mimics real 3D printing:** prints with tree supports, which Sudo breaks off in the end cutscene |
 | Ending | **An ominous betrayal.** You think you'll be saved, but the deity wipes the world. It's never said that it's evil or corrupt, only implied, to leave the player feeling betrayed |
 
