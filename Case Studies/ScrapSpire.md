@@ -1,6 +1,6 @@
 ---
 tags: [case-study, game]
-status: planned (plan approved 2026-12-15; M0 next)
+status: in progress (Gate A passed 2026-12-15; M1 next)
 ---
 # ScrapSpire
 
@@ -123,7 +123,10 @@ Pacing targets:
 | Bots only vs active | 50-70% |
 
 ## 6. Results
-None yet.
+- **Gate A (2026-12-15): passed** ("the html i played is passable so can continue").
+  - The prototype's test bots met all 15 pacing targets: climb 1 about 87 min, climb 2 50%, a maxed climb about 16 min after 13 climbs, the naive bot 76 min with no stalls.
+  - The owner rejected the Colossus name and a humanoid look, then three Sudo concepts (a plotter, a strider, a chain), and is finding the look with text-to-image prompts.
+  - The Luau port matches the prototype exactly on every seed.
 
 ## 7. What we'd do differently
 None yet.
