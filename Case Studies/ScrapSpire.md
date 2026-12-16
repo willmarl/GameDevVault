@@ -36,7 +36,7 @@ save everyone, and it wipes the world instead."
 ## 2. IDs and repos
 | What | Value |
 |---|---|
-| Repo | private `willmarl/ScrapSpire` (StudStart `new ScrapSpire --preset simulator`, M0) |
+| Repo | private `willmarl/ScrapSpire`, local `<workspace>\ScrapSpire` (StudStart `new ScrapSpire --preset base`, minus playtime and quests; 2026-12-15) |
 | Plan | `docs/plan.md` (the approved `/plan-roblox` plan) |
 | Prototype | `prototype/index.html`, `window.ScrapSpire` + `update(dt)`, side view (M0, Gate A) |
 | Universe / place | not created yet (Gate C) |
