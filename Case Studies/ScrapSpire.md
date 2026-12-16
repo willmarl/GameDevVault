@@ -31,6 +31,7 @@ save everyone, and it wipes the world instead."
 | Character | **A survivor in a hazmat suit** (not a little robot) |
 | Endgame | **One true ending.** A playthrough takes about 1-2 h; beating it pays Gems for hub boosts (faster movement, more strength) so the next one is faster |
 | Mood | **A bit grim and eerie, never scary or horror** |
+| UI | **No colourful cute stuff:** an original UI to match the theme, still built on StudKit's blocks with its own muted theme (four directions U1-U4 mocked in `art/ui/concepts.html` for the owner to pick) |
 | Ending | **An ominous betrayal.** You think you'll be saved, but the deity wipes the world. It's never said that it's evil or corrupt, only implied, to leave the player feeling betrayed |
 
 ## 2. IDs and repos

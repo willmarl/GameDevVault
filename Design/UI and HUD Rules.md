@@ -20,6 +20,15 @@ to build, StudKit's docs say how it looks. Feel (motion, pops, confetti, sound) 
 - Use an owner-supplied UI pack or reference first when there is one; the owner's reference
   folder is `Downloads\screenshot-UI` (`menus/game3` and `game4` are the best; `misc` and
   `fullscreen UI` show placement).
+- **The look follows the game's mood.** The bright Toy look (colourful, cute, bubbly) is the
+  default for cheerful games. A game with a serious or eerie mood keeps StudKit's blocks, layout,
+  phone sizes and behaviour, but gets its own theme: muted, desaturated hue families, worn
+  materials, and its own type. Set it through `GameTheme.luau` overrides, or through a new
+  game-agnostic preset added to StudKit when overrides can't do it. Mock 3-4 directions first
+  ([[Design Process]]). The rules (hue per nav button, no emoji, no flat images, hit areas) still
+  hold in the muted palette.
+  > Example (ScrapSpire, 2026-12-15): the owner on a grim, eerie wasteland game: "no colorful cute
+  > stuff"; keep the kit, make an original UI that matches the theme ([[ScrapSpire]]).
 - **Route each new rule:** how a component looks or behaves goes into StudKit's docs (and the
   kit, if it's code); what a game should have goes here; often both. Fix a kit bug in StudKit,
   then copy it in, and push a fix made in a game's copy upstream.
