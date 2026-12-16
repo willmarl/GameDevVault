@@ -175,6 +175,12 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   It reached 15 of 20 with the bar unchanged; the rest were slow finishers, not stuck.
 - **Example:** ToyFactory Gate B, 2026-12-12.
 
+### A genre label built the wrong game
+- **Symptom:** the owner picked a pitch that "reminds me of an inverse tower defense", approved the plan, and then rejected the HTML prototype: "it quite literally inverse tower defense". They had pictured a 3D voxel action game with long-distance mining and tunnels.
+- **Cause:** a genre label in a pitch carries the owner's picture, not ours. The plan took the label at face value, and the 2D prototype made the gap obvious only after a build.
+- **Rule:** when the owner picks a pitch by a genre label or an association, ask before building what they **see and do on screen** (2D or 3D, top-down or on foot, what the player's character does). A 3D spatial game gets a Studio grey-box, never an HTML page ([[Design Process#Prototype cheaply]]).
+- **Example (RailRaid, 2026-12-15):** v1 (a top-down inverse TD) was re-planned as v2, a 3D voxel PvPvE rail game, at Gate A ([[RailRaid]]).
+
 ## World and look
 
 ### Rocks that seemed not to respawn

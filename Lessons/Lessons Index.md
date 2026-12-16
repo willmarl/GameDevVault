@@ -149,6 +149,7 @@ there. Owner taste goes in [[Owner Preferences]]; a fact about one game goes in 
 
 - [[Design and Balance Lessons#A hiding game abstracted its hiding|A hiding game abstracted its hiding]]
 - [[Design and Balance Lessons#A working prototype with no hook|A working prototype with no hook]]
+- [[Design and Balance Lessons#A genre label built the wrong game|A genre label built the wrong game]]
 
 ## [[Monetization and Policy Lessons]]
 
