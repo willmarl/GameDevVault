@@ -81,6 +81,25 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   ([[Parallel Agents]]).
 - **Example:** DigPower, 2026-11-22.
 
+### Worktrees broke on files the scaffold left untracked
+- **Symptom:** every builder's worktree checked out with CRLF line endings, `lune run check`
+  failed 8 checks before any change, and `lune run` couldn't resolve its scripts.
+- **Cause:** the orchestrator committed the StudStart scaffold by naming paths, which left
+  `.gitattributes` (LF everywhere) and `.lune/` untracked; a worktree only gets tracked files,
+  and with `core.autocrlf=true` it checks out CRLF.
+- **Rule:** after `lune run new`, commit the whole scaffold (`git add .` once, the scaffold has
+  no secrets) and check that `.gitattributes` and `.lune/` are tracked before any worktree.
+- **Example:** ScrapSpire M1, 2026-12-15.
+
+### Scripted edits wrote CRLF files on Windows
+- **Symptom:** after a merge fix, four checks failed that read source text with patterns; the
+  files were right on GitHub.
+- **Cause:** Python's text mode on Windows writes `\r\n`; git normalised the commit to LF, but
+  the working copy kept CRLF, and checks that read the files saw it.
+- **Rule:** in edit scripts, read and write bytes (`open(p, 'rb')` / `'wb'`) or pass
+  `newline=''`; after a scripted edit, `git ls-files --eol | grep w/crlf` should list nothing.
+- **Example:** ScrapSpire M1 merge, 2026-12-15.
+
 ### Two parallel builders wrote the same shared helper
 - **Symptom:** two bot-brain builders each created `Bots/Guns/Util.luau` (add/add merge conflict)
   and each wrote the gun registry their own way; a third stored skip-list entries as `true` where

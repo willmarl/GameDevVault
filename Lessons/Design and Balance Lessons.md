@@ -46,6 +46,23 @@ Symptom / Cause / Rule / Example; the rule's full wording lives on the linked pa
   ([[Economy and Balance]]).
 - **Example:** DigPower, fixed 2026-11-28.
 
+### The bots got the first bot in 3 minutes; a real player took 13
+- **Symptom:** the prototype's scripted and naive bots printed the first worker at about 3 min,
+  but the AI playtester in Studio (real keys and mouse, a fresh save) had none after 13.5 min,
+  with 2-minute stretches of nothing new.
+- **Cause:** the bots swung at the prototype's ideal cooldown, never walked or looked for
+  things, and never paused when the bag filled. The real server tick made each swing about 20%
+  slower, and a 15x rung (Bag 80 -> 1,200) plus an upgrade step before the first place stalled
+  the real player.
+- **Rule:** add a `real` pace profile to the pacing bots before tuning the first 15 minutes:
+  real cooldowns on the server tick, walking at real speed over the real plot distances,
+  reaction and search delays, about 70% verb uptime, pauses at full bags. Fit it to the first AI
+  playtest (it should reproduce that run), then tune until the real profile meets the targets.
+  When the real and scripted profiles disagree, the real one wins.
+- **Example (ScrapSpire M1, 2026-12-15):** the real profile reproduced the playtest (first bot
+  12:12) and the retune brought it to 3:59; ToyFactory hit the same gap
+  ([[#Taking away auto-facing cost first-timers a star]], its `real` pace profile).
+
 ### A jarring step in a cost ladder
 - **Symptom:** the 3rd rebirth jumped from 150 to 1,900 wins; the 2nd (300) felt slow live.
 - **Rule:** keep ladder steps smooth (write out the first rungs, then the formula); cut slow early
