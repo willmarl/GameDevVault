@@ -33,6 +33,21 @@ Rules:
   ([[Performance and Mobile]]).
 - Sound sources and loudness: [[Sound and Music]].
 
+## Hands-on minigames
+Crafting and cooking games (Cooking Mama, Papa's games) chain short hand actions: trace, swipe, rub,
+drag, hold-and-release, circles. Rules:
+- **No short timing windows on moving targets.** A target that moves, a short window, and many repeats
+  together make a minigame rage-inducing. Use still targets, wide zones, or scoring by amount (coverage %,
+  accuracy %). If something must move, it waits for the player.
+- **5-20 s a round, never a hard fail.** The worst grade still finishes the item, just with a smaller tip;
+  grades are forgiving (Perfect / Great / OK), with a character's reaction.
+- **Vary the input across a chain:** the same gesture several times in a row reads as a chore.
+- **Prototype them as a gallery:** one small file per minigame on a shared kit, one card each with
+  👍/👎 for the owner, plus a "whole item" mode that chains them like a recipe.
+> Example (Bug Cobbler, Gate A 2026-12-16): tracing a pattern, swipe-cutting and the stitch belt were fun;
+> tapping each moving centipede leg in a short window to put a shoe on was "not fun and rather rage
+> inducing cus short window". Fitting became dragging shoes onto still, glowing feet.
+
 ## Menus that feel alive
 - An animated bevel shine, a slow animated background (a drifting galaxy or studs), hover sound
   and motion: the CSS-level bells and whistles come from the kit (StudKit Motion).
