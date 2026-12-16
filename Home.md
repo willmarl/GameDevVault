@@ -62,7 +62,7 @@ genre is [[Genre Feature Checklist]].
 | Obby and platformer | [[Obby and Platformer]] | researched |
 | Tycoon and idle | [[Tycoon and Idle]] | in progress, [[BuildMarbleRun]] |
 | Factory and automation | [[Factory and Automation]] | in progress, [[ToyFactory]] |
-| Tower defense | [[Tower Defense]] | researched |
+| Tower defense | [[Tower Defense]] | researched; planned, [[RailRaid]] (inverse TD: a printed attack train) |
 | Shooter and combat | [[Shooter and Combat]] | researched; in progress, [[HaulBrawl]] (objective shooter) |
 | Open-world action RPG (driving) | [[Open-World Action RPG]] | in progress, [[SpiritDrift]] |
 | Stealth and hide (with a steal layer) | [[Stealth and Hide]] | in progress, [[RetailHideout]] |
@@ -154,6 +154,7 @@ Games we built, with their ids, decisions, numbers, results and reusable code.
 - [[HaulBrawl]]: an objective [[Shooter and Combat]] game: grab props with a physics gun, score the kg in your base at the whistle (in progress)
 - [[DinoDig]]: an [[Incremental Simulator]] of the dig-and-sell kind: dig down through the ages, sell fossils, hatch dinosaurs that dig with you (planned)
 - [[GooBlast]]: an [[Incremental Simulator]] built as a blast-jump speed obby: lay goo stickies, pop them, launch; +1 sticky per rebirth (planned)
+- [[RailRaid]]: an inverse [[Tower Defense]] game: a 3D printer prints an attack train, and you lay its track through turret forts; async raids on player forts (planned)
 - [[Ads Tests]]: every paid ad test and its result
 
 ## Lessons

@@ -95,6 +95,12 @@ levels up from this skill (`<vault>/Skills/plan-roblox/`; resolve the junction t
     trailer shots, Gate D decisions. Everything else is agents.
 12. **Risks** and how the plan tests each one early.
 
+**A game "just for fun":** when the owner says they don't care whether it sells, skip the market
+research and the hook evidence. Pitch rounds come first: 4 short, vivid options in
+`AskUserQuestion`, round after round, until the owner picks. Turn a passing remark into its own
+option ([[RailRaid]]: "reminds me of an inverse tower defense" became the game). The vault's build
+rules still apply.
+
 ## 2. Ask only real decisions
 Use `AskUserQuestion` (allowed in plan mode) for what only the owner can decide: the fantasy,
 taste calls, the camera when it's unclear, the scope cuts. At most 4 questions, each with a

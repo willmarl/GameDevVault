@@ -55,6 +55,28 @@ Store genre: Strategy -> Tower Defense ([[Game Details Form]]).
 - **Co-op splits the work:** in a 4-player match each player gets their own cash and placement
   cap, or the map gets wider.
 
+## Inverse tower defense
+(planned, [[RailRaid]]) The roles swap: the player is the attacker and routes units *past* the
+towers to a goal, and the towers are the level. Mechanic references: route-the-convoy strategy
+games, and base-raid mobile games for the async PvP.
+- **The route is the skill,** not placement. Give the attacker real route choices (several ways
+  around, walls to break, a laser that punishes straight lines) and a few active abilities
+  (smoke, shield, a speed burst).
+- **The unit mix is the second skill:** a queue the player sets (tank, shield, repair, decoy,
+  gunner, wall-breaker, scout for hidden mines), produced over time from a budget, so the order
+  matters.
+- **Stars, not a win/lose:** 1 for reaching the goal, 2 for half the loot, 3 for destroying the
+  core. A naive player should 1-star the next level 2 times in 3.
+- **Every level must have a legal route:** a validator checks it, including every player-built
+  defence.
+- **Async PvP:** players build a defence on their plot, and others raid a saved snapshot
+  ([[Genre Feature Checklist]], "Async base raids"). The defender loses nothing (kid-friendly);
+  trophies come only from server-run raids; revenge on join.
+- **Nothing paid changes damage or defence in PvP;** a paid revive is campaign only. Cosmetics
+  carry the store.
+- One place works: private raid arenas far from the hub, built from level data at raid start, so
+  there are no teleports.
+
 ## Systems checklist (MVP defaults)
 | System | MVP default |
 |---|---|
