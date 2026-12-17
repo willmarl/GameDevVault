@@ -69,6 +69,19 @@ mechanic shown once, then get out of the way.
   is named for (SpiritDrift: drift) and the power keys, each completed only by really doing it (a
   burnout doesn't count as a drift). A naive playtest of SpiritDrift never learned to drift.
 
+- **The guide ends, then comes back for automation.** The first guide teaches the hand loop once
+  (gather, process, build, the first upgrade) and **stops after the first upgrade**, with a short
+  "on your own now" line. It returns once, when the player can afford the first automation (the
+  first bot), walks them through buying it and watching it work, then stops again. A guide that
+  never ends reads as broken; one that never returns leaves automation undiscovered.
+- **Every step points at a thing that exists and names the key.** "Gather at the printer" with an
+  arrow to an empty spot (a station not built yet) and no prompt is a dead end. Each step says what
+  to press (E, click, the phone button) and leads to a real, visible station.
+  > Example (ScrapSpire, 2026-12-16): the owner's Gate A2 notes: "the onboarding is not going away.
+  > should tell me to smash junk, make cube, place cube, and go to upgrade, and stop after upgrade";
+  > "maybe onboard come back when have enough scrap to unlock 1st bot"; and a tip pointing "to some
+  > random spot on floor" ([[ScrapSpire]]).
+
 ## How to find onboarding holes
 - **A naive test bot** that follows only the on-screen guidance and the most visible button logs
   every place it stalls for over 60 s. A scripted bot that "knows" to use a mechanic hides the

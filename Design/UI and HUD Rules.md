@@ -29,6 +29,10 @@ to build, StudKit's docs say how it looks. Feel (motion, pops, confetti, sound) 
   hold in the muted palette.
   > Example (ScrapSpire, 2026-12-15): the owner on a grim, eerie wasteland game: "no colorful cute
   > stuff"; keep the kit, make an original UI that matches the theme ([[ScrapSpire]]).
+  > At Gate A2 (2026-12-16) the Worn theme still read as the kit: "i dont want stud look, i want
+  > something more gritty". A muted palette alone is not enough for a gritty game: frames, buttons
+  > and type need texture (scratched plates, rust, stencil type) and the world needs gritty
+  > materials, not plastic.
 - **Route each new rule:** how a component looks or behaves goes into StudKit's docs (and the
   kit, if it's code); what a game should have goes here; often both. Fix a kit bug in StudKit,
   then copy it in, and push a fix made in a game's copy upstream.

@@ -31,6 +31,11 @@ a touch thumbstick and a gamepad.
   move direction. Roblox's default turn-around breaks kiting.
 - **Don't make players aim when aiming isn't the fun.** The tool acts where the player or
   vehicle faces.
+- **A hit verb never moves the character.** Pressing smash/mine/swing swings at once where the
+  player stands, and whiffs when nothing is in reach. No auto-walk to the nearest target, no
+  dash or lock-on: a script taking over movement for half a second feels like a glitch.
+  > Example (ScrapSpire, 2026-12-16): a MoveTo walk-to-the-junk read as "quick dash lock on ... kinda
+  > jarring"; the owner: "get rid of auto move and let player swing even if nothing nearby".
 - **A control toggle has a plain-language name and lives in Settings,** not on the HUD (for
   example "Face Forward": the action locks toward the goal while the camera stays free).
 - **One-hand play** is a nice extra on phones: a toggle that points the action at the goal so

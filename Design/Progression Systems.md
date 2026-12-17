@@ -94,6 +94,15 @@ For games with runs or matches, a level across all play:
 - Keep each node one plain effect, all buyable eventually, no respec.
 - A hex map with one niche per direction worked well.
 - Full screen, with a close X beside its header ([[UI and HUD Rules]]).
+- **Select, then read, then buy.** Clicking or tapping a node selects it and fills a detail panel on
+  the right: name, what it does in game words, current -> next, cost, and the BUY button (the
+  top-up when short). Buying straight from a hover or a tiny tooltip is not enough.
+- **The automation path leaves the root first.** In an automation game the first cheap node on the
+  tree is the first helper ("Gatherer bot"), and the branch reads as "your hands, then bots take
+  over". Players who can't find how to get bots stall on the hand loop.
+  > Example (ScrapSpire, 2026-12-16): the owner: "when i click right menu appears showing more
+  > detail about it"; "idk how to get [bots], upgrade menu does poor job of intuitively showing
+  > automation path / like maybe first upgrade is get 1 bot" ([[ScrapSpire]]).
 
 ## Collectibles
 Pets, hats, trails: an inventory grid, a combined-multiplier readout, odds shown on any roll,
