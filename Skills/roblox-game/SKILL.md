@@ -31,14 +31,16 @@ Explain Roblox things at the owner's level (their background is in `Personal/Env
 Give options with a recommendation; decide prices yourself, with reasons, and never ask the
 owner to set or confirm them (`Business/Monetization and Pricing.md`).
 
-## HARD RULE: lots of subagents, in parallel
-The canonical page is `Owner and Environment/Parallel Agents.md` (the hard rule, never fork, the roster and models, the RAM gate, usage limits, one writer per repo); read it, it wins
+## HARD RULE: swarm builds, no cap
+The canonical page is `Owner and Environment/Parallel Agents.md` (the swarm rule, never fork, the roster and models, the RAM gate, usage limits, one writer per repo); read it, it wins
 over this summary. The owner asked for this explicitly (2026-11-26), and it overrides any
-default to avoid spawning agents. Fan out where parallel work genuinely speeds things up, not
-to spend usage (owner, 2026-11-30).
-- **Building:** every feature that can be split goes to its own subagent in its own worktree,
-  started together in one message. Aim for 3-6 at a time. Build alone only the shared base
-  they all need, and the merge.
+default to avoid spawning agents. **Swarm (owner, 2026-12-16):** "i dont want slow build, id
+rather have swarm to get build faster": the same work costs about the same tokens either way,
+so there is no roster cap and no holding back to save usage.
+- **Building:** split the work as finely as its files allow; every independent piece goes to its
+  own subagent in its own worktree, all started together in one message, however many that is.
+  Build alone only the shared base they all need, and the merge. The only limits: one owner per
+  file, and Studios under the RAM gate.
 - **Checking and assets run in parallel too:** the drift check, the AI playtest, the pacing
   runs, icon and sound generation, and doc/research work each get their own agent. Run them
   alongside the build wherever they don't depend on it.
@@ -51,7 +53,7 @@ to spend usage (owner, 2026-11-30).
   start parallel subagents in one message". A receiving session runs at Opus, high effort.
 - **Models (Claude picks; the owner left it to us):** orchestrators, builders and checks writers
   run on Opus at high effort. Read-only helpers (reviewers, balance runs, audits, log readers)
-  run on Sonnet (`model: "sonnet"`). Six parallel Opus agents drain the 5-hour window fast.
+  run on Sonnet (`model: "sonnet"`).
 - **Studio never disturbs the owner** (the "Opening and closing Studio" section of
   `Parallel Agents.md`). Every Studio launch, yours or a subagent's, goes through
   `powershell -NoProfile -ExecutionPolicy Bypass -File <vault>\Tools\studio-launch.ps1 -Place build\<you>.rbxl -Owner <you>`:

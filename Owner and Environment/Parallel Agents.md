@@ -1,17 +1,24 @@
 ---
 tags: [workflow, claude, agents]
 ---
-# Parallel Agents
+# Parallel Agents: swarm builds
 
-The canonical page for how agents build a game: the main chat plans and merges, subagents build
-features in parallel, each in its own git worktree, each with its own Studio on its own build.
-The `roblox-game` skill follows this page.
+The canonical page for how agents build a game: the main chat plans and merges, and a swarm of
+subagents builds the pieces at the same time, each in its own git worktree, each with its own
+Studio on its own build. The `roblox-game` skill follows this page.
 
-## The hard rule: lots of subagents, in parallel
+## The hard rule: swarm, no cap
 The owner made this a hard rule. It overrides any default to avoid spawning agents.
-- **Building:** every feature that can be split goes to its own subagent in its own worktree,
-  started together in one message. Aim for 3-6 at a time. Build alone only the shared base they
-  all need, and the merge.
+
+**Swarm (owner, 2026-12-16):** "i dont want slow build, id rather have swarm to get build faster".
+The same work costs about the same tokens split ten ways or done in one line, so there is no roster
+cap, no "go easy on usage" and no waves held back to save the window. Speed is the goal.
+- **Building:** split the milestone as finely as its files allow and start one subagent per
+  independent piece, all together in one message, however many that is. Build alone only the
+  shared base they all need, and the merge.
+- **The only limits:** no two agents edit the same file at once (name the files each owns), and
+  Studios open only under the RAM gate ([[#Opening and closing Studio]]). Agents that don't need
+  Studio (code, Lune checks, docs, research) are not limited by it.
 - **Checks and assets run in parallel too:** the drift check, the AI playtest, pacing runs,
   icon and sound generation, research and doc work each get their own agent, alongside the build
   wherever they don't depend on it.
@@ -29,6 +36,10 @@ The owner made this a hard rule. It overrides any default to avoid spawning agen
 > Example (HarvestHex): a milestone built one feature after another with only 3 helper agents
 > made the owner set this rule; parallel builds later saved about 6 hours on another game.
 
+> Example (2026-12-16): a milestone split into 5 builders and a checks writer, and the old cap
+> (1-3 builders, "don't pad the roster") would have run it in two waves. The owner removed the
+> cap: the swarm starts all of them together.
+
 ## HARD RULE: never fork, brief fresh agents
 Owner rule, 2026-12-16. Never start a subagent with `subagent_type: "fork"`. A fork copies the
 whole parent chat, so it starts at ~290k tokens and re-reads all of it on every step: in the
@@ -40,7 +51,7 @@ context size x number of steps, not by the code written.
   says "read <brief file> first, then only the files it names". Starting cold at ~60k beats
   starting at ~290k.
 - Keep each agent's job small enough to finish well before its context gets big; split a big
-  part into two agents rather than one long one.
+  part into two agents rather than one long one (this is also what makes the swarm fast).
 - The owner keeps the 1M context window for the main chat (quality drops at 400k).
 
 > Example: 6 cold subagents plus a resumed big transcript once used 15% of a 5-hour window in
@@ -54,16 +65,14 @@ that needs deep reasoning (a tricky bug hunt) can still get Opus.
 | Role | Worktree | Model | Count |
 |---|---|---|---|
 | Orchestrator: plans, merges, fixes the merge, runs checks, pushes | main checkout | Opus, high effort | 1 |
-| Builder: one per independent part, with named files it owns | yes | Opus | 1-3 |
-| Checks writer: Lune tests and source checks; thinks up edge cases and proves each check fails on the old code | yes | Opus | 1 |
-| Reviewer (read-only): StudKit STYLE/MENUS rules, phone fit, sizes; reports numbers to the orchestrator | no | Sonnet | 0-1 |
-| Balance reviewer (read-only): pacing runs at fresh, mid and high meta, checks targets | no | Sonnet | 0-1 |
-| Audit (read-only): regressions in shared files, idea lists, log reading | no | Sonnet | 0-1 |
+| Builder: one per independent part, with named files it owns | yes | Opus | one per piece, no cap |
+| Checks writer: Lune tests and source checks; thinks up edge cases and proves each check fails on the old code | yes | Opus | 1 or more (one per area when the checks split) |
+| Reviewer (read-only): StudKit STYLE/MENUS rules, phone fit, sizes; reports numbers to the orchestrator | no | Sonnet | as many as there are areas to review |
+| Balance reviewer (read-only): pacing runs at fresh, mid and high meta, checks targets | no | Sonnet | one per profile or meta level if it speeds the run |
+| Audit (read-only): regressions in shared files, idea lists, log reading | no | Sonnet | as needed |
 
-- **Size the roster to the job:** a small UI tweak needs a builder, a checks writer and maybe a
-  Sonnet reviewer; a feature wave gets 2-3 builders, a checks writer and 2 Sonnet helpers. Six
-  parallel Opus agents drain the 5-hour window fast, and several jobs often overlap on one
-  account, so don't pad the roster.
+- **Split for speed:** the more independent pieces, the sooner the milestone lands. A wave holds
+  everything that doesn't wait on something else; only real dependencies make a second wave.
 - **Tiny fixes stay local:** a one-file fix that needs Studio to judge (a colour, an asset id)
   is faster done directly than sent as a job.
 
@@ -163,8 +172,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File <vault>\Tools\studio-close.p
 `Tools\studio-ram-gate.ps1` stays for a plain RAM check (now 4.5 GB per Studio).
 
 
-## Usage budget and limits
-- **Budget:** how freely to fan out depends on the owner's plan; it's in their [[Environment]].
+## When the usage window runs out
+- **No throttling to save usage:** the swarm rule above wins over any "fan out less" advice.
 - **The 5-hour window can run out mid-task.** Keep `docs/handoff.md` and the worktree branches
   current so the next session resumes at once.
 - **Near the limit (about 95%)**, do only cheap work: planning, theorycrafting, markdown. Build
@@ -188,7 +197,8 @@ your own run.
 - Push only to the owner's private repos. No secrets in repos.
 - Commit as the owner's git identity, from their [[Environment]]; on a machine with two `gh`
   accounts, `gh auth switch` to theirs first.
-- Commit and push the vault after editing it.
+- Commit the vault after editing it. Its GitHub repo is **public**: ask the owner before every
+  vault push, and never push an unreleased game's plan, prices or ids there.
 
 ## What subagents are good at
 Teardowns of reference screenshots (one agent per folder of images), visual polish passes with
